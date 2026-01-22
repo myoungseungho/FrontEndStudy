@@ -3,45 +3,786 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon - Section 8</title>
+    <title>3D 효과 - 프론트엔드 디자인 마스터</title>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.9;
+        }
         .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
-        .nav a { color: #ef4444; text-decoration: none; font-weight: 500; }
-        .header { background: linear-gradient(135deg, rgba(ef, 44, 44, 0.8) 0%, #ef4444 100%); color: white; padding: 120px 20px; text-align: center; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .header h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .header .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 300; }
-        .container { max-width: 600px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-        .coming-soon-icon { font-size: 4rem; margin-bottom: 30px; }
-        .message { background: white; border-radius: 16px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #ef4444; margin-bottom: 30px; }
-        .message h2 { color: #ef4444; font-size: 1.5rem; margin-bottom: 15px; }
-        .message p { color: #666; font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        .status { display: inline-block; background: linear-gradient(135deg, #ef444420 0%, #ef444440 100%); color: #ef4444; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-top: 15px; }
-        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
-        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-        .nav-btn.back { background: #f3f4f6; color: #4b5563; }
-        .nav-btn.next { background: #ef4444; color: white; }
-        .nav-btn:hover { opacity: 0.9; }
+        .nav a { color: #ec4899; text-decoration: none; font-weight: 500; }
+        .header {
+            background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .header p { opacity: 0.9; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+        .part { margin-bottom: 50px; }
+        .part-title {
+            font-size: 1.4rem;
+            color: #ec4899;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fce7f3;
+        }
+
+        .qa-block {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ec4899;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .question {
+            font-weight: 600;
+            color: #be185d;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+
+        .visual-demo {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .visual-demo h3 {
+            font-size: 1.1rem;
+            color: #1f2937;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .code-block {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        .code-block code {
+            color: #e2e8f0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            white-space: pre;
+        }
+        .code-block .comment { color: #64748b; }
+        .code-block .tag { color: #f472b6; }
+        .code-block .attr { color: #38bdf8; }
+        .code-block .value { color: #a5f3fc; }
+        .code-block .property { color: #c084fc; }
+
+        /* Demo Grid */
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .demo-item {
+            text-align: center;
+        }
+        .demo-item p {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        /* Perspective Demo */
+        .perspective-container {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            padding: 40px 0;
+        }
+        .perspective-demo {
+            perspective: 500px;
+        }
+        .perspective-box {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            border-radius: 12px;
+            transform: rotateY(30deg);
+        }
+        .perspective-low { perspective: 200px; }
+        .perspective-mid { perspective: 500px; }
+        .perspective-high { perspective: 1000px; }
+
+        /* 3D Cube */
+        .cube-scene {
+            width: 150px;
+            height: 150px;
+            perspective: 600px;
+            margin: 0 auto;
+        }
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 8s infinite linear;
+        }
+        .cube-face {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            backface-visibility: visible;
+        }
+        .cube-front { background: rgba(236, 72, 153, 0.9); transform: translateZ(75px); }
+        .cube-back { background: rgba(139, 92, 246, 0.9); transform: rotateY(180deg) translateZ(75px); }
+        .cube-right { background: rgba(59, 130, 246, 0.9); transform: rotateY(90deg) translateZ(75px); }
+        .cube-left { background: rgba(16, 185, 129, 0.9); transform: rotateY(-90deg) translateZ(75px); }
+        .cube-top { background: rgba(245, 158, 11, 0.9); transform: rotateX(90deg) translateZ(75px); }
+        .cube-bottom { background: rgba(239, 68, 68, 0.9); transform: rotateX(-90deg) translateZ(75px); }
+
+        @keyframes rotateCube {
+            0% { transform: rotateX(0) rotateY(0); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        /* 3D Card Flip */
+        .card-3d-container {
+            perspective: 1000px;
+            width: 200px;
+            height: 280px;
+            margin: 0 auto;
+        }
+        .card-3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-3d-container:hover .card-3d {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card-front {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: white;
+        }
+        .card-front-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+        .card-front h4 { font-size: 1.1rem; margin-bottom: 8px; }
+        .card-front p { font-size: 0.85rem; opacity: 0.7; }
+        .card-back {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        .card-back h4 { font-size: 1rem; margin-bottom: 15px; }
+        .card-back ul { text-align: left; font-size: 0.85rem; }
+        .card-back li { margin-bottom: 8px; }
+
+        /* 3D Tilt Card */
+        .tilt-card-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding: 30px 0;
+        }
+        .tilt-card {
+            width: 180px;
+            height: 220px;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .tilt-card:hover {
+            transform: perspective(1000px) rotateX(10deg) rotateY(-10deg) translateZ(20px);
+            box-shadow: 20px 20px 50px rgba(0,0,0,0.3);
+        }
+        .tilt-card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        .tilt-card h4 { font-size: 1rem; }
+
+        /* 3D Button */
+        .btn-3d-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 30px 0;
+        }
+        .btn-3d {
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #ec4899, #be185d);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease;
+        }
+        .btn-3d::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #be185d, #9d174d);
+            border-radius: 12px;
+            transform: translateZ(-10px);
+        }
+        .btn-3d:hover {
+            transform: translateZ(10px);
+        }
+        .btn-3d:active {
+            transform: translateZ(2px);
+        }
+
+        /* Floating 3D Elements */
+        .floating-scene {
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            perspective: 1000px;
+        }
+        .floating-element {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            animation: float 4s ease-in-out infinite;
+        }
+        .float-1 {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            animation-delay: 0s;
+        }
+        .float-2 {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            animation-delay: 1s;
+            border-radius: 50%;
+        }
+        .float-3 {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotateX(0) rotateY(0);
+            }
+            25% {
+                transform: translateY(-20px) rotateX(10deg) rotateY(10deg);
+            }
+            50% {
+                transform: translateY(0) rotateX(0) rotateY(20deg);
+            }
+            75% {
+                transform: translateY(-10px) rotateX(-10deg) rotateY(10deg);
+            }
+        }
+
+        /* 3D Layered Card */
+        .layered-card {
+            width: 250px;
+            height: 150px;
+            margin: 0 auto;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        .layered-card:hover {
+            transform: rotateX(20deg) rotateY(-20deg);
+        }
+        .layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            transition: transform 0.5s ease;
+        }
+        .layer-1 {
+            background: #1e293b;
+            transform: translateZ(0);
+        }
+        .layer-2 {
+            background: rgba(236, 72, 153, 0.9);
+            transform: translateZ(20px);
+        }
+        .layer-3 {
+            background: rgba(139, 92, 246, 0.8);
+            transform: translateZ(40px);
+        }
+        .layered-card:hover .layer-1 { transform: translateZ(0); }
+        .layered-card:hover .layer-2 { transform: translateZ(30px); }
+        .layered-card:hover .layer-3 { transform: translateZ(60px); }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        .highlight-box h4 { color: #be185d; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #831843; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .property-item {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 15px;
+        }
+        .property-item h5 {
+            color: #ec4899;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .property-item p {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .reference-links {
+            background: #f0fdf4;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        .reference-links h4 { color: #166534; margin-bottom: 15px; }
+        .reference-links a {
+            display: inline-block;
+            background: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin: 5px;
+            text-decoration: none;
+            color: #166534;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .reference-links a:hover { background: #166534; color: white; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #e5e7eb;
+        }
+        .nav-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.next { background: #ec4899; color: white; }
+        .nav-btn:hover { transform: translateY(-2px); }
     </style>
 </head>
 <body>
-    <nav class="nav"><a href="../">← Section 8: 프로토타입 & 개발</a></nav>
+    <nav class="nav">
+        <a href="../">← Section 8: 고급 시각 효과</a>
+    </nav>
+
     <header class="header">
-        <h1 class="coming-soon-icon">🚀</h1>
-        <h1>Coming Soon</h1>
-        <p class="subtitle">Topic 05 - 준비 중입니다</p>
+        <h1>Topic 05: 3D 효과</h1>
+        <p>CSS만으로 입체감 있는 UI 만들기: perspective, transform-3d, 그리고 실전 기법들</p>
     </header>
+
     <div class="container">
-        <div class="message">
-            <h2>콘텐츠 준비 중</h2>
-            <p>이 주제의 콘텐츠는 현재 준비 중입니다.</p>
-            <p>곧 유용한 정보와 실전 가이드를 담은 콘텐츠를 업데이트할 예정이니 기대해주세요!</p>
-            <div class="status">⏳ 준비 중</div>
+        <!-- Part 1 -->
+        <div class="part">
+            <h2 class="part-title">Part 1: CSS 3D의 핵심 개념</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: CSS로 진짜 3D를 만들 수 있나요?</div>
+                <div class="answer">
+                    완전한 3D 엔진은 아니지만, CSS의 <strong>perspective</strong>와 <strong>transform</strong>을 조합하면
+                    놀라운 3D 효과를 만들 수 있습니다! 카드 뒤집기, 회전하는 큐브, 입체적인 버튼 등
+                    많은 UI 효과가 <strong>순수 CSS</strong>만으로 가능해요.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q: 3D를 위해 알아야 할 핵심 속성들은?</div>
+                <div class="answer">
+                    <strong>1. perspective</strong> - 원근감 (관찰자와의 거리)<br>
+                    <strong>2. transform-style: preserve-3d</strong> - 자식 요소도 3D 공간에 유지<br>
+                    <strong>3. rotateX/Y/Z</strong> - 각 축을 기준으로 회전<br>
+                    <strong>4. translateZ</strong> - Z축(앞뒤)으로 이동<br>
+                    <strong>5. backface-visibility</strong> - 뒷면 보이기/숨기기
+                </div>
+            </div>
+
+            <div class="property-grid">
+                <div class="property-item">
+                    <h5>perspective</h5>
+                    <p>값이 작을수록 원근감이 강함 (가까이서 봄). 보통 500px~1000px 사용</p>
+                </div>
+                <div class="property-item">
+                    <h5>transform-style</h5>
+                    <p>preserve-3d로 설정하면 자식 요소들이 3D 공간을 공유</p>
+                </div>
+                <div class="property-item">
+                    <h5>backface-visibility</h5>
+                    <p>hidden으로 하면 요소의 뒷면이 보이지 않음 (카드 뒤집기에 필수)</p>
+                </div>
+            </div>
         </div>
+
+        <!-- Part 2 -->
+        <div class="part">
+            <h2 class="part-title">Part 2: Perspective (원근감)</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: perspective 값에 따라 어떻게 달라지나요?</div>
+                <div class="answer">
+                    perspective는 <strong>관찰자와 3D 객체 사이의 거리</strong>입니다.
+                    <strong>값이 작으면</strong> 가까이서 보는 것처럼 원근감이 강하고,
+                    <strong>값이 크면</strong> 멀리서 보는 것처럼 평평해 보입니다.
+                </div>
+            </div>
+
+            <div class="visual-demo">
+                <h3>Perspective 값 비교 (모두 rotateY: 30deg)</h3>
+                <div class="perspective-container">
+                    <div style="text-align: center;">
+                        <div class="perspective-demo perspective-low">
+                            <div class="perspective-box"></div>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: 10px;">200px (강함)</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="perspective-demo perspective-mid">
+                            <div class="perspective-box"></div>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: 10px;">500px (보통)</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="perspective-demo perspective-high">
+                            <div class="perspective-box"></div>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: 10px;">1000px (약함)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-block">
+<code><span class="comment">/* perspective 적용 방법 */</span>
+
+<span class="comment">/* 1. 부모에 perspective 속성 */</span>
+<span class="tag">.parent</span> {
+    <span class="property">perspective</span>: <span class="value">1000px</span>;
+}
+<span class="tag">.child</span> {
+    <span class="property">transform</span>: <span class="value">rotateY(30deg)</span>;
+}
+
+<span class="comment">/* 2. transform에 perspective() 함수 */</span>
+<span class="tag">.element</span> {
+    <span class="property">transform</span>: <span class="value">perspective(1000px) rotateY(30deg)</span>;
+}</code>
+            </div>
+        </div>
+
+        <!-- Part 3 -->
+        <div class="part">
+            <h2 class="part-title">Part 3: 3D 회전 큐브</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: CSS로 3D 큐브를 어떻게 만드나요?</div>
+                <div class="answer">
+                    6개의 면을 각각 <strong>rotateX/Y/Z</strong>로 회전시키고 <strong>translateZ</strong>로 위치를 잡습니다.
+                    부모에 <strong>transform-style: preserve-3d</strong>를 적용해야 자식들이 3D 공간을 공유해요.
+                </div>
+            </div>
+
+            <div class="visual-demo">
+                <h3>회전하는 3D 큐브</h3>
+                <div class="cube-scene">
+                    <div class="cube">
+                        <div class="cube-face cube-front">Front</div>
+                        <div class="cube-face cube-back">Back</div>
+                        <div class="cube-face cube-right">Right</div>
+                        <div class="cube-face cube-left">Left</div>
+                        <div class="cube-face cube-top">Top</div>
+                        <div class="cube-face cube-bottom">Bottom</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-block">
+<code><span class="comment">/* 3D 큐브 구조 */</span>
+<span class="tag">.cube-scene</span> {
+    <span class="property">perspective</span>: <span class="value">600px</span>;
+}
+
+<span class="tag">.cube</span> {
+    <span class="property">transform-style</span>: <span class="value">preserve-3d</span>;
+    <span class="property">animation</span>: <span class="value">rotateCube 8s infinite linear</span>;
+}
+
+<span class="comment">/* 각 면 위치 */</span>
+<span class="tag">.front</span>  { <span class="property">transform</span>: <span class="value">translateZ(75px)</span>; }
+<span class="tag">.back</span>   { <span class="property">transform</span>: <span class="value">rotateY(180deg) translateZ(75px)</span>; }
+<span class="tag">.right</span>  { <span class="property">transform</span>: <span class="value">rotateY(90deg) translateZ(75px)</span>; }
+<span class="tag">.left</span>   { <span class="property">transform</span>: <span class="value">rotateY(-90deg) translateZ(75px)</span>; }
+<span class="tag">.top</span>    { <span class="property">transform</span>: <span class="value">rotateX(90deg) translateZ(75px)</span>; }
+<span class="tag">.bottom</span> { <span class="property">transform</span>: <span class="value">rotateX(-90deg) translateZ(75px)</span>; }
+
+<span class="tag">@keyframes rotateCube</span> {
+    0% { <span class="property">transform</span>: <span class="value">rotateX(0) rotateY(0)</span>; }
+    100% { <span class="property">transform</span>: <span class="value">rotateX(360deg) rotateY(360deg)</span>; }
+}</code>
+            </div>
+        </div>
+
+        <!-- Part 4 -->
+        <div class="part">
+            <h2 class="part-title">Part 4: 3D 카드 뒤집기</h2>
+
+            <div class="visual-demo">
+                <h3>마우스를 올려보세요</h3>
+                <div class="card-3d-container">
+                    <div class="card-3d">
+                        <div class="card-face card-front">
+                            <div class="card-front-icon"></div>
+                            <h4>Premium Card</h4>
+                            <p>Hover to flip</p>
+                        </div>
+                        <div class="card-face card-back">
+                            <h4>Benefits</h4>
+                            <ul>
+                                <li>Unlimited access</li>
+                                <li>Priority support</li>
+                                <li>Custom features</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-block">
+<code><span class="comment">/* 카드 뒤집기 핵심 */</span>
+<span class="tag">.card-container</span> {
+    <span class="property">perspective</span>: <span class="value">1000px</span>;
+}
+
+<span class="tag">.card</span> {
+    <span class="property">transform-style</span>: <span class="value">preserve-3d</span>;
+    <span class="property">transition</span>: <span class="value">transform 0.8s</span>;
+}
+
+<span class="tag">.card-container:hover .card</span> {
+    <span class="property">transform</span>: <span class="value">rotateY(180deg)</span>;
+}
+
+<span class="tag">.card-front, .card-back</span> {
+    <span class="property">position</span>: <span class="value">absolute</span>;
+    <span class="property">backface-visibility</span>: <span class="value">hidden</span>;  <span class="comment">/* 핵심! */</span>
+}
+
+<span class="tag">.card-back</span> {
+    <span class="property">transform</span>: <span class="value">rotateY(180deg)</span>;  <span class="comment">/* 미리 뒤집어 놓기 */</span>
+}</code>
+            </div>
+        </div>
+
+        <!-- Part 5 -->
+        <div class="part">
+            <h2 class="part-title">Part 5: 3D 틸트(Tilt) 효과</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: 마우스 방향에 따라 카드가 기울어지는 효과는?</div>
+                <div class="answer">
+                    CSS만으로는 마우스 위치를 추적할 수 없지만, <strong>호버시 고정된 기울임</strong>은 가능합니다.
+                    동적인 틸트는 JavaScript나 <strong>Vanilla Tilt</strong> 같은 라이브러리를 사용해요.
+                </div>
+            </div>
+
+            <div class="visual-demo">
+                <h3>3D 틸트 카드 (hover)</h3>
+                <div class="tilt-card-container">
+                    <div class="tilt-card">
+                        <div class="tilt-card-icon"></div>
+                        <h4>Card One</h4>
+                    </div>
+                    <div class="tilt-card">
+                        <div class="tilt-card-icon"></div>
+                        <h4>Card Two</h4>
+                    </div>
+                    <div class="tilt-card">
+                        <div class="tilt-card-icon"></div>
+                        <h4>Card Three</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-block">
+<code><span class="comment">/* 3D 틸트 호버 효과 */</span>
+<span class="tag">.tilt-card</span> {
+    <span class="property">transition</span>: <span class="value">transform 0.3s ease, box-shadow 0.3s ease</span>;
+}
+
+<span class="tag">.tilt-card:hover</span> {
+    <span class="property">transform</span>: <span class="value">perspective(1000px) rotateX(10deg) rotateY(-10deg) translateZ(20px)</span>;
+    <span class="property">box-shadow</span>: <span class="value">20px 20px 50px rgba(0,0,0,0.3)</span>;
+}</code>
+            </div>
+        </div>
+
+        <!-- Part 6 -->
+        <div class="part">
+            <h2 class="part-title">Part 6: 떠다니는 3D 요소</h2>
+
+            <div class="visual-demo">
+                <h3>Floating 3D Animation</h3>
+                <div class="floating-scene">
+                    <div class="floating-element float-1"></div>
+                    <div class="floating-element float-2"></div>
+                    <div class="floating-element float-3"></div>
+                </div>
+            </div>
+
+            <div class="code-block">
+<code><span class="comment">/* 떠다니는 3D 애니메이션 */</span>
+<span class="tag">@keyframes float</span> {
+    0%, 100% {
+        <span class="property">transform</span>: <span class="value">translateY(0) rotateX(0) rotateY(0)</span>;
+    }
+    25% {
+        <span class="property">transform</span>: <span class="value">translateY(-20px) rotateX(10deg) rotateY(10deg)</span>;
+    }
+    50% {
+        <span class="property">transform</span>: <span class="value">translateY(0) rotateX(0) rotateY(20deg)</span>;
+    }
+    75% {
+        <span class="property">transform</span>: <span class="value">translateY(-10px) rotateX(-10deg) rotateY(10deg)</span>;
+    }
+}
+
+<span class="tag">.floating</span> {
+    <span class="property">animation</span>: <span class="value">float 4s ease-in-out infinite</span>;
+}</code>
+            </div>
+        </div>
+
+        <!-- Part 7 -->
+        <div class="part">
+            <h2 class="part-title">Part 7: 레이어드 3D 카드</h2>
+
+            <div class="visual-demo">
+                <h3>마우스를 올려 레이어 분리 효과 보기</h3>
+                <div class="layered-card" style="perspective: 1000px;">
+                    <div class="layer layer-1">Layer 1</div>
+                    <div class="layer layer-2">Layer 2</div>
+                    <div class="layer layer-3">Layer 3</div>
+                </div>
+            </div>
+
+            <div class="code-block">
+<code><span class="comment">/* 레이어드 3D 카드 */</span>
+<span class="tag">.layered-card</span> {
+    <span class="property">transform-style</span>: <span class="value">preserve-3d</span>;
+    <span class="property">transition</span>: <span class="value">transform 0.5s</span>;
+}
+
+<span class="tag">.layered-card:hover</span> {
+    <span class="property">transform</span>: <span class="value">rotateX(20deg) rotateY(-20deg)</span>;
+}
+
+<span class="tag">.layer-1</span> { <span class="property">transform</span>: <span class="value">translateZ(0)</span>; }
+<span class="tag">.layer-2</span> { <span class="property">transform</span>: <span class="value">translateZ(20px)</span>; }
+<span class="tag">.layer-3</span> { <span class="property">transform</span>: <span class="value">translateZ(40px)</span>; }
+
+<span class="tag">.layered-card:hover .layer-2</span> { <span class="property">transform</span>: <span class="value">translateZ(30px)</span>; }
+<span class="tag">.layered-card:hover .layer-3</span> { <span class="property">transform</span>: <span class="value">translateZ(60px)</span>; }</code>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>핵심 정리</h4>
+            <ul>
+                <li><strong>perspective</strong>: 원근감 설정 (500~1000px 추천)</li>
+                <li><strong>transform-style: preserve-3d</strong>: 자식도 3D 공간 유지</li>
+                <li><strong>backface-visibility: hidden</strong>: 뒷면 숨기기 (플립에 필수)</li>
+                <li><strong>rotateX/Y/Z</strong>: 각 축 기준 회전</li>
+                <li><strong>translateZ</strong>: 앞뒤로 이동 (입체감)</li>
+                <li><strong>조합의 힘</strong>: perspective + rotate + translate로 다양한 효과</li>
+            </ul>
+        </div>
+
+        <div class="reference-links">
+            <h4>더 알아보기</h4>
+            <a href="https://developer.mozilla.org/ko/docs/Web/CSS/perspective" target="_blank">MDN perspective</a>
+            <a href="https://3dtransforms.desandro.com/" target="_blank">Intro to CSS 3D</a>
+            <a href="https://css-tricks.com/how-css-perspective-works/" target="_blank">CSS-Tricks Perspective</a>
+            <a href="https://codepen.io/search/pens?q=css+3d" target="_blank">CodePen 3D 예제</a>
+            <a href="https://micku7zu.github.io/vanilla-tilt.js/" target="_blank">Vanilla Tilt.js</a>
+        </div>
+
         <div class="nav-buttons">
-            <a href="../" class="nav-btn back">← 목록으로</a>
+            <a href="../topic04/" class="nav-btn prev">← 이전: CSS 변형 (Transform)</a>
+            <a href="../topic06/" class="nav-btn next">다음: 고급 효과 도구 →</a>
         </div>
     </div>
 </body>

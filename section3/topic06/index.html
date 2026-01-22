@@ -3,45 +3,503 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon - Section 3</title>
+    <title>레이아웃 도구 & 레퍼런스 - 레이아웃 & 구도</title>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
         .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         .nav a { color: #22c55e; text-decoration: none; font-weight: 500; }
-        .header { background: linear-gradient(135deg, rgba(22, c5, 5e, 0.8) 0%, #22c55e 100%); color: white; padding: 120px 20px; text-align: center; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .header h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .header .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 300; }
-        .container { max-width: 600px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-        .coming-soon-icon { font-size: 4rem; margin-bottom: 30px; }
-        .message { background: white; border-radius: 16px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #22c55e; margin-bottom: 30px; }
-        .message h2 { color: #22c55e; font-size: 1.5rem; margin-bottom: 15px; }
-        .message p { color: #666; font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        .status { display: inline-block; background: linear-gradient(135deg, #22c55e20 0%, #22c55e40 100%); color: #22c55e; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-top: 15px; }
-        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
+        .header { background: linear-gradient(135deg, #86efac 0%, #22c55e 100%); color: white; padding: 60px 20px; text-align: center; }
+        .header h1 { font-size: 2rem; margin-bottom: 10px; }
+        .header p { opacity: 0.95; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .part { background: white; border-radius: 16px; padding: 30px; margin-bottom: 30px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        .part-title { font-size: 1.3rem; color: #22c55e; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #dcfce7; }
+        .qa-block { margin-bottom: 25px; }
+        .question { font-weight: 600; color: #166534; margin-bottom: 10px; padding-left: 20px; border-left: 3px solid #22c55e; }
+        .answer { color: #4b5563; padding-left: 20px; }
+        .highlight-box { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); border-radius: 12px; padding: 20px; margin: 20px 0; border-left: 4px solid #22c55e; }
+        .visual-demo { background: #f0fdf4; border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .visual-demo h3 { color: #166534; margin-bottom: 20px; font-size: 1.1rem; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 40px; flex-wrap: wrap; gap: 10px; }
         .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-        .nav-btn.back { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
         .nav-btn.next { background: #22c55e; color: white; }
-        .nav-btn:hover { opacity: 0.9; }
+
+        /* 도구 카드 */
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            border-color: #22c55e;
+        }
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .tool-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .tool-card h4 {
+            color: #1f2937;
+            font-size: 1.1rem;
+        }
+        .tool-card .tag {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-top: 3px;
+        }
+        .tool-card p {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        .tool-card .link {
+            color: #22c55e;
+            font-size: 0.85rem;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .tool-card .link:hover {
+            text-decoration: underline;
+        }
+
+        /* 레퍼런스 사이트 */
+        .reference-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .reference-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .reference-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        .reference-preview {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        .reference-card:nth-child(1) .reference-preview { background: linear-gradient(135deg, #1f2937, #374151); }
+        .reference-card:nth-child(2) .reference-preview { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+        .reference-card:nth-child(3) .reference-preview { background: linear-gradient(135deg, #f97316, #fb923c); }
+        .reference-card:nth-child(4) .reference-preview { background: linear-gradient(135deg, #ec4899, #f472b6); }
+        .reference-card:nth-child(5) .reference-preview { background: linear-gradient(135deg, #06b6d4, #22d3ee); }
+        .reference-card:nth-child(6) .reference-preview { background: linear-gradient(135deg, #22c55e, #4ade80); }
+        .reference-info {
+            padding: 15px;
+        }
+        .reference-info h5 {
+            color: #1f2937;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+        .reference-info p {
+            color: #6b7280;
+            font-size: 0.75rem;
+        }
+
+        /* CSS 프레임워크 비교 */
+        .framework-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        .framework-table th,
+        .framework-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .framework-table th {
+            background: #f0fdf4;
+            color: #166534;
+            font-weight: 600;
+        }
+        .framework-table tr:hover {
+            background: #fafafa;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        .badge.popular { background: #fef3c7; color: #92400e; }
+        .badge.new { background: #dbeafe; color: #1e40af; }
+        .badge.easy { background: #dcfce7; color: #166534; }
+
+        /* 도구 카테고리 탭 */
+        .category-section {
+            margin-bottom: 30px;
+        }
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #dcfce7;
+        }
+        .category-title span {
+            font-size: 1.5rem;
+        }
+        .category-title h4 {
+            color: #166534;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .tool-grid,
+            .reference-grid { grid-template-columns: 1fr; }
+            .framework-table { font-size: 0.8rem; }
+        }
     </style>
 </head>
 <body>
     <nav class="nav"><a href="../">← Section 3: 레이아웃 & 구도</a></nav>
+
     <header class="header">
-        <h1 class="coming-soon-icon">🚀</h1>
-        <h1>Coming Soon</h1>
-        <p class="subtitle">Topic 06 - 준비 중입니다</p>
+        <h1>Topic 06: 레이아웃 도구 & 레퍼런스</h1>
+        <p>Tools & Resources - 레이아웃 작업을 위한 필수 도구 모음</p>
     </header>
+
     <div class="container">
-        <div class="message">
-            <h2>콘텐츠 준비 중</h2>
-            <p>이 주제의 콘텐츠는 현재 준비 중입니다.</p>
-            <p>곧 유용한 정보와 실전 가이드를 담은 콘텐츠를 업데이트할 예정이니 기대해주세요!</p>
-            <div class="status">⏳ 준비 중</div>
+        <div class="part">
+            <h2 class="part-title">Part 1: CSS 그리드 생성 도구</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: 그리드 레이아웃을 쉽게 만드는 도구가 있나요?</div>
+                <div class="answer">
+                    CSS Grid와 Flexbox 코드를 시각적으로 생성해주는 도구들이 있습니다.<br>
+                    드래그 앤 드롭으로 레이아웃을 만들고 코드를 복사하세요!
+                </div>
+            </div>
+
+            <div class="visual-demo">
+                <h3>🛠️ 그리드 생성 도구</h3>
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-icon">📐</div>
+                            <div>
+                                <h4>CSS Grid Generator</h4>
+                                <span class="tag">무료</span>
+                            </div>
+                        </div>
+                        <p>시각적으로 Grid 레이아웃을 만들고 코드 생성</p>
+                        <a href="https://cssgrid-generator.netlify.app/" class="link" target="_blank">cssgrid-generator.netlify.app →</a>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-icon">📦</div>
+                            <div>
+                                <h4>Grid.Layoutit</h4>
+                                <span class="tag">무료</span>
+                            </div>
+                        </div>
+                        <p>인터랙티브한 CSS Grid 빌더, 코드 내보내기</p>
+                        <a href="https://grid.layoutit.com/" class="link" target="_blank">grid.layoutit.com →</a>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-icon">🎯</div>
+                            <div>
+                                <h4>Flexbox Froggy</h4>
+                                <span class="tag">학습</span>
+                            </div>
+                        </div>
+                        <p>Flexbox를 게임으로 배우는 인터랙티브 튜토리얼</p>
+                        <a href="https://flexboxfroggy.com/#ko" class="link" target="_blank">flexboxfroggy.com →</a>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-icon">🌿</div>
+                            <div>
+                                <h4>Grid Garden</h4>
+                                <span class="tag">학습</span>
+                            </div>
+                        </div>
+                        <p>CSS Grid를 게임으로 배우기</p>
+                        <a href="https://cssgridgarden.com/#ko" class="link" target="_blank">cssgridgarden.com →</a>
+                    </div>
+                </div>
+            </div>
         </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: CSS 프레임워크 비교</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: 레이아웃에 좋은 CSS 프레임워크는?</div>
+                <div class="answer">
+                    용도와 선호도에 따라 선택하세요. 최근 트렌드는 Tailwind CSS입니다.
+                </div>
+            </div>
+
+            <table class="framework-table">
+                <thead>
+                    <tr>
+                        <th>프레임워크</th>
+                        <th>특징</th>
+                        <th>그리드 시스템</th>
+                        <th>적합한 용도</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tailwind CSS</strong> <span class="badge popular">인기</span></td>
+                        <td>유틸리티 퍼스트</td>
+                        <td>12컬럼 + 자유로운 Grid</td>
+                        <td>커스텀 디자인</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bootstrap 5</strong></td>
+                        <td>컴포넌트 기반</td>
+                        <td>12컬럼 Flexbox</td>
+                        <td>빠른 프로토타입</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bulma</strong> <span class="badge easy">쉬움</span></td>
+                        <td>모던, 가벼움</td>
+                        <td>12컬럼 Flexbox</td>
+                        <td>깔끔한 UI</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CSS Grid (순수)</strong></td>
+                        <td>네이티브</td>
+                        <td>무제한</td>
+                        <td>완전한 통제</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box">
+                <strong>💡 추천:</strong> 디자인 커스터마이징이 많다면 <strong>Tailwind CSS</strong>,
+                빠르게 만들어야 한다면 <strong>Bootstrap</strong>을 추천합니다.
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 3: 레이아웃 영감 사이트</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: 레이아웃 영감을 얻을 수 있는 곳은?</div>
+                <div class="answer">
+                    좋은 레이아웃을 많이 보는 게 가장 좋은 공부입니다.
+                </div>
+            </div>
+
+            <div class="visual-demo">
+                <h3>✨ 레이아웃 영감 사이트</h3>
+                <div class="reference-grid">
+                    <div class="reference-card">
+                        <div class="reference-preview">🏆</div>
+                        <div class="reference-info">
+                            <h5>Awwwards</h5>
+                            <p>세계 최고의 웹디자인 갤러리</p>
+                        </div>
+                    </div>
+                    <div class="reference-card">
+                        <div class="reference-preview">🎨</div>
+                        <div class="reference-info">
+                            <h5>Dribbble</h5>
+                            <p>디자이너들의 포트폴리오</p>
+                        </div>
+                    </div>
+                    <div class="reference-card">
+                        <div class="reference-preview">📱</div>
+                        <div class="reference-info">
+                            <h5>Mobbin</h5>
+                            <p>모바일 앱 UI 패턴 모음</p>
+                        </div>
+                    </div>
+                    <div class="reference-card">
+                        <div class="reference-preview">🚀</div>
+                        <div class="reference-info">
+                            <h5>Landingfolio</h5>
+                            <p>랜딩페이지 전문 갤러리</p>
+                        </div>
+                    </div>
+                    <div class="reference-card">
+                        <div class="reference-preview">💎</div>
+                        <div class="reference-info">
+                            <h5>Lapa Ninja</h5>
+                            <p>랜딩페이지 베스트 모음</p>
+                        </div>
+                    </div>
+                    <div class="reference-card">
+                        <div class="reference-preview">🎯</div>
+                        <div class="reference-info">
+                            <h5>SaaS Pages</h5>
+                            <p>SaaS 제품 페이지 모음</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 4: 실무 레이아웃 라이브러리</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: 바로 사용 가능한 레이아웃 컴포넌트는?</div>
+                <div class="answer">
+                    복사-붙여넣기로 바로 사용할 수 있는 레이아웃 컴포넌트 라이브러리들입니다.
+                </div>
+            </div>
+
+            <div class="visual-demo">
+                <div class="category-section">
+                    <div class="category-title">
+                        <span>⚡</span>
+                        <h4>Tailwind 기반 컴포넌트</h4>
+                    </div>
+                    <div class="tool-grid">
+                        <div class="tool-card">
+                            <div class="tool-header">
+                                <div class="tool-icon">🎨</div>
+                                <div>
+                                    <h4>Tailwind UI</h4>
+                                    <span class="tag">유료</span>
+                                </div>
+                            </div>
+                            <p>공식 Tailwind 팀이 만든 프리미엄 컴포넌트</p>
+                            <a href="https://tailwindui.com/" class="link" target="_blank">tailwindui.com →</a>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-header">
+                                <div class="tool-icon">🔲</div>
+                                <div>
+                                    <h4>shadcn/ui</h4>
+                                    <span class="tag">무료</span>
+                                </div>
+                            </div>
+                            <p>복사 가능한 React + Tailwind 컴포넌트</p>
+                            <a href="https://ui.shadcn.com/" class="link" target="_blank">ui.shadcn.com →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <div class="category-title">
+                        <span>🎪</span>
+                        <h4>순수 CSS 레이아웃</h4>
+                    </div>
+                    <div class="tool-grid">
+                        <div class="tool-card">
+                            <div class="tool-header">
+                                <div class="tool-icon">📐</div>
+                                <div>
+                                    <h4>1-Line Layouts</h4>
+                                    <span class="tag">무료</span>
+                                </div>
+                            </div>
+                            <p>CSS 한 줄로 만드는 10가지 레이아웃</p>
+                            <a href="https://1linelayouts.glitch.me/" class="link" target="_blank">1linelayouts.glitch.me →</a>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-header">
+                                <div class="tool-icon">🧱</div>
+                                <div>
+                                    <h4>Every Layout</h4>
+                                    <span class="tag">무료+유료</span>
+                                </div>
+                            </div>
+                            <p>재사용 가능한 CSS 레이아웃 패턴</p>
+                            <a href="https://every-layout.dev/" class="link" target="_blank">every-layout.dev →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 5: 반응형 테스트 도구</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: 반응형 레이아웃을 어떻게 테스트하나요?</div>
+                <div class="answer">
+                    다양한 디바이스 크기에서 레이아웃을 확인하는 도구들입니다.
+                </div>
+            </div>
+
+            <div class="visual-demo">
+                <h3>📱 반응형 테스트 도구</h3>
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-icon">🖥️</div>
+                            <div>
+                                <h4>Chrome DevTools</h4>
+                                <span class="tag">내장</span>
+                            </div>
+                        </div>
+                        <p>F12 → 디바이스 툴바로 다양한 해상도 테스트</p>
+                        <span class="link">브라우저 내장 기능</span>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-icon">📐</div>
+                            <div>
+                                <h4>Responsively</h4>
+                                <span class="tag">무료</span>
+                            </div>
+                        </div>
+                        <p>여러 디바이스를 동시에 미리보기</p>
+                        <a href="https://responsively.app/" class="link" target="_blank">responsively.app →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <strong>🎯 Section 3 완료!</strong><br>
+            그리드 시스템, 여백, 비대칭 레이아웃, 카드 UI, 히어로 섹션까지 배웠습니다.<br>
+            이제 기본적인 레이아웃 설계 원리를 이해했으니, 다음 섹션에서 시각 효과를 배워봅시다!
+        </div>
+
         <div class="nav-buttons">
-            <a href="../" class="nav-btn back">← 목록으로</a>
+            <a href="../topic05/" class="nav-btn prev">← 히어로 섹션 디자인</a>
+            <a href="../../section4/" class="nav-btn next">Section 4: 시각 효과 & 스타일 트렌드 →</a>
         </div>
     </div>
 </body>

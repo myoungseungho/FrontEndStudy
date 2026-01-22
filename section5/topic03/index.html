@@ -3,46 +3,515 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon - Section 5</title>
+    <title>스크롤 애니메이션 - 프론트엔드 디자인 마스터</title>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
         .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         .nav a { color: #f97316; text-decoration: none; font-weight: 500; }
-        .header { background: linear-gradient(135deg, rgba(f9, 73, 16, 0.8) 0%, #f97316 100%); color: white; padding: 120px 20px; text-align: center; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .header h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .header .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 300; }
-        .container { max-width: 600px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-        .coming-soon-icon { font-size: 4rem; margin-bottom: 30px; }
-        .message { background: white; border-radius: 16px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #f97316; margin-bottom: 30px; }
-        .message h2 { color: #f97316; font-size: 1.5rem; margin-bottom: 15px; }
-        .message p { color: #666; font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        .status { display: inline-block; background: linear-gradient(135deg, #f9731620 0%, #f9731640 100%); color: #f97316; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-top: 15px; }
-        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
+        .header { background: linear-gradient(135deg, #fb923c 0%, #f97316 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #f97316; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #fed7aa; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #f97316; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #ea580c; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        /* Scroll Reveal Demo */
+        .scroll-demo-area {
+            min-height: 300px;
+            overflow-y: auto;
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 400px;
+        }
+        .scroll-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        .scroll-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scroll-item h4 { color: #f97316; margin-bottom: 8px; }
+        .scroll-item p { font-size: 0.9rem; color: #6b7280; }
+
+        /* Different Animation Types */
+        .anim-fade-up { transform: translateY(40px); }
+        .anim-fade-up.visible { transform: translateY(0); }
+
+        .anim-fade-left { transform: translateX(-40px); }
+        .anim-fade-left.visible { transform: translateX(0); }
+
+        .anim-fade-right { transform: translateX(40px); }
+        .anim-fade-right.visible { transform: translateX(0); }
+
+        .anim-scale { transform: scale(0.8); }
+        .anim-scale.visible { transform: scale(1); }
+
+        .anim-rotate { transform: rotate(-10deg) scale(0.9); }
+        .anim-rotate.visible { transform: rotate(0) scale(1); }
+
+        /* Animation Preview Grid */
+        .anim-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .anim-preview-box {
+            background: linear-gradient(135deg, #fb923c, #f97316);
+            color: white;
+            padding: 25px 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: all 0.5s ease-out;
+        }
+        .anim-preview-box.visible { opacity: 1; }
+
+        /* Code Block */
+        .code-block {
+            background: #1f2937;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        .code-block code {
+            color: #e5e7eb;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+        .code-block .comment { color: #6b7280; }
+        .code-block .property { color: #fb923c; }
+        .code-block .value { color: #a5f3fc; }
+        .code-block .selector { color: #c4b5fd; }
+        .code-block .keyword { color: #f472b6; }
+        .code-block .function { color: #86efac; }
+        .code-block .string { color: #fde047; }
+
+        /* Scroll Progress Demo */
+        .progress-demo {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #fb923c, #f97316);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* Parallax Demo */
+        .parallax-demo {
+            height: 200px;
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        .parallax-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .parallax-bg {
+            font-size: 8rem;
+            opacity: 0.1;
+            color: #f97316;
+        }
+        .parallax-fg {
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Stagger Demo */
+        .stagger-demo {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        .stagger-item {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #fb923c, #f97316);
+            border-radius: 10px;
+            opacity: 0;
+            transform: translateY(20px) scale(0.8);
+        }
+        .stagger-item.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .highlight-box { background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #ea580c; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #9a3412; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .reference-links { background: #fff7ed; border-radius: 12px; padding: 25px; margin-top: 30px; }
+        .reference-links h4 { color: #ea580c; margin-bottom: 15px; }
+        .reference-links a { display: inline-block; background: white; padding: 10px 16px; border-radius: 8px; margin: 5px; text-decoration: none; color: #ea580c; font-weight: 500; transition: all 0.2s; }
+        .reference-links a:hover { background: #f97316; color: white; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
         .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-        .nav-btn.back { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
         .nav-btn.next { background: #f97316; color: white; }
-        .nav-btn:hover { opacity: 0.9; }
+
+        .tip-text { font-size: 0.85rem; color: #6b7280; text-align: center; margin-top: 15px; }
+        .demo-label { font-size: 0.8rem; color: #6b7280; text-align: center; margin-top: 8px; }
+
+        .trigger-btn {
+            display: block;
+            margin: 15px auto;
+            padding: 12px 24px;
+            background: #f97316;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .trigger-btn:hover { transform: scale(1.05); }
     </style>
 </head>
 <body>
-    <nav class="nav"><a href="../">← Section 5: 인터랙션 & 애니메이션</a></nav>
+    <nav class="nav"><a href="../">← Section 5: 애니메이션 & 모션</a></nav>
     <header class="header">
-        <h1 class="coming-soon-icon">🚀</h1>
-        <h1>Coming Soon</h1>
-        <p class="subtitle">Topic 03 - 준비 중입니다</p>
+        <h1>Topic 03: 스크롤 애니메이션</h1>
+        <p>스크롤에 따라 생동감 있게 나타나는 콘텐츠</p>
     </header>
     <div class="container">
-        <div class="message">
-            <h2>콘텐츠 준비 중</h2>
-            <p>이 주제의 콘텐츠는 현재 준비 중입니다.</p>
-            <p>곧 유용한 정보와 실전 가이드를 담은 콘텐츠를 업데이트할 예정이니 기대해주세요!</p>
-            <div class="status">⏳ 준비 중</div>
+        <div class="part">
+            <h2 class="part-title">Part 1: 스크롤 애니메이션이란?</h2>
+            <div class="qa-block">
+                <div class="question">Q: 스크롤 애니메이션이 뭔가요?</div>
+                <div class="answer">
+                    사용자가 페이지를 <strong>스크롤할 때 트리거되는 애니메이션</strong>입니다.<br><br>
+                    요소가 뷰포트에 들어올 때 나타나거나, 스크롤 위치에 따라 변형되는 효과를 말해요.
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 왜 사용하나요?</div>
+                <div class="answer">
+                    1. <strong>시각적 흥미</strong>: 정적인 페이지에 생동감 부여<br>
+                    2. <strong>콘텐츠 강조</strong>: 중요한 요소에 주목하게 함<br>
+                    3. <strong>스토리텔링</strong>: 스크롤에 따른 내러티브 전개<br>
+                    4. <strong>현대적 느낌</strong>: 프리미엄 웹사이트의 특징
+                </div>
+            </div>
         </div>
+
+        <div class="visual-demo">
+            <h3>Scroll Reveal 효과 (스크롤해보세요!)</h3>
+            <div class="scroll-demo-area" id="scrollDemo">
+                <div class="scroll-item anim-fade-up">
+                    <h4>Fade Up</h4>
+                    <p>아래에서 위로 나타나는 가장 기본적인 효과입니다.</p>
+                </div>
+                <div class="scroll-item anim-fade-left">
+                    <h4>Fade Left</h4>
+                    <p>왼쪽에서 슬라이드되며 나타납니다.</p>
+                </div>
+                <div class="scroll-item anim-fade-right">
+                    <h4>Fade Right</h4>
+                    <p>오른쪽에서 슬라이드되며 나타납니다.</p>
+                </div>
+                <div class="scroll-item anim-scale">
+                    <h4>Scale</h4>
+                    <p>작은 크기에서 원래 크기로 커지며 나타납니다.</p>
+                </div>
+                <div class="scroll-item anim-rotate">
+                    <h4>Rotate</h4>
+                    <p>살짝 회전하면서 나타나는 효과입니다.</p>
+                </div>
+            </div>
+            <p class="tip-text">위 영역을 스크롤하면 요소들이 순차적으로 나타납니다</p>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: CSS만으로 구현하기</h2>
+            <div class="qa-block">
+                <div class="question">Q: JavaScript 없이도 스크롤 애니메이션을 만들 수 있나요?</div>
+                <div class="answer">
+                    네! <strong>CSS animation-timeline</strong>이나 <strong>scroll-behavior</strong>를 사용하면 가능하지만,
+                    브라우저 지원이 제한적이에요.<br><br>
+                    가장 실용적인 방법은 <strong>Intersection Observer API</strong>와 CSS를 함께 사용하는 것입니다.
+                </div>
+            </div>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">/* CSS: 초기 상태 (숨김) */</span><br>
+<span class="selector">.reveal</span> {<br>
+&nbsp;&nbsp;<span class="property">opacity</span>: <span class="value">0</span>;<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="value">translateY(30px)</span>;<br>
+&nbsp;&nbsp;<span class="property">transition</span>: <span class="value">all 0.6s ease-out</span>;<br>
+}<br><br>
+<span class="comment">/* CSS: 보일 때 (JS가 클래스 추가) */</span><br>
+<span class="selector">.reveal.visible</span> {<br>
+&nbsp;&nbsp;<span class="property">opacity</span>: <span class="value">1</span>;<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="value">translateY(0)</span>;<br>
+}
+            </code>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">// JavaScript: Intersection Observer</span><br>
+<span class="keyword">const</span> observer = <span class="keyword">new</span> <span class="function">IntersectionObserver</span>((entries) => {<br>
+&nbsp;&nbsp;entries.<span class="function">forEach</span>(entry => {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span> (entry.isIntersecting) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;entry.target.classList.<span class="function">add</span>(<span class="string">'visible'</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;});<br>
+}, {<br>
+&nbsp;&nbsp;<span class="property">threshold</span>: <span class="value">0.1</span>, <span class="comment">// 10% 보이면 트리거</span><br>
+&nbsp;&nbsp;<span class="property">rootMargin</span>: <span class="string">'0px 0px -50px 0px'</span> <span class="comment">// 50px 여유</span><br>
+});<br><br>
+document.<span class="function">querySelectorAll</span>(<span class="string">'.reveal'</span>).<span class="function">forEach</span>(el => {<br>
+&nbsp;&nbsp;observer.<span class="function">observe</span>(el);<br>
+});
+            </code>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 3: Stagger(순차) 애니메이션</h2>
+            <div class="qa-block">
+                <div class="question">Q: 여러 요소가 순차적으로 나타나게 하려면?</div>
+                <div class="answer">
+                    <strong>transition-delay</strong>를 각 요소마다 다르게 주면 됩니다!<br><br>
+                    CSS 변수를 활용하면 더 깔끔하게 관리할 수 있어요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>Stagger 애니메이션</h3>
+            <div class="stagger-demo" id="staggerDemo">
+                <div class="stagger-item" style="transition-delay: 0ms;"></div>
+                <div class="stagger-item" style="transition-delay: 50ms;"></div>
+                <div class="stagger-item" style="transition-delay: 100ms;"></div>
+                <div class="stagger-item" style="transition-delay: 150ms;"></div>
+                <div class="stagger-item" style="transition-delay: 200ms;"></div>
+                <div class="stagger-item" style="transition-delay: 250ms;"></div>
+                <div class="stagger-item" style="transition-delay: 300ms;"></div>
+                <div class="stagger-item" style="transition-delay: 350ms;"></div>
+            </div>
+            <button class="trigger-btn" onclick="triggerStagger()">애니메이션 재생</button>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">/* CSS: Stagger 효과 */</span><br>
+<span class="selector">.stagger-item</span> {<br>
+&nbsp;&nbsp;<span class="property">opacity</span>: <span class="value">0</span>;<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="value">translateY(20px)</span>;<br>
+&nbsp;&nbsp;<span class="property">transition</span>: <span class="value">all 0.4s ease-out</span>;<br>
+}<br><br>
+<span class="comment">/* 각 요소에 delay 적용 */</span><br>
+<span class="selector">.stagger-item:nth-child(1)</span> { <span class="property">transition-delay</span>: <span class="value">0ms</span>; }<br>
+<span class="selector">.stagger-item:nth-child(2)</span> { <span class="property">transition-delay</span>: <span class="value">50ms</span>; }<br>
+<span class="selector">.stagger-item:nth-child(3)</span> { <span class="property">transition-delay</span>: <span class="value">100ms</span>; }<br>
+<span class="comment">/* ... */</span><br><br>
+<span class="comment">/* 또는 CSS 변수 활용 */</span><br>
+<span class="selector">.stagger-item</span> {<br>
+&nbsp;&nbsp;<span class="property">transition-delay</span>: <span class="value">calc(var(--i) * 50ms)</span>;<br>
+}
+            </code>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 4: 스크롤 진행률 표시</h2>
+            <div class="qa-block">
+                <div class="question">Q: 페이지 스크롤 진행률을 보여주려면?</div>
+                <div class="answer">
+                    스크롤 이벤트를 감지해서 <strong>프로그레스 바의 width를 조절</strong>하면 됩니다.<br><br>
+                    블로그 글이나 긴 콘텐츠 페이지에서 많이 사용해요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>스크롤 진행률 바</h3>
+            <div class="progress-demo">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p class="tip-text">이 페이지를 스크롤하면 위 바가 채워집니다</p>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">// 스크롤 진행률 계산</span><br>
+window.<span class="function">addEventListener</span>(<span class="string">'scroll'</span>, () => {<br>
+&nbsp;&nbsp;<span class="keyword">const</span> scrollTop = document.documentElement.scrollTop;<br>
+&nbsp;&nbsp;<span class="keyword">const</span> scrollHeight = document.documentElement.scrollHeight;<br>
+&nbsp;&nbsp;<span class="keyword">const</span> clientHeight = document.documentElement.clientHeight;<br><br>
+&nbsp;&nbsp;<span class="keyword">const</span> progress = (scrollTop / (scrollHeight - clientHeight)) * <span class="value">100</span>;<br>
+&nbsp;&nbsp;progressBar.style.width = progress + <span class="string">'%'</span>;<br>
+});
+            </code>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 5: 패럴랙스 효과</h2>
+            <div class="qa-block">
+                <div class="question">Q: 패럴랙스(Parallax)가 뭔가요?</div>
+                <div class="answer">
+                    스크롤 속도에 따라 <strong>레이어별로 다르게 움직이는 효과</strong>입니다.<br><br>
+                    배경은 천천히, 전경은 빠르게 움직여 <strong>깊이감(Depth)</strong>을 만들어요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>패럴랙스 개념</h3>
+            <div class="parallax-demo" id="parallaxDemo">
+                <div class="parallax-layer parallax-bg">SCROLL</div>
+                <div class="parallax-layer parallax-fg">패럴랙스 효과</div>
+            </div>
+            <p class="tip-text">배경과 전경이 다른 속도로 움직이면 입체감이 생깁니다</p>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">/* CSS 패럴랙스 (간단 버전) */</span><br>
+<span class="selector">.parallax-container</span> {<br>
+&nbsp;&nbsp;<span class="property">perspective</span>: <span class="value">1px</span>;<br>
+&nbsp;&nbsp;<span class="property">height</span>: <span class="value">100vh</span>;<br>
+&nbsp;&nbsp;<span class="property">overflow-x</span>: <span class="value">hidden</span>;<br>
+&nbsp;&nbsp;<span class="property">overflow-y</span>: <span class="value">auto</span>;<br>
+}<br><br>
+<span class="selector">.parallax-bg</span> {<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="value">translateZ(-1px) scale(2)</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* 뒤로 밀어서 느리게 움직임 */</span><br>
+}<br><br>
+<span class="selector">.parallax-fg</span> {<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="value">translateZ(0)</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* 기본 속도로 움직임 */</span><br>
+}
+            </code>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"스크롤하면 요소가 아래에서 위로 나타나게 해줘"</li>
+                <li>"카드들이 순차적으로 나타나는 stagger 효과"</li>
+                <li>"스크롤 진행률 표시하는 프로그레스 바 추가"</li>
+                <li>"Intersection Observer로 스크롤 애니메이션 구현"</li>
+                <li>"패럴랙스 효과로 배경 느리게 움직이게"</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>스크롤 애니메이션 팁</h4>
+            <ul>
+                <li><strong>적당히 사용</strong>: 너무 많으면 산만하고 피로함</li>
+                <li><strong>성능 고려</strong>: transform, opacity만 애니메이션 (layout 변경 피함)</li>
+                <li><strong>모바일 테스트</strong>: 터치 스크롤에서도 부드러운지 확인</li>
+                <li><strong>접근성</strong>: prefers-reduced-motion 미디어 쿼리 지원</li>
+                <li><strong>threshold 조절</strong>: 요소가 얼마나 보여야 트리거할지</li>
+            </ul>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">/* 모션 감소 선호 사용자를 위한 처리 */</span><br>
+<span class="selector">@media (prefers-reduced-motion: reduce)</span> {<br>
+&nbsp;&nbsp;<span class="selector">.reveal</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">opacity</span>: <span class="value">1</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">transform</span>: <span class="value">none</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">transition</span>: <span class="value">none</span>;<br>
+&nbsp;&nbsp;}<br>
+}
+            </code>
+        </div>
+
+        <div class="reference-links">
+            <h4>더 알아보기</h4>
+            <a href="https://scrollrevealjs.org/" target="_blank">ScrollReveal.js</a>
+            <a href="https://michalsnik.github.io/aos/" target="_blank">AOS Library</a>
+            <a href="https://locomotivemtl.github.io/locomotive-scroll/" target="_blank">Locomotive Scroll</a>
+            <a href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API" target="_blank">MDN: Intersection Observer</a>
+        </div>
+
         <div class="nav-buttons">
-            <a href="../" class="nav-btn back">← 목록으로</a>
+            <a href="../topic02/" class="nav-btn prev">← 이전: 마이크로 인터랙션</a>
+            <a href="../topic04/" class="nav-btn next">다음: 페이지 전환 →</a>
         </div>
     </div>
+
+    <script>
+        // Scroll Demo
+        const scrollDemo = document.getElementById('scrollDemo');
+        const scrollItems = scrollDemo.querySelectorAll('.scroll-item');
+
+        scrollDemo.addEventListener('scroll', () => {
+            scrollItems.forEach(item => {
+                const rect = item.getBoundingClientRect();
+                const demoRect = scrollDemo.getBoundingClientRect();
+                if (rect.top < demoRect.bottom - 50) {
+                    item.classList.add('visible');
+                }
+            });
+        });
+
+        // Initial check
+        setTimeout(() => {
+            scrollItems[0].classList.add('visible');
+        }, 300);
+
+        // Stagger Demo
+        function triggerStagger() {
+            const staggerItems = document.querySelectorAll('.stagger-item');
+            staggerItems.forEach(item => item.classList.remove('visible'));
+            setTimeout(() => {
+                staggerItems.forEach(item => item.classList.add('visible'));
+            }, 100);
+        }
+
+        // Progress Bar
+        const progressBar = document.getElementById('progressBar');
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight;
+            const clientHeight = document.documentElement.clientHeight;
+            const progress = (scrollTop / (scrollHeight - clientHeight)) * 100;
+            progressBar.style.width = progress + '%';
+        });
+
+        // Initial stagger animation
+        setTimeout(triggerStagger, 500);
+    </script>
 </body>
 </html>

@@ -3,45 +3,475 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon - Section 6</title>
+    <title>인풋 & 폼 디자인 - 프론트엔드 디자인 마스터</title>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
         .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         .nav a { color: #06b6d4; text-decoration: none; font-weight: 500; }
-        .header { background: linear-gradient(135deg, rgba(06, b6, d4, 0.8) 0%, #06b6d4 100%); color: white; padding: 120px 20px; text-align: center; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .header h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .header .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 300; }
-        .container { max-width: 600px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-        .coming-soon-icon { font-size: 4rem; margin-bottom: 30px; }
-        .message { background: white; border-radius: 16px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #06b6d4; margin-bottom: 30px; }
-        .message h2 { color: #06b6d4; font-size: 1.5rem; margin-bottom: 15px; }
-        .message p { color: #666; font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        .status { display: inline-block; background: linear-gradient(135deg, #06b6d420 0%, #06b6d440 100%); color: #06b6d4; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-top: 15px; }
-        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
+        .header { background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #06b6d4; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #cffafe; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #06b6d4; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #0891b2; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        /* Input Styles */
+        .input-showcase { display: flex; flex-direction: column; gap: 25px; }
+        .input-group { display: flex; flex-direction: column; gap: 8px; }
+        .input-label { font-size: 0.9rem; font-weight: 500; color: #374151; }
+
+        .input-basic {
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+        .input-basic:focus {
+            border-color: #06b6d4;
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+        .input-basic::placeholder { color: #9ca3af; }
+
+        /* Floating Label */
+        .floating-group {
+            position: relative;
+            margin-top: 10px;
+        }
+        .floating-input {
+            width: 100%;
+            padding: 20px 16px 8px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            outline: none;
+            background: white;
+        }
+        .floating-input:focus {
+            border-color: #06b6d4;
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+        .floating-label {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            pointer-events: none;
+            background: white;
+            padding: 0 4px;
+        }
+        .floating-input:focus + .floating-label,
+        .floating-input:not(:placeholder-shown) + .floating-label {
+            top: 0;
+            font-size: 0.75rem;
+            color: #06b6d4;
+        }
+
+        /* Validation States */
+        .input-success {
+            border-color: #22c55e !important;
+        }
+        .input-success:focus {
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1) !important;
+        }
+        .input-error {
+            border-color: #ef4444 !important;
+        }
+        .input-error:focus {
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+        }
+        .helper-text {
+            font-size: 0.8rem;
+            margin-top: 4px;
+        }
+        .helper-success { color: #22c55e; }
+        .helper-error { color: #ef4444; }
+
+        /* Input with Icon */
+        .input-icon-group {
+            position: relative;
+        }
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1.1rem;
+        }
+        .input-with-icon {
+            padding-left: 44px;
+        }
+
+        /* Select */
+        .select-styled {
+            appearance: none;
+            background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
+            padding-right: 44px;
+            cursor: pointer;
+        }
+
+        /* Checkbox & Radio */
+        .check-group { display: flex; flex-wrap: wrap; gap: 20px; }
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .custom-checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #d1d5db;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .check-item input { display: none; }
+        .check-item input:checked + .custom-checkbox {
+            background: #06b6d4;
+            border-color: #06b6d4;
+        }
+        .check-item input:checked + .custom-checkbox::after {
+            content: '';
+            width: 6px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            margin-bottom: 2px;
+        }
+        .custom-radio {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #d1d5db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .check-item input:checked + .custom-radio {
+            border-color: #06b6d4;
+        }
+        .check-item input:checked + .custom-radio::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: #06b6d4;
+            border-radius: 50%;
+        }
+
+        /* Toggle Switch */
+        .toggle-container { display: flex; align-items: center; gap: 12px; }
+        .toggle-switch {
+            width: 52px;
+            height: 28px;
+            background: #d1d5db;
+            border-radius: 14px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .toggle-input { display: none; }
+        .toggle-input:checked + .toggle-switch {
+            background: #06b6d4;
+        }
+        .toggle-input:checked + .toggle-switch::after {
+            left: calc(100% - 25px);
+        }
+
+        .code-block {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .code-block .comment { color: #9ca3af; }
+        .code-block .property { color: #7dd3fc; }
+        .code-block .value { color: #fcd34d; }
+
+        .highlight-box { background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #0891b2; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #155e75; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .reference-links { background: #f0fdf4; border-radius: 12px; padding: 25px; margin-top: 30px; }
+        .reference-links h4 { color: #166534; margin-bottom: 15px; }
+        .reference-links a { display: inline-block; background: white; padding: 10px 16px; border-radius: 8px; margin: 5px; text-decoration: none; color: #166534; font-weight: 500; transition: all 0.2s; }
+        .reference-links a:hover { background: #166534; color: white; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
         .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-        .nav-btn.back { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
         .nav-btn.next { background: #06b6d4; color: white; }
-        .nav-btn:hover { opacity: 0.9; }
     </style>
 </head>
 <body>
-    <nav class="nav"><a href="../">← Section 6: 컴포넌트 디자인</a></nav>
+    <nav class="nav"><a href="../">← Section 6: UI 컴포넌트 디자인</a></nav>
     <header class="header">
-        <h1 class="coming-soon-icon">🚀</h1>
-        <h1>Coming Soon</h1>
-        <p class="subtitle">Topic 02 - 준비 중입니다</p>
+        <h1>Topic 02: 인풋 & 폼 디자인</h1>
+        <p>플로팅 라벨, 유효성 검사 표시, 체크박스, 토글 스위치 디자인</p>
     </header>
     <div class="container">
-        <div class="message">
-            <h2>콘텐츠 준비 중</h2>
-            <p>이 주제의 콘텐츠는 현재 준비 중입니다.</p>
-            <p>곧 유용한 정보와 실전 가이드를 담은 콘텐츠를 업데이트할 예정이니 기대해주세요!</p>
-            <div class="status">⏳ 준비 중</div>
+        <div class="part">
+            <h2 class="part-title">Part 1: 기본 인풋 디자인</h2>
+            <div class="qa-block">
+                <div class="question">Q: 인풋 필드 디자인에서 가장 중요한 것은 무엇인가요?</div>
+                <div class="answer">
+                    <strong>명확한 피드백</strong>이 가장 중요해요!<br><br>
+                    사용자가 알아야 할 것:<br>
+                    - 지금 <strong>어디에</strong> 입력하고 있는지 (포커스 상태)<br>
+                    - 입력이 <strong>올바른지</strong> (유효성 검사)<br>
+                    - <strong>무엇을</strong> 입력해야 하는지 (라벨, 플레이스홀더)
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 인풋에 포커스 효과는 왜 필요한가요?</div>
+                <div class="answer">
+                    키보드로 폼을 탐색할 때 <strong>"지금 어디에 있지?"</strong>를 알려주기 위해서에요.<br><br>
+                    좋은 포커스 효과:<br>
+                    - <strong>테두리 색상 변경</strong>: 브랜드 컬러로<br>
+                    - <strong>그림자 추가</strong>: box-shadow로 부드럽게<br>
+                    - 둘 다 함께 사용하면 더 명확해요!
+                </div>
+            </div>
         </div>
+
+        <div class="visual-demo">
+            <h3>기본 인풋 스타일</h3>
+            <div class="input-showcase">
+                <div class="input-group">
+                    <label class="input-label">기본 인풋</label>
+                    <input type="text" class="input-basic" placeholder="이름을 입력하세요">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">아이콘이 있는 인풋</label>
+                    <div class="input-icon-group">
+                        <span class="input-icon">@</span>
+                        <input type="email" class="input-basic input-with-icon" placeholder="이메일 주소">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">셀렉트 박스</label>
+                    <select class="input-basic select-styled">
+                        <option>옵션을 선택하세요</option>
+                        <option>옵션 1</option>
+                        <option>옵션 2</option>
+                        <option>옵션 3</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: 플로팅 라벨</h2>
+            <div class="qa-block">
+                <div class="question">Q: 플로팅 라벨이 뭔가요? 일반 라벨과 뭐가 다른가요?</div>
+                <div class="answer">
+                    플로팅 라벨은 <strong>인풋 안에 있다가 포커스되면 위로 올라가는</strong> 라벨이에요!<br><br>
+                    장점:<br>
+                    - 공간을 효율적으로 사용<br>
+                    - 입력 중에도 라벨이 보임<br>
+                    - 모던하고 세련된 느낌<br><br>
+                    Material Design에서 유명해진 패턴이에요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>플로팅 라벨 인풋</h3>
+            <div class="input-showcase">
+                <div class="floating-group">
+                    <input type="text" class="floating-input" placeholder=" ">
+                    <label class="floating-label">이름</label>
+                </div>
+                <div class="floating-group">
+                    <input type="email" class="floating-input" placeholder=" ">
+                    <label class="floating-label">이메일 주소</label>
+                </div>
+                <div class="floating-group">
+                    <input type="password" class="floating-input" placeholder=" ">
+                    <label class="floating-label">비밀번호</label>
+                </div>
+            </div>
+            <p style="text-align: center; color: #6b7280; margin-top: 15px; font-size: 0.9rem;">
+                인풋을 클릭하면 라벨이 위로 올라갑니다
+            </p>
+        </div>
+
+        <div class="code-block">
+<span class="comment">/* 플로팅 라벨 CSS */</span>
+<span class="property">.floating-input</span>:focus + <span class="property">.floating-label</span>,
+<span class="property">.floating-input</span>:not(:placeholder-shown) + <span class="property">.floating-label</span> {
+    <span class="property">top</span>: <span class="value">0</span>;
+    <span class="property">font-size</span>: <span class="value">0.75rem</span>;
+    <span class="property">color</span>: <span class="value">#06b6d4</span>;
+}
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 3: 유효성 검사 표시</h2>
+            <div class="qa-block">
+                <div class="question">Q: 유효성 검사 결과를 어떻게 보여줘야 할까요?</div>
+                <div class="answer">
+                    색상과 아이콘으로 <strong>즉시 피드백</strong>을 제공하세요!<br><br>
+                    - <strong style="color: #22c55e;">초록색</strong>: 성공, 유효함<br>
+                    - <strong style="color: #ef4444;">빨간색</strong>: 에러, 수정 필요<br>
+                    - 테두리 + 헬퍼 텍스트 조합이 효과적<br><br>
+                    에러 메시지는 <strong>무엇이 잘못됐는지</strong>와 <strong>어떻게 고치는지</strong>를 알려주세요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>유효성 검사 상태</h3>
+            <div class="input-showcase">
+                <div class="input-group">
+                    <label class="input-label">성공 상태</label>
+                    <input type="text" class="input-basic input-success" value="valid@email.com">
+                    <span class="helper-text helper-success">올바른 이메일 형식입니다</span>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">에러 상태</label>
+                    <input type="text" class="input-basic input-error" value="invalid-email">
+                    <span class="helper-text helper-error">올바른 이메일 형식이 아닙니다</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 4: 체크박스, 라디오, 토글</h2>
+            <div class="qa-block">
+                <div class="question">Q: 기본 체크박스가 못생겼어요. 커스텀 가능한가요?</div>
+                <div class="answer">
+                    물론이죠! 기본 input을 숨기고 <strong>가짜 체크박스</strong>를 만들면 돼요.<br><br>
+                    <strong>핵심 테크닉:</strong><br>
+                    1. 실제 input은 <code>display: none</code>으로 숨기기<br>
+                    2. label이나 span으로 커스텀 체크박스 만들기<br>
+                    3. <code>:checked</code> 선택자로 상태 변경
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>커스텀 체크박스 & 라디오</h3>
+            <div class="input-showcase">
+                <div>
+                    <p style="font-weight: 500; margin-bottom: 12px; color: #374151;">체크박스</p>
+                    <div class="check-group">
+                        <label class="check-item">
+                            <input type="checkbox" checked>
+                            <span class="custom-checkbox"></span>
+                            <span>이용약관 동의</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox">
+                            <span class="custom-checkbox"></span>
+                            <span>마케팅 수신 동의</span>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <p style="font-weight: 500; margin-bottom: 12px; color: #374151;">라디오 버튼</p>
+                    <div class="check-group">
+                        <label class="check-item">
+                            <input type="radio" name="plan" checked>
+                            <span class="custom-radio"></span>
+                            <span>무료 플랜</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="radio" name="plan">
+                            <span class="custom-radio"></span>
+                            <span>프로 플랜</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="radio" name="plan">
+                            <span class="custom-radio"></span>
+                            <span>엔터프라이즈</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>iOS 스타일 토글 스위치</h3>
+            <div class="input-showcase" style="align-items: flex-start;">
+                <div class="toggle-container">
+                    <input type="checkbox" id="toggle1" class="toggle-input" checked>
+                    <label for="toggle1" class="toggle-switch"></label>
+                    <span>알림 받기</span>
+                </div>
+                <div class="toggle-container">
+                    <input type="checkbox" id="toggle2" class="toggle-input">
+                    <label for="toggle2" class="toggle-switch"></label>
+                    <span>다크 모드</span>
+                </div>
+                <div class="toggle-container">
+                    <input type="checkbox" id="toggle3" class="toggle-input" checked>
+                    <label for="toggle3" class="toggle-switch"></label>
+                    <span>자동 저장</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"플로팅 라벨 인풋 만들어줘, Material Design 스타일로"</li>
+                <li>"유효성 검사 시 테두리 색상이 바뀌는 인풋"</li>
+                <li>"iOS 스타일 토글 스위치 CSS로"</li>
+                <li>"커스텀 체크박스, 체크되면 시안색 배경"</li>
+                <li>"회원가입 폼 전체 디자인 (이름, 이메일, 비밀번호, 약관동의)"</li>
+            </ul>
+        </div>
+
+        <div class="reference-links">
+            <h4>더 알아보기</h4>
+            <a href="https://web.dev/learn/forms/" target="_blank">web.dev Forms</a>
+            <a href="https://uxdesign.cc/form-design-best-practices-9525c321d759" target="_blank">Form UX 가이드</a>
+            <a href="https://ui.shadcn.com/docs/components/input" target="_blank">shadcn/ui Input</a>
+            <a href="https://www.nngroup.com/articles/web-form-design/" target="_blank">NNGroup 폼 설계</a>
+        </div>
+
         <div class="nav-buttons">
-            <a href="../" class="nav-btn back">← 목록으로</a>
+            <a href="../topic01/" class="nav-btn prev">← 이전: 버튼 디자인</a>
+            <a href="../topic03/" class="nav-btn next">다음: 토스트 & 알림 →</a>
         </div>
     </div>
 </body>

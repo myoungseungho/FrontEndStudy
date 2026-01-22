@@ -3,45 +3,392 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon - Section 9</title>
+    <title>UI 컴포넌트 모음 - 프론트엔드 디자인 마스터</title>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
         .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         .nav a { color: #6366f1; text-decoration: none; font-weight: 500; }
-        .header { background: linear-gradient(135deg, rgba(63, 66, f1, 0.8) 0%, #6366f1 100%); color: white; padding: 120px 20px; text-align: center; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .header h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .header .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 300; }
-        .container { max-width: 600px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-        .coming-soon-icon { font-size: 4rem; margin-bottom: 30px; }
-        .message { background: white; border-radius: 16px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #6366f1; margin-bottom: 30px; }
-        .message h2 { color: #6366f1; font-size: 1.5rem; margin-bottom: 15px; }
-        .message p { color: #666; font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        .status { display: inline-block; background: linear-gradient(135deg, #6366f120 0%, #6366f140 100%); color: #6366f1; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-top: 15px; }
-        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
-        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-        .nav-btn.back { background: #f3f4f6; color: #4b5563; }
+        .header { background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .header p { opacity: 0.9; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #6366f1; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #6366f1; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #4f46e5; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+
+        .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 30px 0; }
+        .resource-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: all 0.3s ease; }
+        .resource-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .resource-header { padding: 20px; background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%); color: white; }
+        .resource-header.shadcn { background: linear-gradient(135deg, #1f2937 0%, #111827 100%); }
+        .resource-header.uiverse { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+        .resource-header.aceternity { background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); }
+        .resource-header.magicui { background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%); }
+        .resource-header.headlessui { background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%); }
+        .resource-header.radix { background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%); }
+        .resource-header.daisyui { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
+        .resource-header.flowbite { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); }
+        .resource-header h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .resource-header .tag { font-size: 0.8rem; opacity: 0.9; }
+        .resource-body { padding: 20px; }
+        .resource-body p { color: #4b5563; font-size: 0.95rem; margin-bottom: 15px; line-height: 1.7; }
+        .resource-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+        .feature-tag { background: #e0e7ff; color: #4f46e5; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; }
+        .resource-link { display: inline-block; background: #6366f1; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: background 0.2s; }
+        .resource-link:hover { background: #4f46e5; }
+
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        .component-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+        .component-type { background: #f8fafc; border-radius: 12px; padding: 20px; text-align: center; }
+        .component-type .icon { font-size: 2rem; margin-bottom: 10px; }
+        .component-type h4 { color: #1f2937; font-size: 0.95rem; margin-bottom: 5px; }
+        .component-type p { color: #64748b; font-size: 0.8rem; }
+
+        .highlight-box { background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #4f46e5; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #3730a3; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .comparison-table th, .comparison-table td { padding: 15px; text-align: left; border-bottom: 1px solid #e5e7eb; font-size: 0.9rem; }
+        .comparison-table th { background: #6366f1; color: white; font-weight: 600; }
+        .comparison-table tr:last-child td { border-bottom: none; }
+        .comparison-table tr:hover td { background: #f8fafc; }
+
+        .code-block { background: #1f2937; border-radius: 8px; padding: 20px; margin: 15px 0; overflow-x: auto; }
+        .code-block code { color: #e5e7eb; font-family: 'Fira Code', monospace; font-size: 0.9rem; }
+        .code-comment { color: #9ca3af; }
+        .code-keyword { color: #c084fc; }
+        .code-string { color: #86efac; }
+        .code-tag { color: #60a5fa; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
+        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; transition: all 0.2s; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
         .nav-btn.next { background: #6366f1; color: white; }
-        .nav-btn:hover { opacity: 0.9; }
+        .nav-btn:hover { transform: translateY(-2px); }
     </style>
 </head>
 <body>
-    <nav class="nav"><a href="../">← Section 9: 고급 기법 & 트렌드</a></nav>
+    <nav class="nav"><a href="../">← Section 9: 영감 & 레퍼런스 허브</a></nav>
     <header class="header">
-        <h1 class="coming-soon-icon">🚀</h1>
-        <h1>Coming Soon</h1>
-        <p class="subtitle">Topic 03 - 준비 중입니다</p>
+        <h1>Topic 03: UI 컴포넌트 모음</h1>
+        <p>shadcn/ui, UI Verse, Aceternity UI 등 복사해서 바로 쓸 수 있는 컴포넌트</p>
     </header>
+
     <div class="container">
-        <div class="message">
-            <h2>콘텐츠 준비 중</h2>
-            <p>이 주제의 콘텐츠는 현재 준비 중입니다.</p>
-            <p>곧 유용한 정보와 실전 가이드를 담은 콘텐츠를 업데이트할 예정이니 기대해주세요!</p>
-            <div class="status">⏳ 준비 중</div>
+        <div class="part">
+            <h2 class="part-title">Part 1: UI 컴포넌트 라이브러리란?</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: UI 컴포넌트 라이브러리가 뭔가요?</div>
+                <div class="answer">
+                    버튼, 카드, 모달 등 <strong>자주 사용하는 UI 요소들을 미리 만들어둔 모음집</strong>입니다.<br><br>
+                    직접 만들면 시간이 오래 걸리는 복잡한 컴포넌트를:
+                    <br>- 복사/붙여넣기로 바로 사용 가능
+                    <br>- 커스터마이징하기 쉬운 구조
+                    <br>- 접근성(a11y) 고려된 설계
+                    <br>- 반응형 디자인 기본 지원
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q: 왜 라이브러리마다 스타일이 다른가요?</div>
+                <div class="answer">
+                    각 라이브러리마다 <strong>철학과 목표</strong>가 다르기 때문입니다.<br><br>
+                    <strong>Headless UI</strong>: 스타일 없음, 로직만 제공 → 완전한 커스텀<br>
+                    <strong>shadcn/ui</strong>: 복사해서 수정하는 방식 → 소유권 100%<br>
+                    <strong>DaisyUI</strong>: Tailwind 위에 기본 스타일 → 빠른 개발<br>
+                    <strong>Aceternity UI</strong>: 화려한 애니메이션 → 인상적인 UI
+                </div>
+            </div>
         </div>
+
+        <div class="visual-demo">
+            <h3>자주 필요한 UI 컴포넌트 유형</h3>
+            <div class="component-types">
+                <div class="component-type">
+                    <div class="icon">[ ]</div>
+                    <h4>Button</h4>
+                    <p>다양한 상태, 크기</p>
+                </div>
+                <div class="component-type">
+                    <div class="icon">[ _ ]</div>
+                    <h4>Input / Form</h4>
+                    <p>유효성 검사 포함</p>
+                </div>
+                <div class="component-type">
+                    <div class="icon">[===]</div>
+                    <h4>Card</h4>
+                    <p>콘텐츠 컨테이너</p>
+                </div>
+                <div class="component-type">
+                    <div class="icon">[X]</div>
+                    <h4>Modal / Dialog</h4>
+                    <p>팝업, 확인창</p>
+                </div>
+                <div class="component-type">
+                    <div class="icon">[v]</div>
+                    <h4>Dropdown</h4>
+                    <p>선택 메뉴</p>
+                </div>
+                <div class="component-type">
+                    <div class="icon">[...]</div>
+                    <h4>Navigation</h4>
+                    <p>네비게이션 바, 탭</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: 핵심 UI 컴포넌트 라이브러리 8선</h2>
+
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-header shadcn">
+                        <h3>shadcn/ui</h3>
+                        <span class="tag">React + Tailwind CSS</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>npm 설치가 아닌 "복사해서 쓰는" 새로운 방식. 코드 소유권이 100% 여러분 것이 됩니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">복사/붙여넣기</span>
+                            <span class="feature-tag">Tailwind</span>
+                            <span class="feature-tag">커스터마이징</span>
+                        </div>
+                        <a href="https://ui.shadcn.com/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header uiverse">
+                        <h3>UI Verse</h3>
+                        <span class="tag">순수 CSS/HTML 컴포넌트</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>커뮤니티가 만든 예쁜 버튼, 카드, 로더 등. 프레임워크 없이 순수 CSS로 바로 사용 가능합니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">순수 CSS</span>
+                            <span class="feature-tag">커뮤니티</span>
+                            <span class="feature-tag">무료</span>
+                        </div>
+                        <a href="https://uiverse.io/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header aceternity">
+                        <h3>Aceternity UI</h3>
+                        <span class="tag">모던 애니메이션 컴포넌트</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>트렌디한 글로우 효과, 3D 카드, 패럴랙스 등 화려한 효과의 컴포넌트 모음입니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">애니메이션</span>
+                            <span class="feature-tag">Framer Motion</span>
+                            <span class="feature-tag">트렌디</span>
+                        </div>
+                        <a href="https://ui.aceternity.com/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header magicui">
+                        <h3>Magic UI</h3>
+                        <span class="tag">랜딩페이지용 컴포넌트</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>랜딩페이지에 특화된 애니메이션 텍스트, 카운터, 배지 등 인상적인 요소들을 제공합니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">랜딩페이지</span>
+                            <span class="feature-tag">애니메이션</span>
+                            <span class="feature-tag">React</span>
+                        </div>
+                        <a href="https://magicui.design/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header headlessui">
+                        <h3>Headless UI</h3>
+                        <span class="tag">스타일 없는 접근성 컴포넌트</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>Tailwind Labs에서 만든 완전 무스타일 컴포넌트. 로직과 접근성만 제공하고 스타일은 100% 자유입니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">Headless</span>
+                            <span class="feature-tag">접근성</span>
+                            <span class="feature-tag">Tailwind Labs</span>
+                        </div>
+                        <a href="https://headlessui.com/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header radix">
+                        <h3>Radix UI</h3>
+                        <span class="tag">저수준 UI 프리미티브</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>shadcn/ui의 기반이 되는 라이브러리. 접근성과 키보드 네비게이션이 완벽하게 구현되어 있습니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">프리미티브</span>
+                            <span class="feature-tag">접근성</span>
+                            <span class="feature-tag">shadcn 기반</span>
+                        </div>
+                        <a href="https://www.radix-ui.com/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header daisyui">
+                        <h3>DaisyUI</h3>
+                        <span class="tag">Tailwind CSS 컴포넌트</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>Tailwind 위에서 동작하는 컴포넌트 라이브러리. 클래스 하나로 예쁜 버튼, 카드 등을 만들 수 있습니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">Tailwind 플러그인</span>
+                            <span class="feature-tag">테마</span>
+                            <span class="feature-tag">빠른 개발</span>
+                        </div>
+                        <a href="https://daisyui.com/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header flowbite">
+                        <h3>Flowbite</h3>
+                        <span class="tag">Tailwind 기반 컴포넌트</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>450개 이상의 Tailwind 컴포넌트. React, Vue, Svelte 등 다양한 프레임워크 버전을 제공합니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">다양한 프레임워크</span>
+                            <span class="feature-tag">450+ 컴포넌트</span>
+                            <span class="feature-tag">무료/프로</span>
+                        </div>
+                        <a href="https://flowbite.com/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 3: 라이브러리별 특징 비교</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: 어떤 라이브러리를 써야 하나요?</div>
+                <div class="answer">
+                    프로젝트 상황과 팀의 기술 스택에 따라 다릅니다. 아래 표를 참고하세요.
+                </div>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>라이브러리</th>
+                        <th>방식</th>
+                        <th>추천 상황</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>shadcn/ui</strong></td>
+                        <td>복사 후 수정</td>
+                        <td>React + Tailwind, 커스텀 많을 때</td>
+                    </tr>
+                    <tr>
+                        <td><strong>UI Verse</strong></td>
+                        <td>순수 CSS 복사</td>
+                        <td>프레임워크 없이 예쁜 효과 필요할 때</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Aceternity UI</strong></td>
+                        <td>복사 후 수정</td>
+                        <td>화려한 애니메이션이 필요할 때</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Headless UI</strong></td>
+                        <td>npm 설치</td>
+                        <td>100% 커스텀 스타일, 접근성 중요</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DaisyUI</strong></td>
+                        <td>Tailwind 플러그인</td>
+                        <td>빠른 프로토타이핑, 테마 필요</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Flowbite</strong></td>
+                        <td>복사 또는 npm</td>
+                        <td>다양한 프레임워크 지원 필요</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 4: 실전 활용 팁</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: shadcn/ui는 어떻게 사용하나요?</div>
+                <div class="answer">
+                    <strong>설치가 아닌 "추가"</strong> 방식입니다. CLI로 컴포넌트를 프로젝트에 직접 복사합니다.
+                </div>
+            </div>
+
+            <div class="code-block">
+                <code>
+<span class="code-comment"># 초기 설정</span><br>
+npx shadcn@latest init<br><br>
+<span class="code-comment"># 버튼 컴포넌트 추가</span><br>
+npx shadcn@latest add button<br><br>
+<span class="code-comment"># 여러 컴포넌트 한번에 추가</span><br>
+npx shadcn@latest add card dialog input
+                </code>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q: UI Verse 컴포넌트는 어떻게 사용하나요?</div>
+                <div class="answer">
+                    사이트에서 마음에 드는 컴포넌트를 찾고, <strong>HTML + CSS를 복사</strong>해서 바로 사용하면 됩니다.
+                    프레임워크에 종속되지 않아서 어디서든 쓸 수 있어요!
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q: 여러 라이브러리를 섞어서 써도 되나요?</div>
+                <div class="answer">
+                    가능하지만 <strong>주의가 필요</strong>합니다!<br><br>
+                    <strong>괜찮은 조합</strong>: shadcn/ui + Aceternity UI (둘 다 복사 방식)<br>
+                    <strong>주의할 조합</strong>: 여러 CSS 프레임워크 (스타일 충돌 가능)<br><br>
+                    같은 프로젝트에서는 가능하면 <strong>하나의 기반 라이브러리</strong>를 정하고,
+                    특별한 효과가 필요할 때만 다른 것을 추가하는 게 좋습니다.
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>핵심 정리</h4>
+            <ul>
+                <li><strong>shadcn/ui</strong>: React + Tailwind 프로젝트의 표준, 복사해서 수정</li>
+                <li><strong>UI Verse</strong>: 프레임워크 없이 예쁜 버튼, 효과가 필요할 때</li>
+                <li><strong>Aceternity UI / Magic UI</strong>: 화려한 애니메이션 효과</li>
+                <li><strong>Headless UI / Radix</strong>: 접근성 중요, 스타일 100% 커스텀</li>
+                <li><strong>DaisyUI</strong>: 빠른 개발, 테마 시스템 활용</li>
+            </ul>
+        </div>
+
         <div class="nav-buttons">
-            <a href="../" class="nav-btn back">← 목록으로</a>
+            <a href="../topic02/" class="nav-btn prev">← 이전: 랜딩페이지 영감</a>
+            <a href="../topic04/" class="nav-btn next">다음: CSS/JS 라이브러리 →</a>
         </div>
     </div>
 </body>

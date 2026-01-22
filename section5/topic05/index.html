@@ -3,45 +3,619 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon - Section 5</title>
+    <title>로딩 애니메이션 - 프론트엔드 디자인 마스터</title>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
         .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         .nav a { color: #f97316; text-decoration: none; font-weight: 500; }
-        .header { background: linear-gradient(135deg, rgba(f9, 73, 16, 0.8) 0%, #f97316 100%); color: white; padding: 120px 20px; text-align: center; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .header h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .header .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 300; }
-        .container { max-width: 600px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-        .coming-soon-icon { font-size: 4rem; margin-bottom: 30px; }
-        .message { background: white; border-radius: 16px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #f97316; margin-bottom: 30px; }
-        .message h2 { color: #f97316; font-size: 1.5rem; margin-bottom: 15px; }
-        .message p { color: #666; font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        .status { display: inline-block; background: linear-gradient(135deg, #f9731620 0%, #f9731640 100%); color: #f97316; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-top: 15px; }
-        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
+        .header { background: linear-gradient(135deg, #fb923c 0%, #f97316 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #f97316; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #fed7aa; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #f97316; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #ea580c; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        /* Spinner Loaders */
+        .loader-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+        .loader-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .loader-label { font-size: 0.8rem; color: #6b7280; }
+
+        /* Classic Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #fed7aa;
+            border-top-color: #f97316;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Dots Loader */
+        .dots {
+            display: flex;
+            gap: 8px;
+        }
+        .dots span {
+            width: 10px;
+            height: 10px;
+            background: #f97316;
+            border-radius: 50%;
+            animation: bounce 0.6s ease-in-out infinite;
+        }
+        .dots span:nth-child(2) { animation-delay: 0.1s; }
+        .dots span:nth-child(3) { animation-delay: 0.2s; }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Pulse Loader */
+        .pulse {
+            width: 40px;
+            height: 40px;
+            background: #f97316;
+            border-radius: 50%;
+            animation: pulse 1s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Ring Loader */
+        .ring {
+            width: 40px;
+            height: 40px;
+            border: 3px solid transparent;
+            border-top-color: #f97316;
+            border-bottom-color: #f97316;
+            border-radius: 50%;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        /* Bars Loader */
+        .bars {
+            display: flex;
+            gap: 4px;
+            height: 30px;
+            align-items: flex-end;
+        }
+        .bars span {
+            width: 6px;
+            background: #f97316;
+            border-radius: 3px;
+            animation: bars 0.8s ease-in-out infinite;
+        }
+        .bars span:nth-child(1) { animation-delay: 0s; height: 15px; }
+        .bars span:nth-child(2) { animation-delay: 0.1s; height: 25px; }
+        .bars span:nth-child(3) { animation-delay: 0.2s; height: 20px; }
+        .bars span:nth-child(4) { animation-delay: 0.3s; height: 30px; }
+        @keyframes bars {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.5); }
+        }
+
+        /* Square Loader */
+        .square {
+            width: 40px;
+            height: 40px;
+            background: #f97316;
+            animation: square 1.2s ease-in-out infinite;
+        }
+        @keyframes square {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(90deg); }
+            50% { transform: rotate(180deg); }
+            75% { transform: rotate(270deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Progress Bar Loader */
+        .progress-loader {
+            width: 100%;
+            max-width: 200px;
+            height: 6px;
+            background: #fed7aa;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-loader-bar {
+            width: 30%;
+            height: 100%;
+            background: #f97316;
+            border-radius: 3px;
+            animation: progress 1.5s ease-in-out infinite;
+        }
+        @keyframes progress {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(400%); }
+        }
+
+        /* Skeleton Loader */
+        .skeleton-demo {
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 12px;
+        }
+        .skeleton-card {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+        .skeleton-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        .skeleton-content { flex: 1; }
+        .skeleton-line {
+            height: 12px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            margin-bottom: 10px;
+        }
+        .skeleton-line:last-child { width: 60%; margin-bottom: 0; }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Button Loading State */
+        .btn-loading-demo {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-demo {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        .btn-primary {
+            background: #f97316;
+            color: white;
+        }
+        .btn-outline {
+            background: white;
+            color: #f97316;
+            border: 2px solid #f97316;
+        }
+        .btn-spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+        .btn-outline .btn-spinner {
+            border-color: rgba(249, 115, 22, 0.3);
+            border-top-color: #f97316;
+        }
+
+        /* Full Page Loader */
+        .fullpage-demo {
+            position: relative;
+            height: 200px;
+            background: #1f2937;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        .fullpage-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255,255,255,0.2);
+            border-top-color: #f97316;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        .fullpage-text {
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #1f2937;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        .code-block code {
+            color: #e5e7eb;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+        .code-block .comment { color: #6b7280; }
+        .code-block .property { color: #fb923c; }
+        .code-block .value { color: #a5f3fc; }
+        .code-block .selector { color: #c4b5fd; }
+        .code-block .keyword { color: #f472b6; }
+
+        .highlight-box { background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #ea580c; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #9a3412; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .reference-links { background: #fff7ed; border-radius: 12px; padding: 25px; margin-top: 30px; }
+        .reference-links h4 { color: #ea580c; margin-bottom: 15px; }
+        .reference-links a { display: inline-block; background: white; padding: 10px 16px; border-radius: 8px; margin: 5px; text-decoration: none; color: #ea580c; font-weight: 500; transition: all 0.2s; }
+        .reference-links a:hover { background: #f97316; color: white; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
         .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-        .nav-btn.back { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
         .nav-btn.next { background: #f97316; color: white; }
-        .nav-btn:hover { opacity: 0.9; }
+
+        .tip-text { font-size: 0.85rem; color: #6b7280; text-align: center; margin-top: 15px; }
     </style>
 </head>
 <body>
-    <nav class="nav"><a href="../">← Section 5: 인터랙션 & 애니메이션</a></nav>
+    <nav class="nav"><a href="../">← Section 5: 애니메이션 & 모션</a></nav>
     <header class="header">
-        <h1 class="coming-soon-icon">🚀</h1>
-        <h1>Coming Soon</h1>
-        <p class="subtitle">Topic 05 - 준비 중입니다</p>
+        <h1>Topic 05: 로딩 애니메이션</h1>
+        <p>기다림을 즐겁게 만드는 로딩 디자인</p>
     </header>
     <div class="container">
-        <div class="message">
-            <h2>콘텐츠 준비 중</h2>
-            <p>이 주제의 콘텐츠는 현재 준비 중입니다.</p>
-            <p>곧 유용한 정보와 실전 가이드를 담은 콘텐츠를 업데이트할 예정이니 기대해주세요!</p>
-            <div class="status">⏳ 준비 중</div>
+        <div class="part">
+            <h2 class="part-title">Part 1: 로딩 애니메이션의 중요성</h2>
+            <div class="qa-block">
+                <div class="question">Q: 로딩 애니메이션이 왜 필요한가요?</div>
+                <div class="answer">
+                    사용자에게 <strong>"시스템이 일하고 있다"</strong>는 피드백을 줍니다.<br><br>
+                    로딩 표시가 없으면 "멈춘 건가?", "클릭이 안 된 건가?" 불안해져요.
+                    적절한 로딩 애니메이션은 <strong>체감 대기 시간을 줄여줍니다</strong>.
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 어떤 종류의 로딩이 있나요?</div>
+                <div class="answer">
+                    1. <strong>Spinner</strong>: 작은 영역, 버튼 등에 사용<br>
+                    2. <strong>Progress Bar</strong>: 진행률을 알 수 있을 때<br>
+                    3. <strong>Skeleton</strong>: 콘텐츠 형태를 미리 보여줌<br>
+                    4. <strong>Full Page</strong>: 초기 로딩, 페이지 전환 시
+                </div>
+            </div>
         </div>
+
+        <div class="visual-demo">
+            <h3>스피너 로딩 모음</h3>
+            <div class="loader-grid">
+                <div class="loader-item">
+                    <div class="spinner"></div>
+                    <span class="loader-label">Classic</span>
+                </div>
+                <div class="loader-item">
+                    <div class="dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span class="loader-label">Dots</span>
+                </div>
+                <div class="loader-item">
+                    <div class="pulse"></div>
+                    <span class="loader-label">Pulse</span>
+                </div>
+                <div class="loader-item">
+                    <div class="ring"></div>
+                    <span class="loader-label">Ring</span>
+                </div>
+                <div class="loader-item">
+                    <div class="bars">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span class="loader-label">Bars</span>
+                </div>
+                <div class="loader-item">
+                    <div class="square"></div>
+                    <span class="loader-label">Square</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: 기본 스피너 만들기</h2>
+            <div class="qa-block">
+                <div class="question">Q: CSS만으로 스피너를 만들 수 있나요?</div>
+                <div class="answer">
+                    네! <code>border</code>와 <code>@keyframes rotate</code>만 있으면 됩니다.
+                </div>
+            </div>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">/* 기본 스피너 */</span><br>
+<span class="selector">.spinner</span> {<br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="value">40px</span>;<br>
+&nbsp;&nbsp;<span class="property">height</span>: <span class="value">40px</span>;<br>
+&nbsp;&nbsp;<span class="property">border</span>: <span class="value">3px solid #fed7aa</span>; <span class="comment">/* 배경 색 */</span><br>
+&nbsp;&nbsp;<span class="property">border-top-color</span>: <span class="value">#f97316</span>; <span class="comment">/* 강조 색 */</span><br>
+&nbsp;&nbsp;<span class="property">border-radius</span>: <span class="value">50%</span>;<br>
+&nbsp;&nbsp;<span class="property">animation</span>: <span class="value">spin 0.8s linear infinite</span>;<br>
+}<br><br>
+<span class="selector">@keyframes spin</span> {<br>
+&nbsp;&nbsp;<span class="keyword">to</span> { <span class="property">transform</span>: <span class="value">rotate(360deg)</span>; }<br>
+}
+            </code>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">/* 점 3개 로더 */</span><br>
+<span class="selector">.dots span</span> {<br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="value">10px</span>;<br>
+&nbsp;&nbsp;<span class="property">height</span>: <span class="value">10px</span>;<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="value">#f97316</span>;<br>
+&nbsp;&nbsp;<span class="property">border-radius</span>: <span class="value">50%</span>;<br>
+&nbsp;&nbsp;<span class="property">animation</span>: <span class="value">bounce 0.6s ease-in-out infinite</span>;<br>
+}<br><br>
+<span class="comment">/* 순차 delay로 웨이브 효과 */</span><br>
+<span class="selector">.dots span:nth-child(2)</span> { <span class="property">animation-delay</span>: <span class="value">0.1s</span>; }<br>
+<span class="selector">.dots span:nth-child(3)</span> { <span class="property">animation-delay</span>: <span class="value">0.2s</span>; }<br><br>
+<span class="selector">@keyframes bounce</span> {<br>
+&nbsp;&nbsp;<span class="keyword">0%, 100%</span> { <span class="property">transform</span>: <span class="value">translateY(0)</span>; }<br>
+&nbsp;&nbsp;<span class="keyword">50%</span> { <span class="property">transform</span>: <span class="value">translateY(-10px)</span>; }<br>
+}
+            </code>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 3: 프로그레스 바</h2>
+            <div class="qa-block">
+                <div class="question">Q: 진행률을 보여주는 게 더 좋은 경우는?</div>
+                <div class="answer">
+                    <strong>예상 시간을 알 수 있을 때</strong> 프로그레스 바가 좋습니다.<br><br>
+                    파일 업로드, 다운로드, 폼 제출 단계 등에서 사용해요.
+                    "얼마나 남았는지" 알면 기다리기가 더 쉽습니다.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>프로그레스 바</h3>
+            <div class="loader-item" style="width: 100%;">
+                <div class="progress-loader">
+                    <div class="progress-loader-bar"></div>
+                </div>
+                <span class="loader-label">무한 프로그레스 (진행률 모를 때)</span>
+            </div>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">/* 무한 프로그레스 바 */</span><br>
+<span class="selector">.progress-loader</span> {<br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="value">100%</span>;<br>
+&nbsp;&nbsp;<span class="property">height</span>: <span class="value">6px</span>;<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="value">#fed7aa</span>;<br>
+&nbsp;&nbsp;<span class="property">border-radius</span>: <span class="value">3px</span>;<br>
+&nbsp;&nbsp;<span class="property">overflow</span>: <span class="value">hidden</span>;<br>
+}<br><br>
+<span class="selector">.progress-loader-bar</span> {<br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="value">30%</span>;<br>
+&nbsp;&nbsp;<span class="property">height</span>: <span class="value">100%</span>;<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="value">#f97316</span>;<br>
+&nbsp;&nbsp;<span class="property">animation</span>: <span class="value">progress 1.5s ease-in-out infinite</span>;<br>
+}<br><br>
+<span class="selector">@keyframes progress</span> {<br>
+&nbsp;&nbsp;<span class="keyword">0%</span> { <span class="property">transform</span>: <span class="value">translateX(-100%)</span>; }<br>
+&nbsp;&nbsp;<span class="keyword">100%</span> { <span class="property">transform</span>: <span class="value">translateX(400%)</span>; }<br>
+}
+            </code>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 4: 스켈레톤 로딩</h2>
+            <div class="qa-block">
+                <div class="question">Q: 스켈레톤 로딩이 뭔가요?</div>
+                <div class="answer">
+                    콘텐츠가 로드되기 전에 <strong>레이아웃의 "뼈대"</strong>를 먼저 보여주는 방식입니다.<br><br>
+                    사용자는 "곧 여기에 내용이 채워지겠구나"를 직관적으로 알 수 있어요.
+                    Facebook, YouTube, LinkedIn 등에서 많이 사용합니다.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>스켈레톤 로딩</h3>
+            <div class="skeleton-demo">
+                <div class="skeleton-card">
+                    <div class="skeleton-avatar"></div>
+                    <div class="skeleton-content">
+                        <div class="skeleton-line"></div>
+                        <div class="skeleton-line"></div>
+                        <div class="skeleton-line"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">/* 스켈레톤 shimmer 효과 */</span><br>
+<span class="selector">.skeleton</span> {<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="value">linear-gradient(</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="value">90deg,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="value">#e5e7eb 25%,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="value">#f3f4f6 50%,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="value">#e5e7eb 75%</span><br>
+&nbsp;&nbsp;<span class="value">)</span>;<br>
+&nbsp;&nbsp;<span class="property">background-size</span>: <span class="value">200% 100%</span>;<br>
+&nbsp;&nbsp;<span class="property">animation</span>: <span class="value">shimmer 1.5s infinite</span>;<br>
+}<br><br>
+<span class="selector">@keyframes shimmer</span> {<br>
+&nbsp;&nbsp;<span class="keyword">0%</span> { <span class="property">background-position</span>: <span class="value">200% 0</span>; }<br>
+&nbsp;&nbsp;<span class="keyword">100%</span> { <span class="property">background-position</span>: <span class="value">-200% 0</span>; }<br>
+}
+            </code>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 5: 버튼 로딩 상태</h2>
+            <div class="qa-block">
+                <div class="question">Q: 버튼 클릭 후 로딩 상태는 어떻게 보여주나요?</div>
+                <div class="answer">
+                    버튼 내부에 <strong>작은 스피너</strong>를 넣고, 텍스트를 "처리 중..."으로 바꿉니다.<br><br>
+                    버튼을 <strong>disabled</strong> 상태로 만들어 중복 클릭을 방지하는 것도 중요해요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>버튼 로딩 상태</h3>
+            <div class="btn-loading-demo">
+                <button class="btn-demo btn-primary">
+                    <div class="btn-spinner"></div>
+                    처리 중...
+                </button>
+                <button class="btn-demo btn-outline">
+                    <div class="btn-spinner"></div>
+                    로딩 중...
+                </button>
+                <button class="btn-demo btn-primary" style="opacity: 0.7; cursor: not-allowed;">
+                    저장하기
+                </button>
+            </div>
+            <p class="tip-text">로딩 중에는 버튼을 비활성화하여 중복 클릭 방지</p>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">/* 버튼 내 스피너 */</span><br>
+<span class="selector">.btn-spinner</span> {<br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="value">16px</span>;<br>
+&nbsp;&nbsp;<span class="property">height</span>: <span class="value">16px</span>;<br>
+&nbsp;&nbsp;<span class="property">border</span>: <span class="value">2px solid rgba(255,255,255,0.3)</span>;<br>
+&nbsp;&nbsp;<span class="property">border-top-color</span>: <span class="value">white</span>;<br>
+&nbsp;&nbsp;<span class="property">border-radius</span>: <span class="value">50%</span>;<br>
+&nbsp;&nbsp;<span class="property">animation</span>: <span class="value">spin 0.6s linear infinite</span>;<br>
+}<br><br>
+<span class="comment">/* 로딩 중 버튼 */</span><br>
+<span class="selector">.btn.loading</span> {<br>
+&nbsp;&nbsp;<span class="property">pointer-events</span>: <span class="value">none</span>;<br>
+&nbsp;&nbsp;<span class="property">opacity</span>: <span class="value">0.7</span>;<br>
+}
+            </code>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 6: 전체 페이지 로딩</h2>
+            <div class="qa-block">
+                <div class="question">Q: 앱 초기 로딩 화면은 어떻게 만드나요?</div>
+                <div class="answer">
+                    화면 전체를 덮는 오버레이에 <strong>중앙 정렬된 로더</strong>를 배치합니다.<br><br>
+                    브랜드 로고나 애니메이션을 넣어 브랜딩 효과도 줄 수 있어요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>전체 페이지 로딩</h3>
+            <div class="fullpage-demo">
+                <div class="fullpage-spinner"></div>
+                <div class="fullpage-text">데이터를 불러오는 중...</div>
+            </div>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">/* 전체 페이지 로딩 오버레이 */</span><br>
+<span class="selector">.loading-overlay</span> {<br>
+&nbsp;&nbsp;<span class="property">position</span>: <span class="value">fixed</span>;<br>
+&nbsp;&nbsp;<span class="property">inset</span>: <span class="value">0</span>;<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="value">rgba(255, 255, 255, 0.95)</span>;<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="value">flex</span>;<br>
+&nbsp;&nbsp;<span class="property">flex-direction</span>: <span class="value">column</span>;<br>
+&nbsp;&nbsp;<span class="property">align-items</span>: <span class="value">center</span>;<br>
+&nbsp;&nbsp;<span class="property">justify-content</span>: <span class="value">center</span>;<br>
+&nbsp;&nbsp;<span class="property">gap</span>: <span class="value">20px</span>;<br>
+&nbsp;&nbsp;<span class="property">z-index</span>: <span class="value">9999</span>;<br>
+}
+            </code>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"오렌지색 스피너 로딩 애니메이션 만들어줘"</li>
+                <li>"점 3개가 통통 튀는 로딩 효과"</li>
+                <li>"스켈레톤 로딩 shimmer 효과"</li>
+                <li>"버튼 클릭 시 스피너 보여주는 로딩 상태"</li>
+                <li>"전체 화면 로딩 오버레이 만들어줘"</li>
+                <li>"프로그레스 바 무한 반복 애니메이션"</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>로딩 애니메이션 선택 가이드</h4>
+            <ul>
+                <li><strong>빠른 작업 (1초 미만)</strong>: 로딩 표시 불필요 또는 버튼 내 스피너</li>
+                <li><strong>짧은 대기 (1-3초)</strong>: 스피너, 점 로더</li>
+                <li><strong>중간 대기 (3-10초)</strong>: 프로그레스 바 (진행률 알면), 스켈레톤</li>
+                <li><strong>긴 대기 (10초+)</strong>: 진행률 표시 + 예상 시간 텍스트</li>
+                <li><strong>초기 로딩</strong>: 브랜드 로고 + 애니메이션</li>
+            </ul>
+        </div>
+
+        <div class="reference-links">
+            <h4>더 알아보기</h4>
+            <a href="https://loading.io/" target="_blank">Loading.io</a>
+            <a href="https://cssloaders.github.io/" target="_blank">CSS Loaders</a>
+            <a href="https://uiball.com/loaders/" target="_blank">UIBall Loaders</a>
+            <a href="https://samherbert.net/svg-loaders/" target="_blank">SVG Loaders</a>
+        </div>
+
         <div class="nav-buttons">
-            <a href="../" class="nav-btn back">← 목록으로</a>
+            <a href="../topic04/" class="nav-btn prev">← 이전: 페이지 전환</a>
+            <a href="../topic06/" class="nav-btn next">다음: 애니메이션 도구 →</a>
         </div>
     </div>
 </body>

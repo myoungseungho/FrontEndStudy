@@ -3,45 +3,494 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon - Section 6</title>
+    <title>토스트 & 알림 - 프론트엔드 디자인 마스터</title>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
         .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         .nav a { color: #06b6d4; text-decoration: none; font-weight: 500; }
-        .header { background: linear-gradient(135deg, rgba(06, b6, d4, 0.8) 0%, #06b6d4 100%); color: white; padding: 120px 20px; text-align: center; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .header h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .header .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 300; }
-        .container { max-width: 600px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-        .coming-soon-icon { font-size: 4rem; margin-bottom: 30px; }
-        .message { background: white; border-radius: 16px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #06b6d4; margin-bottom: 30px; }
-        .message h2 { color: #06b6d4; font-size: 1.5rem; margin-bottom: 15px; }
-        .message p { color: #666; font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        .status { display: inline-block; background: linear-gradient(135deg, #06b6d420 0%, #06b6d440 100%); color: #06b6d4; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-top: 15px; }
-        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
+        .header { background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #06b6d4; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #cffafe; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #06b6d4; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #0891b2; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        /* Toast Styles */
+        .toast-showcase { display: flex; flex-direction: column; gap: 15px; }
+        .toast {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .toast-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .toast-content { flex: 1; }
+        .toast-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 2px; }
+        .toast-message { font-size: 0.85rem; opacity: 0.8; }
+        .toast-close {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+            padding: 4px;
+        }
+        .toast-close:hover { opacity: 1; }
+
+        /* Toast Types */
+        .toast-success {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-left: 4px solid #22c55e;
+        }
+        .toast-success .toast-icon { background: #22c55e; color: white; }
+        .toast-success .toast-title { color: #166534; }
+        .toast-success .toast-close { color: #166534; }
+
+        .toast-error {
+            background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%);
+            border-left: 4px solid #ef4444;
+        }
+        .toast-error .toast-icon { background: #ef4444; color: white; }
+        .toast-error .toast-title { color: #991b1b; }
+        .toast-error .toast-close { color: #991b1b; }
+
+        .toast-warning {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-left: 4px solid #f59e0b;
+        }
+        .toast-warning .toast-icon { background: #f59e0b; color: white; }
+        .toast-warning .toast-title { color: #92400e; }
+        .toast-warning .toast-close { color: #92400e; }
+
+        .toast-info {
+            background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
+            border-left: 4px solid #06b6d4;
+        }
+        .toast-info .toast-icon { background: #06b6d4; color: white; }
+        .toast-info .toast-title { color: #0e7490; }
+        .toast-info .toast-close { color: #0e7490; }
+
+        /* Modern Toast */
+        .toast-modern {
+            background: #1f2937;
+            color: white;
+            border-left: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+        }
+        .toast-modern .toast-icon { background: #06b6d4; }
+        .toast-modern .toast-title { color: white; }
+        .toast-modern .toast-message { color: #9ca3af; }
+        .toast-modern .toast-close { color: white; }
+
+        /* Notification Badge */
+        .badge-demo { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+        .badge-item { position: relative; display: inline-block; }
+        .badge-icon {
+            width: 48px;
+            height: 48px;
+            background: #f3f4f6;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 20px;
+            height: 20px;
+            background: #ef4444;
+            color: white;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 6px;
+        }
+        .badge-dot {
+            width: 12px;
+            height: 12px;
+            min-width: unset;
+            padding: 0;
+        }
+        .badge-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Notification Card */
+        .notif-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .notif-card:hover {
+            border-color: #06b6d4;
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.15);
+        }
+        .notif-card.unread {
+            background: linear-gradient(135deg, #ecfeff 0%, #f0fdfa 100%);
+            border-color: #06b6d4;
+        }
+        .notif-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .notif-body { flex: 1; }
+        .notif-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+        .notif-title { font-weight: 600; color: #1f2937; }
+        .notif-time { font-size: 0.8rem; color: #9ca3af; }
+        .notif-text { font-size: 0.9rem; color: #6b7280; }
+        .notif-unread-dot {
+            width: 8px;
+            height: 8px;
+            background: #06b6d4;
+            border-radius: 50%;
+            margin-left: 8px;
+        }
+
+        /* Position Demo */
+        .position-demo {
+            background: #f3f4f6;
+            border-radius: 12px;
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        .pos-label {
+            position: absolute;
+            background: #06b6d4;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .pos-top-right { top: 10px; right: 10px; }
+        .pos-top-left { top: 10px; left: 10px; }
+        .pos-bottom-right { bottom: 10px; right: 10px; }
+        .pos-bottom-left { bottom: 10px; left: 10px; }
+        .pos-top-center { top: 10px; left: 50%; transform: translateX(-50%); }
+        .pos-bottom-center { bottom: 10px; left: 50%; transform: translateX(-50%); }
+
+        .code-block {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .code-block .comment { color: #9ca3af; }
+        .code-block .property { color: #7dd3fc; }
+        .code-block .value { color: #fcd34d; }
+
+        .highlight-box { background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #0891b2; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #155e75; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .reference-links { background: #f0fdf4; border-radius: 12px; padding: 25px; margin-top: 30px; }
+        .reference-links h4 { color: #166534; margin-bottom: 15px; }
+        .reference-links a { display: inline-block; background: white; padding: 10px 16px; border-radius: 8px; margin: 5px; text-decoration: none; color: #166534; font-weight: 500; transition: all 0.2s; }
+        .reference-links a:hover { background: #166534; color: white; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
         .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-        .nav-btn.back { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
         .nav-btn.next { background: #06b6d4; color: white; }
-        .nav-btn:hover { opacity: 0.9; }
     </style>
 </head>
 <body>
-    <nav class="nav"><a href="../">← Section 6: 컴포넌트 디자인</a></nav>
+    <nav class="nav"><a href="../">← Section 6: UI 컴포넌트 디자인</a></nav>
     <header class="header">
-        <h1 class="coming-soon-icon">🚀</h1>
-        <h1>Coming Soon</h1>
-        <p class="subtitle">Topic 03 - 준비 중입니다</p>
+        <h1>Topic 03: 토스트 & 알림</h1>
+        <p>사용자에게 피드백을 주는 토스트 메시지와 알림 디자인</p>
     </header>
     <div class="container">
-        <div class="message">
-            <h2>콘텐츠 준비 중</h2>
-            <p>이 주제의 콘텐츠는 현재 준비 중입니다.</p>
-            <p>곧 유용한 정보와 실전 가이드를 담은 콘텐츠를 업데이트할 예정이니 기대해주세요!</p>
-            <div class="status">⏳ 준비 중</div>
+        <div class="part">
+            <h2 class="part-title">Part 1: 토스트 메시지란?</h2>
+            <div class="qa-block">
+                <div class="question">Q: 토스트(Toast) 메시지가 뭔가요?</div>
+                <div class="answer">
+                    토스트는 <strong>일시적으로 나타났다 사라지는</strong> 작은 알림이에요!<br><br>
+                    마치 토스터기에서 빵이 톡 튀어나오듯이, 화면 한쪽에서 <strong>튀어나왔다가 자동으로 사라져요.</strong><br><br>
+                    용도:<br>
+                    - 저장 완료, 전송 성공 등 <strong>간단한 피드백</strong><br>
+                    - 사용자의 작업 흐름을 <strong>방해하지 않음</strong><br>
+                    - 보통 3~5초 후 자동으로 사라짐
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 토스트와 알림(Notification)의 차이는?</div>
+                <div class="answer">
+                    <strong>토스트</strong>: 가벼운 피드백, 자동으로 사라짐, 확인 불필요<br>
+                    <strong>알림</strong>: 중요한 정보, 사용자가 직접 닫음, 액션 버튼 포함 가능<br><br>
+                    "저장되었습니다" → <strong>토스트</strong><br>
+                    "새 메시지 3개가 도착했습니다" → <strong>알림</strong>
+                </div>
+            </div>
         </div>
+
+        <div class="visual-demo">
+            <h3>토스트 유형별 디자인</h3>
+            <div class="toast-showcase">
+                <div class="toast toast-success">
+                    <div class="toast-icon">V</div>
+                    <div class="toast-content">
+                        <div class="toast-title">저장 완료</div>
+                        <div class="toast-message">변경사항이 성공적으로 저장되었습니다</div>
+                    </div>
+                    <button class="toast-close">x</button>
+                </div>
+                <div class="toast toast-error">
+                    <div class="toast-icon">!</div>
+                    <div class="toast-content">
+                        <div class="toast-title">오류 발생</div>
+                        <div class="toast-message">네트워크 연결을 확인해주세요</div>
+                    </div>
+                    <button class="toast-close">x</button>
+                </div>
+                <div class="toast toast-warning">
+                    <div class="toast-icon">!</div>
+                    <div class="toast-content">
+                        <div class="toast-title">주의</div>
+                        <div class="toast-message">저장공간이 부족합니다</div>
+                    </div>
+                    <button class="toast-close">x</button>
+                </div>
+                <div class="toast toast-info">
+                    <div class="toast-icon">i</div>
+                    <div class="toast-content">
+                        <div class="toast-title">알림</div>
+                        <div class="toast-message">새로운 업데이트가 있습니다</div>
+                    </div>
+                    <button class="toast-close">x</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>모던 스타일 토스트</h3>
+            <div class="toast-showcase">
+                <div class="toast toast-modern">
+                    <div class="toast-icon">V</div>
+                    <div class="toast-content">
+                        <div class="toast-title">복사되었습니다</div>
+                        <div class="toast-message">클립보드에 저장됨</div>
+                    </div>
+                    <button class="toast-close">x</button>
+                </div>
+            </div>
+            <p style="text-align: center; color: #6b7280; margin-top: 15px; font-size: 0.9rem;">
+                다크 배경 + 둥근 모서리 = 앱 같은 느낌
+            </p>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: 토스트 위치</h2>
+            <div class="qa-block">
+                <div class="question">Q: 토스트는 화면 어디에 표시해야 하나요?</div>
+                <div class="answer">
+                    가장 일반적인 위치:<br><br>
+                    - <strong>우측 상단</strong>: 웹앱에서 가장 많이 사용<br>
+                    - <strong>우측 하단</strong>: 채팅, 알림 앱 스타일<br>
+                    - <strong>상단 중앙</strong>: 모바일 앱 스타일<br>
+                    - <strong>하단 중앙</strong>: Material Design 스타일<br><br>
+                    중요한 건 <strong>일관성</strong>! 한 사이트에서 위치가 바뀌면 혼란스러워요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>토스트 위치 옵션</h3>
+            <div class="position-demo">
+                <div class="pos-label pos-top-left">top-left</div>
+                <div class="pos-label pos-top-center">top-center</div>
+                <div class="pos-label pos-top-right">top-right</div>
+                <div class="pos-label pos-bottom-left">bottom-left</div>
+                <div class="pos-label pos-bottom-center">bottom-center</div>
+                <div class="pos-label pos-bottom-right">bottom-right</div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 3: 알림 배지</h2>
+            <div class="qa-block">
+                <div class="question">Q: 아이콘 위에 빨간 숫자는 어떻게 만들어요?</div>
+                <div class="answer">
+                    이건 <strong>알림 배지(Badge)</strong>라고 해요!<br><br>
+                    <strong>핵심 테크닉:</strong><br>
+                    1. 부모 요소에 <code>position: relative</code><br>
+                    2. 배지에 <code>position: absolute</code><br>
+                    3. <code>top</code>과 <code>right</code>로 위치 조정<br><br>
+                    숫자가 클 때는 "99+"로 표시하는 게 일반적이에요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>알림 배지 스타일</h3>
+            <div class="badge-demo">
+                <div class="badge-item">
+                    <div class="badge-icon">B</div>
+                    <span class="badge">3</span>
+                </div>
+                <div class="badge-item">
+                    <div class="badge-icon">M</div>
+                    <span class="badge">12</span>
+                </div>
+                <div class="badge-item">
+                    <div class="badge-icon">N</div>
+                    <span class="badge">99+</span>
+                </div>
+                <div class="badge-item">
+                    <div class="badge-icon">A</div>
+                    <span class="badge badge-dot"></span>
+                </div>
+                <div class="badge-item">
+                    <div class="badge-icon">P</div>
+                    <span class="badge badge-dot badge-pulse"></span>
+                </div>
+            </div>
+            <p style="text-align: center; color: #6b7280; margin-top: 15px; font-size: 0.9rem;">
+                숫자 배지 / 점 배지 / 펄스 애니메이션
+            </p>
+        </div>
+
+        <div class="code-block">
+<span class="comment">/* 알림 배지 CSS */</span>
+<span class="property">.badge</span> {
+    <span class="property">position</span>: <span class="value">absolute</span>;
+    <span class="property">top</span>: <span class="value">-6px</span>;
+    <span class="property">right</span>: <span class="value">-6px</span>;
+    <span class="property">min-width</span>: <span class="value">20px</span>;
+    <span class="property">height</span>: <span class="value">20px</span>;
+    <span class="property">background</span>: <span class="value">#ef4444</span>;
+    <span class="property">border-radius</span>: <span class="value">10px</span>;
+}
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 4: 알림 카드</h2>
+            <div class="qa-block">
+                <div class="question">Q: 알림 목록은 어떻게 디자인하나요?</div>
+                <div class="answer">
+                    알림 카드의 필수 요소:<br><br>
+                    - <strong>아바타/아이콘</strong>: 누가 보냈는지<br>
+                    - <strong>제목</strong>: 핵심 내용<br>
+                    - <strong>시간</strong>: 언제 도착했는지<br>
+                    - <strong>읽음 표시</strong>: 파란 점이나 배경색으로<br><br>
+                    읽지 않은 알림은 <strong>시각적으로 강조</strong>해주세요!
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>알림 카드 디자인</h3>
+            <div class="toast-showcase">
+                <div class="notif-card unread">
+                    <div class="notif-avatar">K</div>
+                    <div class="notif-body">
+                        <div class="notif-header">
+                            <span class="notif-title">김개발<span class="notif-unread-dot"></span></span>
+                            <span class="notif-time">방금 전</span>
+                        </div>
+                        <div class="notif-text">새로운 댓글을 남겼습니다: "좋은 아이디어네요!"</div>
+                    </div>
+                </div>
+                <div class="notif-card unread">
+                    <div class="notif-avatar">S</div>
+                    <div class="notif-body">
+                        <div class="notif-header">
+                            <span class="notif-title">시스템<span class="notif-unread-dot"></span></span>
+                            <span class="notif-time">5분 전</span>
+                        </div>
+                        <div class="notif-text">프로젝트 "UI 리뉴얼"이 완료되었습니다</div>
+                    </div>
+                </div>
+                <div class="notif-card">
+                    <div class="notif-avatar">L</div>
+                    <div class="notif-body">
+                        <div class="notif-header">
+                            <span class="notif-title">이디자인</span>
+                            <span class="notif-time">1시간 전</span>
+                        </div>
+                        <div class="notif-text">회의 초대를 수락했습니다</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"성공/에러/경고 토스트 CSS로 만들어줘"</li>
+                <li>"토스트가 오른쪽에서 슬라이드 인 되는 애니메이션"</li>
+                <li>"알림 아이콘에 빨간 배지 숫자 표시"</li>
+                <li>"읽지 않은 알림 카드는 배경색 다르게"</li>
+                <li>"sonner 스타일 미니멀 토스트"</li>
+            </ul>
+        </div>
+
+        <div class="reference-links">
+            <h4>더 알아보기</h4>
+            <a href="https://ui.shadcn.com/docs/components/toast" target="_blank">shadcn/ui Toast</a>
+            <a href="https://sonner.emilkowal.ski/" target="_blank">Sonner</a>
+            <a href="https://react-hot-toast.com/" target="_blank">React Hot Toast</a>
+            <a href="https://www.nngroup.com/articles/indicators-validations-notifications/" target="_blank">NNGroup 알림 가이드</a>
+        </div>
+
         <div class="nav-buttons">
-            <a href="../" class="nav-btn back">← 목록으로</a>
+            <a href="../topic02/" class="nav-btn prev">← 이전: 인풋 & 폼</a>
+            <a href="../topic04/" class="nav-btn next">다음: 모달 & 다이얼로그 →</a>
         </div>
     </div>
 </body>

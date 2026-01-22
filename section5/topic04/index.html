@@ -3,46 +3,546 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon - Section 5</title>
+    <title>페이지 전환 - 프론트엔드 디자인 마스터</title>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
         .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         .nav a { color: #f97316; text-decoration: none; font-weight: 500; }
-        .header { background: linear-gradient(135deg, rgba(f9, 73, 16, 0.8) 0%, #f97316 100%); color: white; padding: 120px 20px; text-align: center; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .header h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .header .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 300; }
-        .container { max-width: 600px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-        .coming-soon-icon { font-size: 4rem; margin-bottom: 30px; }
-        .message { background: white; border-radius: 16px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #f97316; margin-bottom: 30px; }
-        .message h2 { color: #f97316; font-size: 1.5rem; margin-bottom: 15px; }
-        .message p { color: #666; font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        .status { display: inline-block; background: linear-gradient(135deg, #f9731620 0%, #f9731640 100%); color: #f97316; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-top: 15px; }
-        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
+        .header { background: linear-gradient(135deg, #fb923c 0%, #f97316 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #f97316; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #fed7aa; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #f97316; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #ea580c; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        /* Page Transition Demo */
+        .transition-demo-container {
+            position: relative;
+            height: 250px;
+            background: #1f2937;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .demo-page {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .page-a { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .page-b { background: linear-gradient(135deg, #f97316, #ea580c); }
+
+        /* Fade Transition */
+        .fade-demo .page-b {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .fade-demo.active .page-b {
+            opacity: 1;
+        }
+
+        /* Slide Transition */
+        .slide-demo .page-b {
+            transform: translateX(100%);
+            transition: transform 0.5s ease-out;
+        }
+        .slide-demo.active .page-b {
+            transform: translateX(0);
+        }
+
+        /* Scale Transition */
+        .scale-demo .page-b {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.4s ease-out;
+        }
+        .scale-demo.active .page-b {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Morph Transition */
+        .morph-demo .page-b {
+            clip-path: circle(0% at 50% 50%);
+            transition: clip-path 0.6s ease-out;
+        }
+        .morph-demo.active .page-b {
+            clip-path: circle(150% at 50% 50%);
+        }
+
+        .demo-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .demo-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+        .demo-btn.primary {
+            background: #f97316;
+            color: white;
+        }
+        .demo-btn.secondary {
+            background: #e5e7eb;
+            color: #374151;
+        }
+        .demo-btn:hover { transform: scale(1.05); }
+
+        /* Transition Type Grid */
+        .transition-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .transition-card {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .transition-card:hover {
+            border-color: #f97316;
+            transform: translateY(-3px);
+        }
+        .transition-card.selected {
+            border-color: #f97316;
+            background: #fff7ed;
+        }
+        .transition-card h4 { color: #1f2937; margin-bottom: 5px; }
+        .transition-card p { font-size: 0.8rem; color: #6b7280; }
+
+        /* Modal Demo */
+        .modal-demo-area {
+            position: relative;
+            height: 200px;
+            background: #f3f4f6;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+        }
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.show .modal-content {
+            transform: scale(1) translateY(0);
+        }
+        .modal-content h4 { color: #1f2937; margin-bottom: 10px; }
+        .modal-content p { color: #6b7280; font-size: 0.9rem; margin-bottom: 15px; }
+
+        /* Code Block */
+        .code-block {
+            background: #1f2937;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        .code-block code {
+            color: #e5e7eb;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+        .code-block .comment { color: #6b7280; }
+        .code-block .property { color: #fb923c; }
+        .code-block .value { color: #a5f3fc; }
+        .code-block .selector { color: #c4b5fd; }
+        .code-block .keyword { color: #f472b6; }
+        .code-block .function { color: #86efac; }
+        .code-block .string { color: #fde047; }
+
+        /* View Transition API Demo */
+        .view-transition-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .vt-card {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        .vt-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fb923c, #f97316);
+            margin-bottom: 15px;
+        }
+        .vt-card h4 { color: #1f2937; margin-bottom: 5px; }
+        .vt-card p { font-size: 0.85rem; color: #6b7280; }
+
+        .highlight-box { background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #ea580c; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #9a3412; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .reference-links { background: #fff7ed; border-radius: 12px; padding: 25px; margin-top: 30px; }
+        .reference-links h4 { color: #ea580c; margin-bottom: 15px; }
+        .reference-links a { display: inline-block; background: white; padding: 10px 16px; border-radius: 8px; margin: 5px; text-decoration: none; color: #ea580c; font-weight: 500; transition: all 0.2s; }
+        .reference-links a:hover { background: #f97316; color: white; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
         .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-        .nav-btn.back { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
         .nav-btn.next { background: #f97316; color: white; }
-        .nav-btn:hover { opacity: 0.9; }
+
+        .tip-text { font-size: 0.85rem; color: #6b7280; text-align: center; margin-top: 15px; }
     </style>
 </head>
 <body>
-    <nav class="nav"><a href="../">← Section 5: 인터랙션 & 애니메이션</a></nav>
+    <nav class="nav"><a href="../">← Section 5: 애니메이션 & 모션</a></nav>
     <header class="header">
-        <h1 class="coming-soon-icon">🚀</h1>
-        <h1>Coming Soon</h1>
-        <p class="subtitle">Topic 04 - 준비 중입니다</p>
+        <h1>Topic 04: 페이지 전환</h1>
+        <p>부드러운 화면 이동으로 앱 같은 경험 만들기</p>
     </header>
     <div class="container">
-        <div class="message">
-            <h2>콘텐츠 준비 중</h2>
-            <p>이 주제의 콘텐츠는 현재 준비 중입니다.</p>
-            <p>곧 유용한 정보와 실전 가이드를 담은 콘텐츠를 업데이트할 예정이니 기대해주세요!</p>
-            <div class="status">⏳ 준비 중</div>
+        <div class="part">
+            <h2 class="part-title">Part 1: 페이지 전환의 중요성</h2>
+            <div class="qa-block">
+                <div class="question">Q: 페이지 전환 애니메이션이 왜 필요한가요?</div>
+                <div class="answer">
+                    웹에서 페이지가 "뚝" 끊기면서 바뀌면 <strong>맥락이 끊어지는 느낌</strong>이 들어요.<br><br>
+                    부드러운 전환은:<br>
+                    1. <strong>연결성</strong>: "같은 앱 안에서 이동하고 있구나" 느낌<br>
+                    2. <strong>네이티브 앱 경험</strong>: 웹앱도 앱처럼 느껴짐<br>
+                    3. <strong>로딩 체감 감소</strong>: 전환 효과가 로딩 시간을 가려줌
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 어떤 전환 효과들이 있나요?</div>
+                <div class="answer">
+                    대표적인 4가지:<br><br>
+                    1. <strong>Fade</strong>: 서서히 사라지고 나타남 (가장 무난)<br>
+                    2. <strong>Slide</strong>: 옆으로 밀리는 효과 (모바일 앱 느낌)<br>
+                    3. <strong>Scale</strong>: 확대/축소되며 전환<br>
+                    4. <strong>Morph</strong>: 요소가 변형되며 연결됨
+                </div>
+            </div>
         </div>
+
+        <div class="visual-demo">
+            <h3>페이지 전환 효과 비교</h3>
+            <div class="transition-grid" id="transitionGrid">
+                <div class="transition-card selected" data-type="fade" onclick="selectTransition('fade')">
+                    <h4>Fade</h4>
+                    <p>서서히 나타남/사라짐</p>
+                </div>
+                <div class="transition-card" data-type="slide" onclick="selectTransition('slide')">
+                    <h4>Slide</h4>
+                    <p>옆으로 슬라이드</p>
+                </div>
+                <div class="transition-card" data-type="scale" onclick="selectTransition('scale')">
+                    <h4>Scale</h4>
+                    <p>확대하며 등장</p>
+                </div>
+                <div class="transition-card" data-type="morph" onclick="selectTransition('morph')">
+                    <h4>Morph</h4>
+                    <p>원형으로 퍼짐</p>
+                </div>
+            </div>
+            <div class="transition-demo-container fade-demo" id="transitionDemo">
+                <div class="demo-page page-a">Page A</div>
+                <div class="demo-page page-b">Page B</div>
+            </div>
+            <div class="demo-controls">
+                <button class="demo-btn primary" onclick="toggleTransition()">전환 토글</button>
+                <button class="demo-btn secondary" onclick="resetTransition()">리셋</button>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: CSS 전환 구현</h2>
+            <div class="qa-block">
+                <div class="question">Q: Fade 전환은 어떻게 만드나요?</div>
+                <div class="answer">
+                    가장 간단합니다. <code>opacity</code>만 조절하면 돼요.
+                </div>
+            </div>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">/* 페이지 기본 스타일 */</span><br>
+<span class="selector">.page</span> {<br>
+&nbsp;&nbsp;<span class="property">position</span>: <span class="value">absolute</span>;<br>
+&nbsp;&nbsp;<span class="property">inset</span>: <span class="value">0</span>;<br>
+&nbsp;&nbsp;<span class="property">opacity</span>: <span class="value">0</span>;<br>
+&nbsp;&nbsp;<span class="property">transition</span>: <span class="value">opacity 0.3s ease</span>;<br>
+}<br><br>
+<span class="selector">.page.active</span> {<br>
+&nbsp;&nbsp;<span class="property">opacity</span>: <span class="value">1</span>;<br>
+}
+            </code>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">/* Slide 전환 */</span><br>
+<span class="selector">.page-enter</span> {<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="value">translateX(100%)</span>;<br>
+}<br>
+<span class="selector">.page-enter-active</span> {<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="value">translateX(0)</span>;<br>
+&nbsp;&nbsp;<span class="property">transition</span>: <span class="value">transform 0.3s ease-out</span>;<br>
+}<br><br>
+<span class="selector">.page-exit</span> {<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="value">translateX(0)</span>;<br>
+}<br>
+<span class="selector">.page-exit-active</span> {<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="value">translateX(-100%)</span>;<br>
+&nbsp;&nbsp;<span class="property">transition</span>: <span class="value">transform 0.3s ease-out</span>;<br>
+}
+            </code>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 3: 모달 전환 효과</h2>
+            <div class="qa-block">
+                <div class="question">Q: 모달 열고 닫을 때 애니메이션은?</div>
+                <div class="answer">
+                    모달은 <strong>오버레이 fade + 콘텐츠 scale/slide</strong> 조합이 가장 자연스러워요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>모달 전환 효과</h3>
+            <div class="modal-demo-area">
+                <button class="demo-btn primary" onclick="toggleModal()">모달 열기</button>
+                <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+                    <div class="modal-content" onclick="event.stopPropagation()">
+                        <h4>모달 제목</h4>
+                        <p>부드럽게 등장하는 모달입니다</p>
+                        <button class="demo-btn secondary" onclick="toggleModal()">닫기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">/* 모달 오버레이 */</span><br>
+<span class="selector">.modal-overlay</span> {<br>
+&nbsp;&nbsp;<span class="property">opacity</span>: <span class="value">0</span>;<br>
+&nbsp;&nbsp;<span class="property">visibility</span>: <span class="value">hidden</span>;<br>
+&nbsp;&nbsp;<span class="property">transition</span>: <span class="value">all 0.3s ease</span>;<br>
+}<br>
+<span class="selector">.modal-overlay.show</span> {<br>
+&nbsp;&nbsp;<span class="property">opacity</span>: <span class="value">1</span>;<br>
+&nbsp;&nbsp;<span class="property">visibility</span>: <span class="value">visible</span>;<br>
+}<br><br>
+<span class="comment">/* 모달 콘텐츠 */</span><br>
+<span class="selector">.modal-content</span> {<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="value">scale(0.9) translateY(20px)</span>;<br>
+&nbsp;&nbsp;<span class="property">transition</span>: <span class="value">transform 0.3s ease</span>;<br>
+}<br>
+<span class="selector">.modal-overlay.show .modal-content</span> {<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="value">scale(1) translateY(0)</span>;<br>
+}
+            </code>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 4: View Transitions API (최신)</h2>
+            <div class="qa-block">
+                <div class="question">Q: View Transitions API가 뭔가요?</div>
+                <div class="answer">
+                    브라우저가 자동으로 페이지 전환 애니메이션을 처리해주는 <strong>새로운 웹 표준</strong>입니다!<br><br>
+                    Chrome 111+에서 지원하며, SPA(싱글페이지앱)뿐 아니라 MPA(멀티페이지앱)에서도 사용 가능해요.
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 어떻게 사용하나요?</div>
+                <div class="answer">
+                    JavaScript에서 <code>document.startViewTransition()</code>을 호출하면 끝!<br><br>
+                    CSS에서 <code>::view-transition</code> 가상 요소로 커스터마이징할 수 있어요.
+                </div>
+            </div>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">// View Transitions API 사용법</span><br>
+<span class="keyword">function</span> <span class="function">navigate</span>(newPage) {<br>
+&nbsp;&nbsp;<span class="comment">// 브라우저 지원 체크</span><br>
+&nbsp;&nbsp;<span class="keyword">if</span> (!document.startViewTransition) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="function">updateDOM</span>(newPage); <span class="comment">// 폴백</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span>;<br>
+&nbsp;&nbsp;}<br><br>
+&nbsp;&nbsp;<span class="comment">// 자동으로 전환 애니메이션 적용!</span><br>
+&nbsp;&nbsp;document.<span class="function">startViewTransition</span>(() => {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="function">updateDOM</span>(newPage);<br>
+&nbsp;&nbsp;});<br>
+}
+            </code>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">/* CSS: View Transition 커스터마이징 */</span><br>
+<span class="selector">::view-transition-old(root)</span> {<br>
+&nbsp;&nbsp;<span class="property">animation</span>: <span class="value">fade-out 0.3s ease</span>;<br>
+}<br><br>
+<span class="selector">::view-transition-new(root)</span> {<br>
+&nbsp;&nbsp;<span class="property">animation</span>: <span class="value">fade-in 0.3s ease</span>;<br>
+}<br><br>
+<span class="comment">/* 특정 요소에 고유 전환 이름 부여 */</span><br>
+<span class="selector">.card</span> {<br>
+&nbsp;&nbsp;<span class="property">view-transition-name</span>: <span class="value">card-hero</span>;<br>
+}
+            </code>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 5: 프레임워크별 전환</h2>
+            <div class="qa-block">
+                <div class="question">Q: React/Next.js에서는 어떻게 하나요?</div>
+                <div class="answer">
+                    <strong>Framer Motion</strong>의 <code>AnimatePresence</code>를 사용하면 간편합니다.<br><br>
+                    Next.js 14+는 <code>useTransition</code> 훅으로 자체 지원해요.
+                </div>
+            </div>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">// React + Framer Motion 예시</span><br>
+<span class="keyword">import</span> { AnimatePresence, motion } <span class="keyword">from</span> <span class="string">'framer-motion'</span>;<br><br>
+<span class="keyword">function</span> <span class="function">App</span>() {<br>
+&nbsp;&nbsp;<span class="keyword">return</span> (<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;AnimatePresence mode=<span class="string">"wait"</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;motion.div<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;key={page}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initial={{ opacity: <span class="value">0</span>, x: <span class="value">20</span> }}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;animate={{ opacity: <span class="value">1</span>, x: <span class="value">0</span> }}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit={{ opacity: <span class="value">0</span>, x: <span class="value">-20</span> }}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;transition={{ duration: <span class="value">0.3</span> }}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{/* 페이지 내용 */}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/motion.div&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/AnimatePresence&gt;<br>
+&nbsp;&nbsp;);<br>
+}
+            </code>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"페이지 전환 시 fade 효과 넣어줘"</li>
+                <li>"모달 열 때 scale + fade 애니메이션"</li>
+                <li>"React에서 페이지 전환 애니메이션 (Framer Motion)"</li>
+                <li>"View Transitions API로 페이지 전환 구현해줘"</li>
+                <li>"슬라이드 방식으로 페이지 이동하게"</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>페이지 전환 베스트 프랙티스</h4>
+            <ul>
+                <li><strong>일관성</strong>: 같은 앱 내에서 같은 전환 패턴 유지</li>
+                <li><strong>의미있는 방향</strong>: 앞으로 가면 왼쪽→오른쪽, 뒤로 가면 반대</li>
+                <li><strong>적절한 속도</strong>: 0.2~0.4초가 적당 (너무 길면 답답함)</li>
+                <li><strong>연결된 요소</strong>: 같은 요소가 이동하는 것처럼 보이게</li>
+                <li><strong>성능</strong>: transform, opacity만 사용 (will-change 활용)</li>
+            </ul>
+        </div>
+
+        <div class="reference-links">
+            <h4>더 알아보기</h4>
+            <a href="https://developer.chrome.com/docs/web-platform/view-transitions/" target="_blank">View Transitions API (Chrome)</a>
+            <a href="https://www.framer.com/motion/" target="_blank">Framer Motion</a>
+            <a href="https://reactcommunity.org/react-transition-group/" target="_blank">React Transition Group</a>
+            <a href="https://vuejs.org/guide/built-ins/transition.html" target="_blank">Vue Transition</a>
+        </div>
+
         <div class="nav-buttons">
-            <a href="../" class="nav-btn back">← 목록으로</a>
+            <a href="../topic03/" class="nav-btn prev">← 이전: 스크롤 애니메이션</a>
+            <a href="../topic05/" class="nav-btn next">다음: 로딩 애니메이션 →</a>
         </div>
     </div>
+
+    <script>
+        let currentType = 'fade';
+        let isActive = false;
+
+        function selectTransition(type) {
+            currentType = type;
+            document.querySelectorAll('.transition-card').forEach(card => {
+                card.classList.toggle('selected', card.dataset.type === type);
+            });
+
+            const demo = document.getElementById('transitionDemo');
+            demo.className = 'transition-demo-container ' + type + '-demo';
+            if (isActive) demo.classList.add('active');
+        }
+
+        function toggleTransition() {
+            isActive = !isActive;
+            const demo = document.getElementById('transitionDemo');
+            demo.classList.toggle('active', isActive);
+        }
+
+        function resetTransition() {
+            isActive = false;
+            document.getElementById('transitionDemo').classList.remove('active');
+        }
+
+        function toggleModal() {
+            document.getElementById('modalOverlay').classList.toggle('show');
+        }
+
+        function closeModal(event) {
+            if (event.target === event.currentTarget) {
+                toggleModal();
+            }
+        }
+    </script>
 </body>
 </html>

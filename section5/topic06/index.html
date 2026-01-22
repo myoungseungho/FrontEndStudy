@@ -3,45 +3,521 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon - Section 5</title>
+    <title>애니메이션 도구 & 라이브러리 - 프론트엔드 디자인 마스터</title>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
         .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         .nav a { color: #f97316; text-decoration: none; font-weight: 500; }
-        .header { background: linear-gradient(135deg, rgba(f9, 73, 16, 0.8) 0%, #f97316 100%); color: white; padding: 120px 20px; text-align: center; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .header h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .header .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 300; }
-        .container { max-width: 600px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-        .coming-soon-icon { font-size: 4rem; margin-bottom: 30px; }
-        .message { background: white; border-radius: 16px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #f97316; margin-bottom: 30px; }
-        .message h2 { color: #f97316; font-size: 1.5rem; margin-bottom: 15px; }
-        .message p { color: #666; font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        .status { display: inline-block; background: linear-gradient(135deg, #f9731620 0%, #f9731640 100%); color: #f97316; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-top: 15px; }
-        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
+        .header { background: linear-gradient(135deg, #fb923c 0%, #f97316 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #f97316; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #fed7aa; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #f97316; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #ea580c; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        /* Tool Cards */
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .tool-card {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .tool-card:hover {
+            border-color: #f97316;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .tool-logo {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .tool-card h4 { color: #1f2937; margin-bottom: 8px; font-size: 1.1rem; }
+        .tool-card p { font-size: 0.85rem; color: #6b7280; margin-bottom: 12px; }
+        .tool-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #fff7ed;
+            color: #ea580c;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .tool-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 16px;
+            background: #f97316;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .tool-link:hover { background: #ea580c; }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+        .comparison-table th, .comparison-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .comparison-table th {
+            background: #fff7ed;
+            color: #ea580c;
+            font-weight: 600;
+        }
+        .comparison-table tr:hover { background: #f9fafb; }
+        .check { color: #22c55e; font-weight: 700; }
+        .cross { color: #ef4444; }
+
+        /* Code Block */
+        .code-block {
+            background: #1f2937;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        .code-block code {
+            color: #e5e7eb;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+        .code-block .comment { color: #6b7280; }
+        .code-block .property { color: #fb923c; }
+        .code-block .value { color: #a5f3fc; }
+        .code-block .selector { color: #c4b5fd; }
+        .code-block .keyword { color: #f472b6; }
+        .code-block .function { color: #86efac; }
+        .code-block .string { color: #fde047; }
+
+        /* Resource Category */
+        .resource-category {
+            margin-bottom: 30px;
+        }
+        .resource-category h4 {
+            color: #ea580c;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        .resource-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .resource-link {
+            display: inline-block;
+            padding: 10px 16px;
+            background: white;
+            color: #374151;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s ease;
+        }
+        .resource-link:hover {
+            border-color: #f97316;
+            color: #f97316;
+            transform: translateY(-2px);
+        }
+
+        /* Demo Box */
+        .demo-box {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            margin: 20px 0;
+        }
+        .demo-box h4 { margin-bottom: 15px; }
+        .lottie-placeholder {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+            background: rgba(249, 115, 22, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            animation: pulse-demo 2s ease-in-out infinite;
+        }
+        @keyframes pulse-demo {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .highlight-box { background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #ea580c; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #9a3412; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
         .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-        .nav-btn.back { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
         .nav-btn.next { background: #f97316; color: white; }
-        .nav-btn:hover { opacity: 0.9; }
+
+        .tip-text { font-size: 0.85rem; color: #6b7280; text-align: center; margin-top: 15px; }
     </style>
 </head>
 <body>
-    <nav class="nav"><a href="../">← Section 5: 인터랙션 & 애니메이션</a></nav>
+    <nav class="nav"><a href="../">← Section 5: 애니메이션 & 모션</a></nav>
     <header class="header">
-        <h1 class="coming-soon-icon">🚀</h1>
-        <h1>Coming Soon</h1>
-        <p class="subtitle">Topic 06 - 준비 중입니다</p>
+        <h1>Topic 06: 애니메이션 도구 & 라이브러리</h1>
+        <p>실무에서 쓰이는 애니메이션 도구 총정리</p>
     </header>
     <div class="container">
-        <div class="message">
-            <h2>콘텐츠 준비 중</h2>
-            <p>이 주제의 콘텐츠는 현재 준비 중입니다.</p>
-            <p>곧 유용한 정보와 실전 가이드를 담은 콘텐츠를 업데이트할 예정이니 기대해주세요!</p>
-            <div class="status">⏳ 준비 중</div>
+        <div class="part">
+            <h2 class="part-title">Part 1: 왜 라이브러리를 쓸까?</h2>
+            <div class="qa-block">
+                <div class="question">Q: CSS로도 애니메이션이 되는데, 왜 라이브러리를 쓰나요?</div>
+                <div class="answer">
+                    CSS 애니메이션은 기본기로 좋지만, <strong>복잡한 시퀀스, 물리 기반 애니메이션, 인터랙션 연동</strong>에는 한계가 있어요.<br><br>
+                    라이브러리를 쓰면:<br>
+                    1. <strong>복잡한 타임라인</strong> 쉽게 구현<br>
+                    2. <strong>스프링 물리</strong> (자연스러운 바운스)<br>
+                    3. <strong>제스처 연동</strong> (드래그, 스와이프)<br>
+                    4. <strong>SVG/Path 애니메이션</strong>
+                </div>
+            </div>
         </div>
+
+        <div class="visual-demo">
+            <h3>주요 애니메이션 라이브러리</h3>
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <div class="tool-logo" style="background: linear-gradient(135deg, #0055ff, #00d4ff);">FM</div>
+                    <h4>Framer Motion</h4>
+                    <p>React 전용. 선언적 API로 쉽고 강력한 애니메이션</p>
+                    <span class="tool-tag">React</span>
+                    <br>
+                    <a href="https://www.framer.com/motion/" target="_blank" class="tool-link">공식 사이트</a>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-logo" style="background: linear-gradient(135deg, #88ce02, #5e9e00);">GS</div>
+                    <h4>GSAP</h4>
+                    <p>업계 표준. 가장 강력하고 유연한 애니메이션 라이브러리</p>
+                    <span class="tool-tag">Vanilla/Any</span>
+                    <br>
+                    <a href="https://gsap.com/" target="_blank" class="tool-link">공식 사이트</a>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-logo" style="background: linear-gradient(135deg, #00deb7, #009688);">LT</div>
+                    <h4>Lottie</h4>
+                    <p>After Effects에서 만든 애니메이션을 웹에서 재생</p>
+                    <span class="tool-tag">JSON/SVG</span>
+                    <br>
+                    <a href="https://lottiefiles.com/" target="_blank" class="tool-link">공식 사이트</a>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-logo" style="background: linear-gradient(135deg, #ff6b6b, #ee5a5a);">AN</div>
+                    <h4>Anime.js</h4>
+                    <p>가벼우면서 다양한 기능. CSS, SVG, DOM 모두 지원</p>
+                    <span class="tool-tag">Lightweight</span>
+                    <br>
+                    <a href="https://animejs.com/" target="_blank" class="tool-link">공식 사이트</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: 라이브러리 비교</h2>
+            <div class="qa-block">
+                <div class="question">Q: 어떤 라이브러리를 써야 할까요?</div>
+                <div class="answer">
+                    프로젝트 환경과 요구사항에 따라 다릅니다!
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>라이브러리 비교표</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>라이브러리</th>
+                        <th>React</th>
+                        <th>Vanilla</th>
+                        <th>용량</th>
+                        <th>추천 용도</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Framer Motion</strong></td>
+                        <td><span class="check">O</span></td>
+                        <td><span class="cross">X</span></td>
+                        <td>~45KB</td>
+                        <td>React 앱 UI 애니메이션</td>
+                    </tr>
+                    <tr>
+                        <td><strong>GSAP</strong></td>
+                        <td><span class="check">O</span></td>
+                        <td><span class="check">O</span></td>
+                        <td>~60KB</td>
+                        <td>복잡한 시퀀스, 스크롤</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Anime.js</strong></td>
+                        <td><span class="check">O</span></td>
+                        <td><span class="check">O</span></td>
+                        <td>~17KB</td>
+                        <td>가벼운 애니메이션</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lottie</strong></td>
+                        <td><span class="check">O</span></td>
+                        <td><span class="check">O</span></td>
+                        <td>~80KB</td>
+                        <td>디자이너 협업, 아이콘</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CSS Only</strong></td>
+                        <td><span class="check">O</span></td>
+                        <td><span class="check">O</span></td>
+                        <td>0KB</td>
+                        <td>간단한 hover, 전환</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 3: Framer Motion 기초</h2>
+            <div class="qa-block">
+                <div class="question">Q: Framer Motion은 어떻게 사용하나요?</div>
+                <div class="answer">
+                    <code>motion</code> 컴포넌트를 사용해서 <strong>선언적으로</strong> 애니메이션을 정의합니다.<br><br>
+                    JSX 친화적이라 React 개발자에게 직관적이에요.
+                </div>
+            </div>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">// Framer Motion 기본 사용법</span><br>
+<span class="keyword">import</span> { motion } <span class="keyword">from</span> <span class="string">'framer-motion'</span>;<br><br>
+<span class="keyword">function</span> <span class="function">FadeInBox</span>() {<br>
+&nbsp;&nbsp;<span class="keyword">return</span> (<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;motion.div<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initial={{ opacity: <span class="value">0</span>, y: <span class="value">20</span> }}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;animate={{ opacity: <span class="value">1</span>, y: <span class="value">0</span> }}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;transition={{ duration: <span class="value">0.5</span> }}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;나타나는 박스<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/motion.div&gt;<br>
+&nbsp;&nbsp;);<br>
+}
+            </code>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">// Framer Motion - Hover & Tap 효과</span><br>
+&lt;motion.button<br>
+&nbsp;&nbsp;whileHover={{ scale: <span class="value">1.05</span> }}<br>
+&nbsp;&nbsp;whileTap={{ scale: <span class="value">0.95</span> }}<br>
+&nbsp;&nbsp;transition={{ type: <span class="string">"spring"</span>, stiffness: <span class="value">400</span> }}<br>
+&gt;<br>
+&nbsp;&nbsp;클릭해보세요<br>
+&lt;/motion.button&gt;
+            </code>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 4: GSAP 기초</h2>
+            <div class="qa-block">
+                <div class="question">Q: GSAP은 언제 쓰나요?</div>
+                <div class="answer">
+                    <strong>복잡한 타임라인, 스크롤 연동, SVG 애니메이션</strong>에 최고입니다.<br><br>
+                    ScrollTrigger 플러그인으로 스크롤 애니메이션도 강력하게 지원해요.
+                </div>
+            </div>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">// GSAP 기본 사용법</span><br>
+<span class="keyword">import</span> gsap <span class="keyword">from</span> <span class="string">'gsap'</span>;<br><br>
+<span class="comment">// 단일 애니메이션</span><br>
+gsap.<span class="function">to</span>(<span class="string">'.box'</span>, {<br>
+&nbsp;&nbsp;x: <span class="value">200</span>,<br>
+&nbsp;&nbsp;rotation: <span class="value">360</span>,<br>
+&nbsp;&nbsp;duration: <span class="value">1</span>,<br>
+&nbsp;&nbsp;ease: <span class="string">'power2.out'</span><br>
+});<br><br>
+<span class="comment">// 타임라인 (순차 실행)</span><br>
+<span class="keyword">const</span> tl = gsap.<span class="function">timeline</span>();<br>
+tl.<span class="function">to</span>(<span class="string">'.box1'</span>, { x: <span class="value">100</span>, duration: <span class="value">0.5</span> })<br>
+&nbsp;&nbsp;.<span class="function">to</span>(<span class="string">'.box2'</span>, { y: <span class="value">50</span>, duration: <span class="value">0.5</span> })<br>
+&nbsp;&nbsp;.<span class="function">to</span>(<span class="string">'.box3'</span>, { rotation: <span class="value">180</span>, duration: <span class="value">0.5</span> });
+            </code>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">// GSAP ScrollTrigger</span><br>
+<span class="keyword">import</span> { ScrollTrigger } <span class="keyword">from</span> <span class="string">'gsap/ScrollTrigger'</span>;<br>
+gsap.<span class="function">registerPlugin</span>(ScrollTrigger);<br><br>
+gsap.<span class="function">to</span>(<span class="string">'.section'</span>, {<br>
+&nbsp;&nbsp;opacity: <span class="value">1</span>,<br>
+&nbsp;&nbsp;y: <span class="value">0</span>,<br>
+&nbsp;&nbsp;scrollTrigger: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;trigger: <span class="string">'.section'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;start: <span class="string">'top 80%'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;end: <span class="string">'top 20%'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;scrub: <span class="value">true</span><br>
+&nbsp;&nbsp;}<br>
+});
+            </code>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 5: Lottie 애니메이션</h2>
+            <div class="qa-block">
+                <div class="question">Q: Lottie가 뭔가요?</div>
+                <div class="answer">
+                    <strong>After Effects에서 만든 애니메이션을 JSON으로 내보내서</strong> 웹/앱에서 재생하는 포맷입니다.<br><br>
+                    디자이너가 복잡한 애니메이션을 만들면, 개발자는 JSON만 불러오면 끝!
+                    아이콘, 일러스트 애니메이션에 최적입니다.
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-box">
+            <h4>Lottie 애니메이션 예시</h4>
+            <div class="lottie-placeholder">🎬</div>
+            <p class="tip-text" style="color: rgba(255,255,255,0.7); margin-top: 15px;">실제로는 JSON 파일로 복잡한 벡터 애니메이션 재생</p>
+        </div>
+
+        <div class="code-block">
+            <code>
+<span class="comment">// Lottie 사용법 (React)</span><br>
+<span class="keyword">import</span> Lottie <span class="keyword">from</span> <span class="string">'lottie-react'</span>;<br>
+<span class="keyword">import</span> animationData <span class="keyword">from</span> <span class="string">'./animation.json'</span>;<br><br>
+<span class="keyword">function</span> <span class="function">LottieAnimation</span>() {<br>
+&nbsp;&nbsp;<span class="keyword">return</span> (<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Lottie<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;animationData={animationData}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;loop={<span class="value">true</span>}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;style={{ width: <span class="value">200</span>, height: <span class="value">200</span> }}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/&gt;<br>
+&nbsp;&nbsp;);<br>
+}
+            </code>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 6: 유용한 리소스</h2>
+        </div>
+
+        <div class="visual-demo">
+            <h3>애니메이션 인스피레이션 & 리소스</h3>
+
+            <div class="resource-category">
+                <h4>이징 & 커브</h4>
+                <div class="resource-list">
+                    <a href="https://easings.net/" target="_blank" class="resource-link">Easings.net</a>
+                    <a href="https://cubic-bezier.com/" target="_blank" class="resource-link">Cubic-Bezier.com</a>
+                    <a href="https://matthewlein.com/tools/ceaser" target="_blank" class="resource-link">Ceaser</a>
+                </div>
+            </div>
+
+            <div class="resource-category">
+                <h4>CSS 애니메이션</h4>
+                <div class="resource-list">
+                    <a href="https://animate.style/" target="_blank" class="resource-link">Animate.css</a>
+                    <a href="https://animista.net/" target="_blank" class="resource-link">Animista</a>
+                    <a href="https://keyframes.app/" target="_blank" class="resource-link">Keyframes.app</a>
+                </div>
+            </div>
+
+            <div class="resource-category">
+                <h4>로딩 애니메이션</h4>
+                <div class="resource-list">
+                    <a href="https://loading.io/" target="_blank" class="resource-link">Loading.io</a>
+                    <a href="https://uiball.com/loaders/" target="_blank" class="resource-link">UIBall Loaders</a>
+                    <a href="https://cssloaders.github.io/" target="_blank" class="resource-link">CSS Loaders</a>
+                </div>
+            </div>
+
+            <div class="resource-category">
+                <h4>Lottie 파일</h4>
+                <div class="resource-list">
+                    <a href="https://lottiefiles.com/" target="_blank" class="resource-link">LottieFiles</a>
+                    <a href="https://iconscout.com/lottie-animations" target="_blank" class="resource-link">Iconscout Lottie</a>
+                    <a href="https://lordicon.com/" target="_blank" class="resource-link">Lordicon</a>
+                </div>
+            </div>
+
+            <div class="resource-category">
+                <h4>인스피레이션</h4>
+                <div class="resource-list">
+                    <a href="https://www.awwwards.com/" target="_blank" class="resource-link">Awwwards</a>
+                    <a href="https://www.cssdesignawards.com/" target="_blank" class="resource-link">CSS Design Awards</a>
+                    <a href="https://codepen.io/trending" target="_blank" class="resource-link">CodePen Trending</a>
+                    <a href="https://uimovement.com/" target="_blank" class="resource-link">UI Movement</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"Framer Motion으로 페이지 전환 애니메이션"</li>
+                <li>"GSAP timeline으로 순차 애니메이션"</li>
+                <li>"ScrollTrigger로 스크롤 연동 애니메이션"</li>
+                <li>"React에서 Lottie 애니메이션 사용하는 법"</li>
+                <li>"Anime.js로 SVG path 그리는 애니메이션"</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>라이브러리 선택 가이드</h4>
+            <ul>
+                <li><strong>React + 일반 UI</strong>: Framer Motion (가장 쉽고 React 친화적)</li>
+                <li><strong>복잡한 시퀀스</strong>: GSAP (타임라인, 정밀 제어)</li>
+                <li><strong>스크롤 연동</strong>: GSAP ScrollTrigger (업계 표준)</li>
+                <li><strong>가벼운 애니메이션</strong>: Anime.js 또는 CSS만</li>
+                <li><strong>디자이너 협업</strong>: Lottie (After Effects 연동)</li>
+                <li><strong>단순 hover/전환</strong>: CSS만으로 충분!</li>
+            </ul>
+        </div>
+
         <div class="nav-buttons">
-            <a href="../" class="nav-btn back">← 목록으로</a>
+            <a href="../topic05/" class="nav-btn prev">← 이전: 로딩 애니메이션</a>
+            <a href="../" class="nav-btn next">Section 5 완료!</a>
         </div>
     </div>
 </body>

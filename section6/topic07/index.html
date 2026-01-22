@@ -3,45 +3,470 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon - Section 6</title>
+    <title>UI 컴포넌트 도구 & 레퍼런스 - 프론트엔드 디자인 마스터</title>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
         .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         .nav a { color: #06b6d4; text-decoration: none; font-weight: 500; }
-        .header { background: linear-gradient(135deg, rgba(06, b6, d4, 0.8) 0%, #06b6d4 100%); color: white; padding: 120px 20px; text-align: center; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .header h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .header .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 300; }
-        .container { max-width: 600px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-        .coming-soon-icon { font-size: 4rem; margin-bottom: 30px; }
-        .message { background: white; border-radius: 16px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #06b6d4; margin-bottom: 30px; }
-        .message h2 { color: #06b6d4; font-size: 1.5rem; margin-bottom: 15px; }
-        .message p { color: #666; font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        .status { display: inline-block; background: linear-gradient(135deg, #06b6d420 0%, #06b6d440 100%); color: #06b6d4; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-top: 15px; }
-        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
+        .header { background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #06b6d4; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #cffafe; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #06b6d4; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #0891b2; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        /* Resource Card Grid */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .resource-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s;
+        }
+        .resource-card:hover {
+            border-color: #06b6d4;
+            box-shadow: 0 4px 20px rgba(6, 182, 212, 0.15);
+            transform: translateY(-2px);
+        }
+        .resource-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+        .resource-card h4 {
+            font-size: 1rem;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+        .resource-card p {
+            font-size: 0.85rem;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+        .resource-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+        .tag-free { background: #d1fae5; color: #065f46; }
+        .tag-paid { background: #fef3c7; color: #92400e; }
+        .tag-popular { background: #ede9fe; color: #5b21b6; }
+
+        /* Category Sections */
+        .category-section {
+            margin-bottom: 40px;
+        }
+        .category-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .category-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        /* Feature Comparison */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .compare-table th, .compare-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .compare-table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        .compare-table td {
+            color: #6b7280;
+        }
+        .check { color: #22c55e; font-weight: bold; }
+        .cross { color: #ef4444; }
+
+        /* Tips Box */
+        .tips-box {
+            background: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .tips-box h4 {
+            color: #86198f;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        .tips-box ul {
+            margin-left: 20px;
+            color: #701a75;
+        }
+        .tips-box li {
+            margin-bottom: 6px;
+        }
+
+        /* Quick Links */
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .quick-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #374151;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .quick-link:hover {
+            border-color: #06b6d4;
+            color: #06b6d4;
+        }
+
+        .highlight-box { background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #0891b2; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #155e75; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .reference-links { background: #f0fdf4; border-radius: 12px; padding: 25px; margin-top: 30px; }
+        .reference-links h4 { color: #166534; margin-bottom: 15px; }
+        .reference-links a { display: inline-block; background: white; padding: 10px 16px; border-radius: 8px; margin: 5px; text-decoration: none; color: #166534; font-weight: 500; transition: all 0.2s; }
+        .reference-links a:hover { background: #166534; color: white; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
         .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-        .nav-btn.back { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
         .nav-btn.next { background: #06b6d4; color: white; }
-        .nav-btn:hover { opacity: 0.9; }
     </style>
 </head>
 <body>
-    <nav class="nav"><a href="../">← Section 6: 컴포넌트 디자인</a></nav>
+    <nav class="nav"><a href="../">← Section 6: UI 컴포넌트 디자인</a></nav>
     <header class="header">
-        <h1 class="coming-soon-icon">🚀</h1>
-        <h1>Coming Soon</h1>
-        <p class="subtitle">Topic 07 - 준비 중입니다</p>
+        <h1>Topic 07: UI 컴포넌트 도구 & 레퍼런스</h1>
+        <p>실무에서 바로 쓸 수 있는 UI 라이브러리와 디자인 리소스 모음</p>
     </header>
     <div class="container">
-        <div class="message">
-            <h2>콘텐츠 준비 중</h2>
-            <p>이 주제의 콘텐츠는 현재 준비 중입니다.</p>
-            <p>곧 유용한 정보와 실전 가이드를 담은 콘텐츠를 업데이트할 예정이니 기대해주세요!</p>
-            <div class="status">⏳ 준비 중</div>
+        <div class="part">
+            <h2 class="part-title">Part 1: React UI 컴포넌트 라이브러리</h2>
+            <div class="qa-block">
+                <div class="question">Q: UI 라이브러리를 왜 써야 하나요?</div>
+                <div class="answer">
+                    <strong>바퀴를 다시 발명할 필요 없어요!</strong><br><br>
+                    - 검증된 접근성(a11y) 지원<br>
+                    - 일관된 디자인 시스템<br>
+                    - 빠른 개발 속도<br>
+                    - 반응형 기본 지원<br><br>
+                    특히 모달, 드롭다운 같은 복잡한 컴포넌트는 직접 만들면 버그가 많아요.
+                </div>
+            </div>
         </div>
+
+        <div class="category-section">
+            <div class="category-title">
+                <span class="category-icon">S</span>
+                shadcn/ui 계열 (Headless + Tailwind)
+            </div>
+            <div class="resource-grid">
+                <a href="https://ui.shadcn.com/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #1f2937, #374151);">S</div>
+                    <h4>shadcn/ui</h4>
+                    <p>복사해서 쓰는 컴포넌트. Radix + Tailwind 기반. 가장 인기있는 선택.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                    <span class="resource-tag tag-popular">인기</span>
+                </a>
+                <a href="https://magicui.design/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #8b5cf6, #a855f7);">M</div>
+                    <h4>Magic UI</h4>
+                    <p>shadcn 스타일 + 화려한 애니메이션. 랜딩페이지에 완벽.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                </a>
+                <a href="https://ui.aceternity.com/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">A</div>
+                    <h4>Aceternity UI</h4>
+                    <p>트렌디한 3D 효과, 글로우, 그라디언트 컴포넌트.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-title">
+                <span class="category-icon">C</span>
+                전통적인 UI 라이브러리
+            </div>
+            <div class="resource-grid">
+                <a href="https://chakra-ui.com/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #319795, #38b2ac);">C</div>
+                    <h4>Chakra UI</h4>
+                    <p>직관적인 API, 좋은 접근성, 테마 커스터마이징 쉬움.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                </a>
+                <a href="https://ant.design/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #1890ff, #0050b3);">A</div>
+                    <h4>Ant Design</h4>
+                    <p>엔터프라이즈급. 테이블, 폼, 차트 등 풍부한 컴포넌트.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                </a>
+                <a href="https://mui.com/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #1976d2, #1565c0);">M</div>
+                    <h4>Material UI (MUI)</h4>
+                    <p>Google Material Design. 가장 많은 사용자, 풍부한 문서.</p>
+                    <span class="resource-tag tag-free">코어 무료</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>라이브러리 비교</h3>
+            <table class="compare-table">
+                <tr>
+                    <th>라이브러리</th>
+                    <th>스타일링</th>
+                    <th>번들 크기</th>
+                    <th>커스텀</th>
+                </tr>
+                <tr>
+                    <td><strong>shadcn/ui</strong></td>
+                    <td>Tailwind</td>
+                    <td>최소 (복사)</td>
+                    <td class="check">매우 쉬움</td>
+                </tr>
+                <tr>
+                    <td><strong>Chakra UI</strong></td>
+                    <td>Emotion</td>
+                    <td>중간</td>
+                    <td class="check">쉬움</td>
+                </tr>
+                <tr>
+                    <td><strong>Ant Design</strong></td>
+                    <td>Less/CSS</td>
+                    <td>큼</td>
+                    <td>보통</td>
+                </tr>
+                <tr>
+                    <td><strong>MUI</strong></td>
+                    <td>Emotion/styled</td>
+                    <td>큼</td>
+                    <td>보통</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: Headless UI (스타일 없는 로직만)</h2>
+            <div class="qa-block">
+                <div class="question">Q: Headless UI가 뭔가요?</div>
+                <div class="answer">
+                    <strong>스타일 없이 로직만</strong> 제공하는 라이브러리에요!<br><br>
+                    - 접근성, 키보드 네비게이션 등 복잡한 로직은 처리해줌<br>
+                    - 스타일은 100% 직접 작성<br>
+                    - 완전한 디자인 자유도<br><br>
+                    "디자인은 내가 할게, 어려운 건 너가 해줘" 같은 느낌이에요.
+                </div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-title">
+                <span class="category-icon">H</span>
+                Headless UI 라이브러리
+            </div>
+            <div class="resource-grid">
+                <a href="https://www.radix-ui.com/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #1f2937, #111827);">R</div>
+                    <h4>Radix UI</h4>
+                    <p>shadcn/ui의 기반. 최고의 접근성, 가장 많이 사용됨.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                    <span class="resource-tag tag-popular">추천</span>
+                </a>
+                <a href="https://headlessui.com/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">H</div>
+                    <h4>Headless UI</h4>
+                    <p>Tailwind 팀이 만듦. Tailwind와 궁합 최고.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                </a>
+                <a href="https://react-spectrum.adobe.com/react-aria/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #e11d48, #be123c);">A</div>
+                    <h4>React Aria</h4>
+                    <p>Adobe 제작. 엔터프라이즈급 접근성.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 3: 디자인 영감 & 레퍼런스</h2>
+            <div class="qa-block">
+                <div class="question">Q: 디자인 영감은 어디서 얻나요?</div>
+                <div class="answer">
+                    실제 잘 만들어진 사이트를 많이 보는 게 최고에요!<br><br>
+                    - <strong>Dribbble</strong>: UI 디자인 아이디어<br>
+                    - <strong>Awwwards</strong>: 수상작 웹사이트<br>
+                    - <strong>Mobbin</strong>: 실제 앱 스크린샷<br>
+                    - <strong>Refero</strong>: 웹사이트 레퍼런스
+                </div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-title">
+                <span class="category-icon">D</span>
+                디자인 영감 사이트
+            </div>
+            <div class="resource-grid">
+                <a href="https://dribbble.com/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #ea4c89, #c13584);">D</div>
+                    <h4>Dribbble</h4>
+                    <p>디자이너들의 작품 공유. UI/UX 아이디어 무한대.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                </a>
+                <a href="https://www.awwwards.com/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #1f2937, #374151);">A</div>
+                    <h4>Awwwards</h4>
+                    <p>세계 최고의 웹사이트 수상작. 트렌드 파악.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                </a>
+                <a href="https://mobbin.com/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">M</div>
+                    <h4>Mobbin</h4>
+                    <p>실제 앱 UI 스크린샷 모음. 패턴 연구에 최고.</p>
+                    <span class="resource-tag tag-free">일부 무료</span>
+                </a>
+                <a href="https://www.refero.design/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">R</div>
+                    <h4>Refero</h4>
+                    <p>실제 웹사이트 스크린샷. 페이지별 구조 참고.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 4: 아이콘 & 일러스트</h2>
+            <div class="qa-block">
+                <div class="question">Q: 무료 아이콘은 어디서 구하나요?</div>
+                <div class="answer">
+                    이 3개면 대부분 해결돼요:<br><br>
+                    - <strong>Lucide</strong>: shadcn/ui 기본 아이콘, 깔끔<br>
+                    - <strong>Heroicons</strong>: Tailwind 팀 제작<br>
+                    - <strong>Phosphor</strong>: 6가지 스타일, 풍부함
+                </div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-title">
+                <span class="category-icon">I</span>
+                아이콘 라이브러리
+            </div>
+            <div class="resource-grid">
+                <a href="https://lucide.dev/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #f97316, #ea580c);">L</div>
+                    <h4>Lucide Icons</h4>
+                    <p>Feather 아이콘 포크. shadcn/ui 기본. 1000+ 아이콘.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                    <span class="resource-tag tag-popular">추천</span>
+                </a>
+                <a href="https://heroicons.com/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">H</div>
+                    <h4>Heroicons</h4>
+                    <p>Tailwind 공식. Outline/Solid 스타일.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                </a>
+                <a href="https://phosphoricons.com/" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #14b8a6, #0d9488);">P</div>
+                    <h4>Phosphor Icons</h4>
+                    <p>6가지 웨이트. 1200+ 아이콘. 가장 다양함.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                </a>
+                <a href="https://tabler.io/icons" target="_blank" class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">T</div>
+                    <h4>Tabler Icons</h4>
+                    <p>4900+ 아이콘. 커스텀 스트로크 두께.</p>
+                    <span class="resource-tag tag-free">무료</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="tips-box">
+            <h4>실무 팁: 추천 조합</h4>
+            <ul>
+                <li><strong>빠른 개발</strong>: shadcn/ui + Lucide + Tailwind</li>
+                <li><strong>완전 커스텀</strong>: Radix UI + 직접 스타일링</li>
+                <li><strong>엔터프라이즈</strong>: Ant Design + 테마 커스텀</li>
+                <li><strong>화려한 랜딩</strong>: Aceternity UI + Magic UI 조합</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>빠른 링크 모음</h4>
+            <div class="quick-links">
+                <a href="https://ui.shadcn.com/" target="_blank" class="quick-link">shadcn/ui</a>
+                <a href="https://tailwindcss.com/" target="_blank" class="quick-link">Tailwind CSS</a>
+                <a href="https://www.radix-ui.com/" target="_blank" class="quick-link">Radix UI</a>
+                <a href="https://lucide.dev/" target="_blank" class="quick-link">Lucide Icons</a>
+                <a href="https://ui.aceternity.com/" target="_blank" class="quick-link">Aceternity UI</a>
+                <a href="https://magicui.design/" target="_blank" class="quick-link">Magic UI</a>
+                <a href="https://dribbble.com/" target="_blank" class="quick-link">Dribbble</a>
+                <a href="https://mobbin.com/" target="_blank" class="quick-link">Mobbin</a>
+            </div>
+        </div>
+
+        <div class="reference-links">
+            <h4>더 알아보기</h4>
+            <a href="https://www.joshwcomeau.com/react/common-ui-patterns/" target="_blank">Josh Comeau UI 패턴</a>
+            <a href="https://www.smashingmagazine.com/category/ux-design" target="_blank">Smashing UX</a>
+            <a href="https://uxplanet.org/" target="_blank">UX Planet</a>
+            <a href="https://www.nngroup.com/" target="_blank">Nielsen Norman Group</a>
+        </div>
+
         <div class="nav-buttons">
-            <a href="../" class="nav-btn back">← 목록으로</a>
+            <a href="../topic06/" class="nav-btn prev">← 이전: 탭 & 아코디언</a>
+            <a href="../" class="nav-btn next">목록으로 →</a>
         </div>
     </div>
 </body>

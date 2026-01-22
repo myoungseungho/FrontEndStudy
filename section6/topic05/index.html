@@ -3,45 +3,534 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon - Section 6</title>
+    <title>네비게이션 패턴 - 프론트엔드 디자인 마스터</title>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
         .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         .nav a { color: #06b6d4; text-decoration: none; font-weight: 500; }
-        .header { background: linear-gradient(135deg, rgba(06, b6, d4, 0.8) 0%, #06b6d4 100%); color: white; padding: 120px 20px; text-align: center; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .header h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .header .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 300; }
-        .container { max-width: 600px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-        .coming-soon-icon { font-size: 4rem; margin-bottom: 30px; }
-        .message { background: white; border-radius: 16px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #06b6d4; margin-bottom: 30px; }
-        .message h2 { color: #06b6d4; font-size: 1.5rem; margin-bottom: 15px; }
-        .message p { color: #666; font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        .status { display: inline-block; background: linear-gradient(135deg, #06b6d420 0%, #06b6d440 100%); color: #06b6d4; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-top: 15px; }
-        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
+        .header { background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #06b6d4; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #cffafe; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #06b6d4; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #0891b2; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        /* Top Navigation */
+        .topnav-demo {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+        .topnav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            background: white;
+        }
+        .topnav-logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #06b6d4;
+        }
+        .topnav-links {
+            display: flex;
+            gap: 8px;
+        }
+        .topnav-link {
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #6b7280;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .topnav-link:hover {
+            background: #f3f4f6;
+            color: #1f2937;
+        }
+        .topnav-link.active {
+            background: #ecfeff;
+            color: #06b6d4;
+        }
+        .topnav-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .topnav-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+        .topnav-btn-ghost {
+            background: transparent;
+            color: #6b7280;
+        }
+        .topnav-btn-primary {
+            background: #06b6d4;
+            color: white;
+        }
+
+        /* Dark Navbar */
+        .topnav-dark {
+            background: #1f2937;
+        }
+        .topnav-dark .topnav-logo { color: white; }
+        .topnav-dark .topnav-link { color: #9ca3af; }
+        .topnav-dark .topnav-link:hover { background: #374151; color: white; }
+        .topnav-dark .topnav-link.active { background: rgba(6, 182, 212, 0.2); color: #06b6d4; }
+
+        /* Sidebar */
+        .sidebar-demo {
+            display: flex;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            height: 300px;
+        }
+        .sidebar {
+            width: 220px;
+            background: #f9fafb;
+            border-right: 1px solid #e5e7eb;
+            padding: 20px 12px;
+        }
+        .sidebar-section {
+            margin-bottom: 20px;
+        }
+        .sidebar-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0 12px;
+            margin-bottom: 8px;
+        }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #6b7280;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .sidebar-link:hover {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+        .sidebar-link.active {
+            background: #06b6d4;
+            color: white;
+        }
+        .sidebar-icon {
+            width: 20px;
+            height: 20px;
+            background: currentColor;
+            border-radius: 4px;
+            opacity: 0.7;
+        }
+        .sidebar-content {
+            flex: 1;
+            padding: 20px;
+            background: white;
+        }
+
+        /* Hamburger Menu */
+        .hamburger-demo {
+            background: #f3f4f6;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .hamburger-btn {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .hamburger-line {
+            width: 24px;
+            height: 3px;
+            background: #374151;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .hamburger-btn.open .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .hamburger-btn.open .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger-btn.open .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb-demo {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 15px 20px;
+        }
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        .breadcrumb-item {
+            color: #6b7280;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .breadcrumb-item:hover {
+            color: #06b6d4;
+        }
+        .breadcrumb-item.active {
+            color: #1f2937;
+            font-weight: 500;
+        }
+        .breadcrumb-separator {
+            color: #d1d5db;
+        }
+
+        /* Mobile Bottom Nav */
+        .bottomnav-demo {
+            background: #f3f4f6;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .bottomnav {
+            background: white;
+            border-radius: 20px;
+            padding: 12px 20px;
+            display: flex;
+            gap: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .bottomnav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #9ca3af;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+        .bottomnav-item:hover {
+            color: #6b7280;
+        }
+        .bottomnav-item.active {
+            color: #06b6d4;
+            background: #ecfeff;
+        }
+        .bottomnav-icon {
+            width: 24px;
+            height: 24px;
+            background: currentColor;
+            border-radius: 6px;
+        }
+
+        .highlight-box { background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #0891b2; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #155e75; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .reference-links { background: #f0fdf4; border-radius: 12px; padding: 25px; margin-top: 30px; }
+        .reference-links h4 { color: #166534; margin-bottom: 15px; }
+        .reference-links a { display: inline-block; background: white; padding: 10px 16px; border-radius: 8px; margin: 5px; text-decoration: none; color: #166534; font-weight: 500; transition: all 0.2s; }
+        .reference-links a:hover { background: #166534; color: white; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
         .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-        .nav-btn.back { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
         .nav-btn.next { background: #06b6d4; color: white; }
-        .nav-btn:hover { opacity: 0.9; }
     </style>
 </head>
 <body>
-    <nav class="nav"><a href="../">← Section 6: 컴포넌트 디자인</a></nav>
+    <nav class="nav"><a href="../">← Section 6: UI 컴포넌트 디자인</a></nav>
     <header class="header">
-        <h1 class="coming-soon-icon">🚀</h1>
-        <h1>Coming Soon</h1>
-        <p class="subtitle">Topic 05 - 준비 중입니다</p>
+        <h1>Topic 05: 네비게이션 패턴</h1>
+        <p>탑 네비, 사이드바, 햄버거 메뉴, 브레드크럼 디자인</p>
     </header>
     <div class="container">
-        <div class="message">
-            <h2>콘텐츠 준비 중</h2>
-            <p>이 주제의 콘텐츠는 현재 준비 중입니다.</p>
-            <p>곧 유용한 정보와 실전 가이드를 담은 콘텐츠를 업데이트할 예정이니 기대해주세요!</p>
-            <div class="status">⏳ 준비 중</div>
+        <div class="part">
+            <h2 class="part-title">Part 1: 탑 네비게이션</h2>
+            <div class="qa-block">
+                <div class="question">Q: 네비게이션 바에 뭘 넣어야 하나요?</div>
+                <div class="answer">
+                    일반적인 탑 네비게이션 구성:<br><br>
+                    - <strong>왼쪽</strong>: 로고, 메인 메뉴 링크<br>
+                    - <strong>오른쪽</strong>: 검색, 알림, 프로필, CTA 버튼<br><br>
+                    핵심은 <strong>자주 사용하는 기능에 빠르게 접근</strong>할 수 있게 하는 것!
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 현재 페이지를 어떻게 표시해야 하나요?</div>
+                <div class="answer">
+                    활성 상태(Active State)를 명확하게 보여주세요!<br><br>
+                    - <strong>배경색 변경</strong>: 살짝 다른 배경<br>
+                    - <strong>글자색 변경</strong>: 브랜드 컬러로<br>
+                    - <strong>하단 밑줄</strong>: border-bottom 또는 ::after<br>
+                    - <strong>굵기 변경</strong>: font-weight 조절
+                </div>
+            </div>
         </div>
+
+        <div class="visual-demo">
+            <h3>라이트 탑 네비게이션</h3>
+            <div class="topnav-demo">
+                <div class="topnav">
+                    <div class="topnav-logo">Logo</div>
+                    <div class="topnav-links">
+                        <a href="#" class="topnav-link active">홈</a>
+                        <a href="#" class="topnav-link">제품</a>
+                        <a href="#" class="topnav-link">가격</a>
+                        <a href="#" class="topnav-link">소개</a>
+                    </div>
+                    <div class="topnav-actions">
+                        <button class="topnav-btn topnav-btn-ghost">로그인</button>
+                        <button class="topnav-btn topnav-btn-primary">시작하기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>다크 탑 네비게이션</h3>
+            <div class="topnav-demo" style="border: none;">
+                <div class="topnav topnav-dark">
+                    <div class="topnav-logo">Logo</div>
+                    <div class="topnav-links">
+                        <a href="#" class="topnav-link active">대시보드</a>
+                        <a href="#" class="topnav-link">프로젝트</a>
+                        <a href="#" class="topnav-link">팀</a>
+                        <a href="#" class="topnav-link">설정</a>
+                    </div>
+                    <div class="topnav-actions">
+                        <button class="topnav-btn topnav-btn-primary">새 프로젝트</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: 사이드바</h2>
+            <div class="qa-block">
+                <div class="question">Q: 사이드바는 언제 사용하나요?</div>
+                <div class="answer">
+                    <strong>메뉴가 많을 때!</strong><br><br>
+                    - 대시보드, 관리자 페이지<br>
+                    - SaaS 제품<br>
+                    - 문서 사이트<br><br>
+                    사이드바는 <strong>섹션별로 그룹화</strong>하고 <strong>아이콘 + 텍스트</strong> 조합이 일반적이에요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>사이드바 네비게이션</h3>
+            <div class="sidebar-demo">
+                <div class="sidebar">
+                    <div class="sidebar-section">
+                        <div class="sidebar-title">메인</div>
+                        <a href="#" class="sidebar-link active">
+                            <span class="sidebar-icon"></span>
+                            대시보드
+                        </a>
+                        <a href="#" class="sidebar-link">
+                            <span class="sidebar-icon"></span>
+                            프로젝트
+                        </a>
+                        <a href="#" class="sidebar-link">
+                            <span class="sidebar-icon"></span>
+                            팀원
+                        </a>
+                    </div>
+                    <div class="sidebar-section">
+                        <div class="sidebar-title">설정</div>
+                        <a href="#" class="sidebar-link">
+                            <span class="sidebar-icon"></span>
+                            계정
+                        </a>
+                        <a href="#" class="sidebar-link">
+                            <span class="sidebar-icon"></span>
+                            보안
+                        </a>
+                    </div>
+                </div>
+                <div class="sidebar-content">
+                    <div style="color: #9ca3af; text-align: center; padding-top: 100px;">
+                        메인 콘텐츠 영역
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 3: 햄버거 메뉴</h2>
+            <div class="qa-block">
+                <div class="question">Q: 햄버거 메뉴 아이콘은 어떻게 만드나요?</div>
+                <div class="answer">
+                    3개의 가로줄로 만들어요!<br><br>
+                    <strong>CSS로 만드는 방법:</strong><br>
+                    - 3개의 span 또는 div<br>
+                    - 클릭하면 X로 변형 (transform: rotate)<br><br>
+                    열렸을 때 X 모양으로 애니메이션되면 더 직관적이에요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>햄버거 메뉴 아이콘</h3>
+            <div class="hamburger-demo" style="gap: 40px;">
+                <div style="text-align: center;">
+                    <button class="hamburger-btn">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                    <p style="font-size: 0.8rem; color: #6b7280; margin-top: 10px;">닫힌 상태</p>
+                </div>
+                <div style="text-align: center;">
+                    <button class="hamburger-btn open">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                    <p style="font-size: 0.8rem; color: #6b7280; margin-top: 10px;">열린 상태 (X)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 4: 브레드크럼</h2>
+            <div class="qa-block">
+                <div class="question">Q: 브레드크럼(Breadcrumb)이 뭔가요?</div>
+                <div class="answer">
+                    <strong>"지금 어디에 있는지"</strong>를 보여주는 경로 표시에요!<br><br>
+                    "홈 > 제품 > 전자기기 > 노트북" 처럼요.<br><br>
+                    - 복잡한 사이트 구조에서 <strong>길을 잃지 않게</strong> 도와줌<br>
+                    - 상위 페이지로 <strong>빠르게 이동</strong> 가능<br>
+                    - SEO에도 좋음 (구조화된 데이터)
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>브레드크럼 스타일</h3>
+            <div class="breadcrumb-demo">
+                <div class="breadcrumb">
+                    <a href="#" class="breadcrumb-item">홈</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <a href="#" class="breadcrumb-item">제품</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <a href="#" class="breadcrumb-item">전자기기</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="breadcrumb-item active">노트북</span>
+                </div>
+            </div>
+            <div class="breadcrumb-demo" style="margin-top: 10px;">
+                <div class="breadcrumb">
+                    <a href="#" class="breadcrumb-item">홈</a>
+                    <span class="breadcrumb-separator">></span>
+                    <a href="#" class="breadcrumb-item">설정</a>
+                    <span class="breadcrumb-separator">></span>
+                    <span class="breadcrumb-item active">보안</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 5: 모바일 하단 네비게이션</h2>
+            <div class="qa-block">
+                <div class="question">Q: 모바일에서는 어떤 네비게이션을 쓰나요?</div>
+                <div class="answer">
+                    <strong>하단 탭 바</strong>가 대세에요!<br><br>
+                    이유:<br>
+                    - 엄지로 쉽게 닿는 위치<br>
+                    - 항상 보이므로 접근성 좋음<br>
+                    - 4~5개 메뉴가 적절<br><br>
+                    인스타그램, 유튜브, 카카오톡 등 대부분의 앱이 사용해요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>모바일 하단 탭 바</h3>
+            <div class="bottomnav-demo">
+                <div class="bottomnav">
+                    <a href="#" class="bottomnav-item active">
+                        <span class="bottomnav-icon"></span>
+                        홈
+                    </a>
+                    <a href="#" class="bottomnav-item">
+                        <span class="bottomnav-icon"></span>
+                        검색
+                    </a>
+                    <a href="#" class="bottomnav-item">
+                        <span class="bottomnav-icon"></span>
+                        알림
+                    </a>
+                    <a href="#" class="bottomnav-item">
+                        <span class="bottomnav-icon"></span>
+                        프로필
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"로고 + 메뉴 + CTA 버튼 있는 탑 네비게이션"</li>
+                <li>"다크 테마 사이드바, 섹션별 그룹핑"</li>
+                <li>"햄버거 메뉴가 X로 변하는 애니메이션"</li>
+                <li>"브레드크럼 컴포넌트 CSS로"</li>
+                <li>"모바일 하단 탭 바, 활성 상태 표시"</li>
+            </ul>
+        </div>
+
+        <div class="reference-links">
+            <h4>더 알아보기</h4>
+            <a href="https://ui.shadcn.com/docs/components/navigation-menu" target="_blank">shadcn Navigation</a>
+            <a href="https://ui.shadcn.com/docs/components/breadcrumb" target="_blank">shadcn Breadcrumb</a>
+            <a href="https://www.nngroup.com/articles/navigation-ia-tests/" target="_blank">NNGroup 네비게이션</a>
+            <a href="https://material.io/components/navigation-drawer" target="_blank">Material Navigation</a>
+        </div>
+
         <div class="nav-buttons">
-            <a href="../" class="nav-btn back">← 목록으로</a>
+            <a href="../topic04/" class="nav-btn prev">← 이전: 모달 & 다이얼로그</a>
+            <a href="../topic06/" class="nav-btn next">다음: 탭 & 아코디언 →</a>
         </div>
     </div>
 </body>

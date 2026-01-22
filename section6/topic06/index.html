@@ -3,45 +3,582 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon - Section 6</title>
+    <title>탭 & 아코디언 - 프론트엔드 디자인 마스터</title>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
         .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         .nav a { color: #06b6d4; text-decoration: none; font-weight: 500; }
-        .header { background: linear-gradient(135deg, rgba(06, b6, d4, 0.8) 0%, #06b6d4 100%); color: white; padding: 120px 20px; text-align: center; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .header h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .header .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 300; }
-        .container { max-width: 600px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-        .coming-soon-icon { font-size: 4rem; margin-bottom: 30px; }
-        .message { background: white; border-radius: 16px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #06b6d4; margin-bottom: 30px; }
-        .message h2 { color: #06b6d4; font-size: 1.5rem; margin-bottom: 15px; }
-        .message p { color: #666; font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        .status { display: inline-block; background: linear-gradient(135deg, #06b6d420 0%, #06b6d440 100%); color: #06b6d4; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-top: 15px; }
-        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
+        .header { background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #06b6d4; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #cffafe; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #06b6d4; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #0891b2; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        /* Tab Styles */
+        .tabs-container { border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; }
+        .tabs-header {
+            display: flex;
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            background: transparent;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #6b7280;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+            font-family: inherit;
+        }
+        .tab-btn:hover {
+            color: #1f2937;
+            background: #f3f4f6;
+        }
+        .tab-btn.active {
+            color: #06b6d4;
+            background: white;
+            border-bottom-color: #06b6d4;
+        }
+        .tab-content {
+            padding: 20px;
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Pill Tabs */
+        .tabs-pill {
+            display: flex;
+            gap: 8px;
+            background: #f3f4f6;
+            padding: 6px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .tab-pill {
+            flex: 1;
+            padding: 10px 16px;
+            border: none;
+            background: transparent;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #6b7280;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .tab-pill:hover {
+            color: #1f2937;
+        }
+        .tab-pill.active {
+            background: white;
+            color: #06b6d4;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Underline Tabs */
+        .tabs-underline {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 20px;
+        }
+        .tab-underline {
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #6b7280;
+            cursor: pointer;
+            position: relative;
+            font-family: inherit;
+            transition: color 0.2s;
+        }
+        .tab-underline:hover {
+            color: #1f2937;
+        }
+        .tab-underline.active {
+            color: #06b6d4;
+        }
+        .tab-underline.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #06b6d4;
+        }
+
+        /* Accordion Styles */
+        .accordion {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .accordion-item {
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+        .accordion-header {
+            width: 100%;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1f2937;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: inherit;
+            text-align: left;
+        }
+        .accordion-header:hover {
+            background: #f9fafb;
+        }
+        .accordion-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #6b7280;
+            transition: all 0.3s;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+            background: #06b6d4;
+            color: white;
+        }
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-item.open .accordion-body {
+            max-height: 200px;
+        }
+        .accordion-content {
+            padding: 0 20px 20px;
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        /* FAQ Style Accordion */
+        .faq-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            overflow: hidden;
+        }
+        .faq-header {
+            width: 100%;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1f2937;
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+        }
+        .faq-header:hover {
+            color: #06b6d4;
+        }
+        .faq-icon {
+            font-size: 1.5rem;
+            color: #06b6d4;
+            transition: transform 0.3s;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+        .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .faq-item.open .faq-body {
+            max-height: 200px;
+        }
+        .faq-content {
+            padding: 0 20px 20px;
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        /* Collapsible Card */
+        .collapsible-demo {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .collapsible-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .collapsible-header {
+            width: 100%;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1f2937;
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+        }
+        .collapsible-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+        .collapsible-arrow {
+            margin-left: auto;
+            transition: transform 0.3s;
+        }
+        .collapsible-card.open .collapsible-arrow {
+            transform: rotate(90deg);
+        }
+        .collapsible-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .collapsible-card.open .collapsible-body {
+            max-height: 150px;
+        }
+        .collapsible-content {
+            padding: 0 20px 16px 64px;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .code-block {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .code-block .comment { color: #9ca3af; }
+        .code-block .property { color: #7dd3fc; }
+        .code-block .value { color: #fcd34d; }
+
+        .highlight-box { background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #0891b2; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #155e75; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .reference-links { background: #f0fdf4; border-radius: 12px; padding: 25px; margin-top: 30px; }
+        .reference-links h4 { color: #166534; margin-bottom: 15px; }
+        .reference-links a { display: inline-block; background: white; padding: 10px 16px; border-radius: 8px; margin: 5px; text-decoration: none; color: #166534; font-weight: 500; transition: all 0.2s; }
+        .reference-links a:hover { background: #166534; color: white; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
         .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-        .nav-btn.back { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
         .nav-btn.next { background: #06b6d4; color: white; }
-        .nav-btn:hover { opacity: 0.9; }
     </style>
 </head>
 <body>
-    <nav class="nav"><a href="../">← Section 6: 컴포넌트 디자인</a></nav>
+    <nav class="nav"><a href="../">← Section 6: UI 컴포넌트 디자인</a></nav>
     <header class="header">
-        <h1 class="coming-soon-icon">🚀</h1>
-        <h1>Coming Soon</h1>
-        <p class="subtitle">Topic 06 - 준비 중입니다</p>
+        <h1>Topic 06: 탭 & 아코디언</h1>
+        <p>콘텐츠를 정리하는 탭 UI와 접었다 펼치는 아코디언 디자인</p>
     </header>
     <div class="container">
-        <div class="message">
-            <h2>콘텐츠 준비 중</h2>
-            <p>이 주제의 콘텐츠는 현재 준비 중입니다.</p>
-            <p>곧 유용한 정보와 실전 가이드를 담은 콘텐츠를 업데이트할 예정이니 기대해주세요!</p>
-            <div class="status">⏳ 준비 중</div>
+        <div class="part">
+            <h2 class="part-title">Part 1: 탭(Tabs) 디자인</h2>
+            <div class="qa-block">
+                <div class="question">Q: 탭은 언제 사용하나요?</div>
+                <div class="answer">
+                    <strong>같은 맥락의 콘텐츠를 분류</strong>할 때 사용해요!<br><br>
+                    예시:<br>
+                    - 상품 페이지: 상세정보 / 리뷰 / Q&A<br>
+                    - 설정 페이지: 일반 / 알림 / 보안<br>
+                    - 프로필: 게시물 / 팔로워 / 팔로잉<br><br>
+                    한 번에 하나의 탭만 활성화되어야 해요.
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 탭 디자인의 종류는?</div>
+                <div class="answer">
+                    크게 3가지 스타일이 있어요:<br><br>
+                    - <strong>Underline</strong>: 하단에 선으로 표시 (가장 기본)<br>
+                    - <strong>Box/Card</strong>: 배경색으로 구분<br>
+                    - <strong>Pill</strong>: 둥근 배경, 세그먼트 컨트롤 느낌
+                </div>
+            </div>
         </div>
+
+        <div class="visual-demo">
+            <h3>Box 스타일 탭</h3>
+            <div class="tabs-container">
+                <div class="tabs-header">
+                    <button class="tab-btn active">개요</button>
+                    <button class="tab-btn">기능</button>
+                    <button class="tab-btn">가격</button>
+                    <button class="tab-btn">FAQ</button>
+                </div>
+                <div class="tab-content active">
+                    <p style="color: #6b7280;">개요 탭의 내용이 여기에 표시됩니다. 활성 탭은 하단 테두리와 배경색으로 구분됩니다.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>Pill 스타일 탭</h3>
+            <div class="tabs-pill">
+                <button class="tab-pill active">전체</button>
+                <button class="tab-pill">진행중</button>
+                <button class="tab-pill">완료</button>
+            </div>
+            <div style="padding: 20px; background: #f9fafb; border-radius: 8px; color: #6b7280; text-align: center;">
+                Pill 탭은 세그먼트 컨트롤처럼 둥근 배경으로 구분해요
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>Underline 스타일 탭</h3>
+            <div class="tabs-underline">
+                <button class="tab-underline active">게시물</button>
+                <button class="tab-underline">릴스</button>
+                <button class="tab-underline">태그됨</button>
+            </div>
+            <div style="padding: 20px; background: #f9fafb; border-radius: 8px; color: #6b7280; text-align: center;">
+                인스타그램 스타일의 심플한 밑줄 탭
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: 아코디언(Accordion)</h2>
+            <div class="qa-block">
+                <div class="question">Q: 아코디언은 뭔가요?</div>
+                <div class="answer">
+                    <strong>클릭하면 펼쳐지고, 다시 클릭하면 접히는</strong> UI에요!<br><br>
+                    마치 아코디언 악기처럼 늘었다 줄었다 하죠.<br><br>
+                    주로 사용하는 곳:<br>
+                    - FAQ 페이지<br>
+                    - 긴 설명이 있는 목록<br>
+                    - 사이드바 메뉴
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 아코디언에서 하나만 열리게 vs 여러 개 열리게?</div>
+                <div class="answer">
+                    두 가지 모드가 있어요:<br><br>
+                    - <strong>Single</strong>: 하나를 열면 다른 건 자동으로 닫힘<br>
+                    - <strong>Multiple</strong>: 여러 개를 동시에 열 수 있음<br><br>
+                    FAQ는 보통 Multiple이 편하고, 메뉴는 Single이 깔끔해요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>기본 아코디언</h3>
+            <div class="accordion">
+                <div class="accordion-item open">
+                    <button class="accordion-header">
+                        <span>무료 체험은 어떻게 시작하나요?</span>
+                        <span class="accordion-icon">v</span>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            회원가입만 하시면 14일 무료 체험이 자동으로 시작됩니다.
+                            신용카드 등록 없이 모든 기능을 사용해보실 수 있습니다.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>언제든지 취소할 수 있나요?</span>
+                        <span class="accordion-icon">v</span>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            네, 언제든지 구독을 취소하실 수 있습니다.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>팀원은 몇 명까지 추가할 수 있나요?</span>
+                        <span class="accordion-icon">v</span>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            플랜에 따라 다릅니다. Pro 플랜은 10명, Enterprise는 무제한입니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>FAQ 스타일 아코디언</h3>
+            <div class="faq-accordion">
+                <div class="faq-item open">
+                    <button class="faq-header">
+                        <span>환불 정책은 어떻게 되나요?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-body">
+                        <div class="faq-content">
+                            구매 후 7일 이내에 요청하시면 전액 환불해 드립니다.
+                            단, 이미 사용한 서비스에 대해서는 환불이 제한될 수 있습니다.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-header">
+                        <span>결제 수단은 무엇이 있나요?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-body">
+                        <div class="faq-content">
+                            신용카드, 체크카드, 계좌이체를 지원합니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 3: Collapsible (접기/펼치기)</h2>
+            <div class="qa-block">
+                <div class="question">Q: 아코디언과 Collapsible의 차이는?</div>
+                <div class="answer">
+                    거의 같지만 뉘앙스가 달라요:<br><br>
+                    - <strong>아코디언</strong>: 여러 항목이 모여있는 그룹<br>
+                    - <strong>Collapsible</strong>: 독립적인 하나의 접기/펼치기 영역<br><br>
+                    "더 보기", "상세 정보 펼치기" 같은 곳에 Collapsible을 써요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>Collapsible 카드</h3>
+            <div class="collapsible-demo">
+                <div class="collapsible-card open">
+                    <button class="collapsible-header">
+                        <span class="collapsible-icon">1</span>
+                        <span>프로젝트 설정</span>
+                        <span class="collapsible-arrow">></span>
+                    </button>
+                    <div class="collapsible-body">
+                        <div class="collapsible-content">
+                            프로젝트 이름, 설명, 공개 범위 등 기본 설정을 관리합니다.
+                        </div>
+                    </div>
+                </div>
+                <div class="collapsible-card">
+                    <button class="collapsible-header">
+                        <span class="collapsible-icon">2</span>
+                        <span>팀원 관리</span>
+                        <span class="collapsible-arrow">></span>
+                    </button>
+                    <div class="collapsible-body">
+                        <div class="collapsible-content">
+                            팀원 초대, 역할 설정, 권한 관리를 할 수 있습니다.
+                        </div>
+                    </div>
+                </div>
+                <div class="collapsible-card">
+                    <button class="collapsible-header">
+                        <span class="collapsible-icon">3</span>
+                        <span>알림 설정</span>
+                        <span class="collapsible-arrow">></span>
+                    </button>
+                    <div class="collapsible-body">
+                        <div class="collapsible-content">
+                            이메일, 푸시 알림 등 알림 방식을 설정합니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="code-block">
+<span class="comment">/* 아코디언 애니메이션 */</span>
+<span class="property">.accordion-body</span> {
+    <span class="property">max-height</span>: <span class="value">0</span>;
+    <span class="property">overflow</span>: <span class="value">hidden</span>;
+    <span class="property">transition</span>: <span class="value">max-height 0.3s ease-out</span>;
+}
+<span class="property">.accordion-item.open .accordion-body</span> {
+    <span class="property">max-height</span>: <span class="value">200px</span>;
+}
+        </div>
+
+        <div class="highlight-box">
+            <h4>Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"Pill 스타일 탭 컴포넌트 CSS로"</li>
+                <li>"밑줄이 슬라이드되는 탭 애니메이션"</li>
+                <li>"FAQ 아코디언, + 아이콘이 x로 변하는"</li>
+                <li>"하나만 열리는 Single 모드 아코디언"</li>
+                <li>"radix-ui Accordion 스타일로"</li>
+            </ul>
+        </div>
+
+        <div class="reference-links">
+            <h4>더 알아보기</h4>
+            <a href="https://ui.shadcn.com/docs/components/tabs" target="_blank">shadcn/ui Tabs</a>
+            <a href="https://ui.shadcn.com/docs/components/accordion" target="_blank">shadcn Accordion</a>
+            <a href="https://www.radix-ui.com/primitives/docs/components/tabs" target="_blank">Radix Tabs</a>
+            <a href="https://www.nngroup.com/articles/accordions-complex-content/" target="_blank">NNGroup 아코디언</a>
+        </div>
+
         <div class="nav-buttons">
-            <a href="../" class="nav-btn back">← 목록으로</a>
+            <a href="../topic05/" class="nav-btn prev">← 이전: 네비게이션 패턴</a>
+            <a href="../topic07/" class="nav-btn next">다음: UI 도구 & 레퍼런스 →</a>
         </div>
     </div>
 </body>

@@ -3,45 +3,434 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon - Section 9</title>
+    <title>CSS/JS 라이브러리 - 프론트엔드 디자인 마스터</title>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
         .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         .nav a { color: #6366f1; text-decoration: none; font-weight: 500; }
-        .header { background: linear-gradient(135deg, rgba(63, 66, f1, 0.8) 0%, #6366f1 100%); color: white; padding: 120px 20px; text-align: center; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .header h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .header .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 300; }
-        .container { max-width: 600px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-        .coming-soon-icon { font-size: 4rem; margin-bottom: 30px; }
-        .message { background: white; border-radius: 16px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #6366f1; margin-bottom: 30px; }
-        .message h2 { color: #6366f1; font-size: 1.5rem; margin-bottom: 15px; }
-        .message p { color: #666; font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        .status { display: inline-block; background: linear-gradient(135deg, #6366f120 0%, #6366f140 100%); color: #6366f1; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-top: 15px; }
-        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
-        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-        .nav-btn.back { background: #f3f4f6; color: #4b5563; }
+        .header { background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .header p { opacity: 0.9; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #6366f1; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #6366f1; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #4f46e5; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+
+        .category-section { margin: 40px 0; }
+        .category-title { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; padding: 15px; background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-radius: 10px; }
+
+        .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 20px 0; }
+        .resource-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: all 0.3s ease; }
+        .resource-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .resource-header { padding: 20px; background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%); color: white; }
+        .resource-header.tailwind { background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); }
+        .resource-header.framer { background: linear-gradient(135deg, #1f2937 0%, #111827 100%); }
+        .resource-header.gsap { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
+        .resource-header.animejs { background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%); }
+        .resource-header.lottie { background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%); }
+        .resource-header.threejs { background: linear-gradient(135deg, #1f2937 0%, #374151 100%); }
+        .resource-header.aos { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+        .resource-header.swiper { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+        .resource-header.locomotive { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); }
+        .resource-header.splitting { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); }
+        .resource-header h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .resource-header .tag { font-size: 0.8rem; opacity: 0.9; }
+        .resource-body { padding: 20px; }
+        .resource-body p { color: #4b5563; font-size: 0.95rem; margin-bottom: 15px; line-height: 1.7; }
+        .resource-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+        .feature-tag { background: #e0e7ff; color: #4f46e5; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; }
+        .resource-link { display: inline-block; background: #6366f1; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: background 0.2s; }
+        .resource-link:hover { background: #4f46e5; }
+
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        .lib-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .lib-item { background: #f8fafc; border-radius: 12px; padding: 20px; text-align: center; }
+        .lib-item h4 { color: #1f2937; margin-bottom: 10px; font-size: 1rem; }
+        .lib-item .use-case { color: #4f46e5; font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; }
+        .lib-item p { color: #64748b; font-size: 0.8rem; }
+
+        .highlight-box { background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #4f46e5; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #3730a3; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .code-block { background: #1f2937; border-radius: 8px; padding: 20px; margin: 15px 0; overflow-x: auto; }
+        .code-block code { color: #e5e7eb; font-family: 'Fira Code', monospace; font-size: 0.85rem; white-space: pre; }
+        .code-comment { color: #9ca3af; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
+        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; transition: all 0.2s; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
         .nav-btn.next { background: #6366f1; color: white; }
-        .nav-btn:hover { opacity: 0.9; }
+        .nav-btn:hover { transform: translateY(-2px); }
     </style>
 </head>
 <body>
-    <nav class="nav"><a href="../">← Section 9: 고급 기법 & 트렌드</a></nav>
+    <nav class="nav"><a href="../">← Section 9: 영감 & 레퍼런스 허브</a></nav>
     <header class="header">
-        <h1 class="coming-soon-icon">🚀</h1>
-        <h1>Coming Soon</h1>
-        <p class="subtitle">Topic 04 - 준비 중입니다</p>
+        <h1>Topic 04: CSS/JS 라이브러리</h1>
+        <p>Tailwind, Framer Motion, GSAP 등 실무에서 많이 쓰는 라이브러리 가이드</p>
     </header>
+
     <div class="container">
-        <div class="message">
-            <h2>콘텐츠 준비 중</h2>
-            <p>이 주제의 콘텐츠는 현재 준비 중입니다.</p>
-            <p>곧 유용한 정보와 실전 가이드를 담은 콘텐츠를 업데이트할 예정이니 기대해주세요!</p>
-            <div class="status">⏳ 준비 중</div>
+        <div class="part">
+            <h2 class="part-title">Part 1: 왜 라이브러리를 사용할까?</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: CSS/JS 라이브러리를 왜 써야 하나요?</div>
+                <div class="answer">
+                    직접 구현하면 <strong>시간이 오래 걸리고 버그가 많은</strong> 기능들을
+                    검증된 라이브러리로 빠르게 구현할 수 있습니다.<br><br>
+                    <strong>장점:</strong>
+                    <br>- 개발 시간 단축 (바퀴를 새로 발명하지 않음)
+                    <br>- 크로스 브라우저 호환성 보장
+                    <br>- 커뮤니티 지원과 문서화
+                    <br>- 성능 최적화가 이미 되어 있음
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q: 라이브러리 선택 기준이 있나요?</div>
+                <div class="answer">
+                    네! 다음 기준으로 평가해보세요.<br><br>
+                    <strong>1. 번들 사이즈</strong>: 너무 큰 라이브러리는 로딩 속도에 영향<br>
+                    <strong>2. 유지보수</strong>: 최근 업데이트가 있는가? 이슈 대응은?<br>
+                    <strong>3. 문서화</strong>: 공식 문서가 잘 되어 있는가?<br>
+                    <strong>4. 러닝커브</strong>: 팀이 배우기 쉬운가?<br>
+                    <strong>5. 호환성</strong>: 기존 기술 스택과 잘 맞는가?
+                </div>
+            </div>
         </div>
+
+        <div class="visual-demo">
+            <h3>용도별 라이브러리 선택 가이드</h3>
+            <div class="lib-comparison">
+                <div class="lib-item">
+                    <h4>CSS 프레임워크</h4>
+                    <div class="use-case">스타일링 전반</div>
+                    <p>Tailwind CSS</p>
+                </div>
+                <div class="lib-item">
+                    <h4>React 애니메이션</h4>
+                    <div class="use-case">선언적 애니메이션</div>
+                    <p>Framer Motion</p>
+                </div>
+                <div class="lib-item">
+                    <h4>고급 애니메이션</h4>
+                    <div class="use-case">타임라인, 시퀀스</div>
+                    <p>GSAP</p>
+                </div>
+                <div class="lib-item">
+                    <h4>스크롤 효과</h4>
+                    <div class="use-case">스무스 스크롤</div>
+                    <p>Locomotive Scroll</p>
+                </div>
+                <div class="lib-item">
+                    <h4>슬라이더/캐러셀</h4>
+                    <div class="use-case">터치 지원</div>
+                    <p>Swiper</p>
+                </div>
+                <div class="lib-item">
+                    <h4>3D/WebGL</h4>
+                    <div class="use-case">3D 그래픽</div>
+                    <p>Three.js</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-title">CSS 프레임워크</div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-header tailwind">
+                        <h3>Tailwind CSS</h3>
+                        <span class="tag">유틸리티 퍼스트 CSS</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>클래스 기반의 유틸리티 CSS 프레임워크. HTML에서 직접 스타일링하며 커스터마이징이 쉽습니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">유틸리티</span>
+                            <span class="feature-tag">커스텀 테마</span>
+                            <span class="feature-tag">JIT</span>
+                        </div>
+                        <a href="https://tailwindcss.com/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-title">애니메이션 라이브러리</div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-header framer">
+                        <h3>Framer Motion</h3>
+                        <span class="tag">React 애니메이션 라이브러리</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>React에서 가장 인기 있는 애니메이션 라이브러리. 선언적 문법으로 복잡한 애니메이션을 쉽게 구현합니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">React</span>
+                            <span class="feature-tag">선언적</span>
+                            <span class="feature-tag">제스처</span>
+                        </div>
+                        <a href="https://www.framer.com/motion/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header gsap">
+                        <h3>GSAP</h3>
+                        <span class="tag">프로페셔널 애니메이션 엔진</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>업계 표준 애니메이션 라이브러리. 타임라인, 스크롤트리거 등 고급 기능을 제공합니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">프레임워크 무관</span>
+                            <span class="feature-tag">타임라인</span>
+                            <span class="feature-tag">ScrollTrigger</span>
+                        </div>
+                        <a href="https://greensock.com/gsap/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header animejs">
+                        <h3>Anime.js</h3>
+                        <span class="tag">경량 애니메이션 라이브러리</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>가볍고 강력한 JS 애니메이션 라이브러리. CSS, SVG, DOM, JS 객체 등 무엇이든 애니메이션 가능합니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">경량 (17KB)</span>
+                            <span class="feature-tag">다목적</span>
+                            <span class="feature-tag">무료</span>
+                        </div>
+                        <a href="https://animejs.com/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header lottie">
+                        <h3>Lottie</h3>
+                        <span class="tag">After Effects 애니메이션</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>After Effects로 만든 애니메이션을 웹에서 재생. 벡터 기반으로 고품질 애니메이션을 구현합니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">JSON 기반</span>
+                            <span class="feature-tag">고품질</span>
+                            <span class="feature-tag">경량</span>
+                        </div>
+                        <a href="https://airbnb.design/lottie/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header aos">
+                        <h3>AOS (Animate on Scroll)</h3>
+                        <span class="tag">스크롤 애니메이션</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>스크롤 시 요소가 나타나는 애니메이션을 쉽게 구현. data 속성만으로 적용할 수 있어 간편합니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">간편함</span>
+                            <span class="feature-tag">스크롤 기반</span>
+                            <span class="feature-tag">CSS</span>
+                        </div>
+                        <a href="https://michalsnik.github.io/aos/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-title">스크롤 & 인터랙션</div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-header locomotive">
+                        <h3>Locomotive Scroll</h3>
+                        <span class="tag">스무스 스크롤 + 패럴랙스</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>버터처럼 부드러운 스크롤 경험을 제공. 패럴랙스, 스크롤 스피드 조절 등이 가능합니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">스무스 스크롤</span>
+                            <span class="feature-tag">패럴랙스</span>
+                            <span class="feature-tag">모바일 지원</span>
+                        </div>
+                        <a href="https://locomotivemtl.github.io/locomotive-scroll/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header swiper">
+                        <h3>Swiper</h3>
+                        <span class="tag">모던 슬라이더</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>가장 많이 쓰이는 슬라이더/캐러셀 라이브러리. 터치 지원, 반응형, 다양한 효과를 제공합니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">터치 지원</span>
+                            <span class="feature-tag">반응형</span>
+                            <span class="feature-tag">React/Vue</span>
+                        </div>
+                        <a href="https://swiperjs.com/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header splitting">
+                        <h3>Splitting.js</h3>
+                        <span class="tag">텍스트/이미지 분리</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>텍스트를 글자/단어 단위로, 이미지를 그리드로 분리해 개별 애니메이션을 적용할 수 있게 해줍니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">텍스트 분리</span>
+                            <span class="feature-tag">그리드</span>
+                            <span class="feature-tag">CSS 변수</span>
+                        </div>
+                        <a href="https://splitting.js.org/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-title">3D & WebGL</div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-header threejs">
+                        <h3>Three.js</h3>
+                        <span class="tag">WebGL 3D 라이브러리</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>웹에서 3D 그래픽을 구현하는 표준 라이브러리. 복잡한 WebGL을 쉽게 다룰 수 있게 해줍니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">3D</span>
+                            <span class="feature-tag">WebGL</span>
+                            <span class="feature-tag">광범위한 기능</span>
+                        </div>
+                        <a href="https://threejs.org/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: 실전 코드 예시</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: Framer Motion 기본 사용법은?</div>
+                <div class="answer">
+                    motion 컴포넌트에 애니메이션 속성을 선언적으로 작성합니다.
+                </div>
+            </div>
+
+            <div class="code-block">
+                <code>import { motion } from "framer-motion"
+
+<span class="code-comment">// 기본 애니메이션</span>
+&lt;motion.div
+  initial={{ opacity: 0, y: 20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.5 }}
+&gt;
+  Hello World
+&lt;/motion.div&gt;
+
+<span class="code-comment">// 호버 효과</span>
+&lt;motion.button
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.95 }}
+&gt;
+  Click me
+&lt;/motion.button&gt;</code>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q: GSAP 기본 사용법은?</div>
+                <div class="answer">
+                    gsap.to(), gsap.from(), gsap.timeline() 등으로 애니메이션을 정의합니다.
+                </div>
+            </div>
+
+            <div class="code-block">
+                <code>import gsap from "gsap"
+
+<span class="code-comment">// 기본 애니메이션</span>
+gsap.to(".box", {
+  x: 200,
+  rotation: 360,
+  duration: 1,
+  ease: "power2.out"
+})
+
+<span class="code-comment">// 타임라인</span>
+const tl = gsap.timeline()
+tl.from(".title", { opacity: 0, y: -50 })
+  .from(".subtitle", { opacity: 0, y: 30 }, "-=0.3")
+  .from(".button", { scale: 0 })</code>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 3: 선택 가이드</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: Framer Motion vs GSAP, 뭘 써야 하나요?</div>
+                <div class="answer">
+                    <strong>Framer Motion을 선택하세요:</strong><br>
+                    - React 프로젝트에서 컴포넌트 단위 애니메이션<br>
+                    - 선언적 문법을 선호하는 경우<br>
+                    - 제스처(드래그, 탭 등)가 필요한 경우<br><br>
+
+                    <strong>GSAP을 선택하세요:</strong><br>
+                    - 프레임워크에 상관없이 사용해야 할 때<br>
+                    - 복잡한 타임라인, 시퀀스 애니메이션<br>
+                    - ScrollTrigger 같은 고급 기능이 필요할 때<br>
+                    - 성능이 극도로 중요한 경우
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q: 번들 사이즈가 걱정됩니다</div>
+                <div class="answer">
+                    라이브러리별 대략적인 크기입니다:<br><br>
+                    <strong>Tailwind CSS</strong>: PurgeCSS로 사용분만 (보통 10KB 이하)<br>
+                    <strong>Framer Motion</strong>: ~40KB (gzipped)<br>
+                    <strong>GSAP Core</strong>: ~25KB (gzipped)<br>
+                    <strong>Anime.js</strong>: ~17KB (gzipped)<br>
+                    <strong>AOS</strong>: ~10KB (gzipped)<br><br>
+                    작은 프로젝트에서는 AOS나 Anime.js가 적합하고,
+                    규모 있는 프로젝트에서는 기능이 풍부한 GSAP이나 Framer Motion이 좋습니다.
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>핵심 정리</h4>
+            <ul>
+                <li><strong>Tailwind CSS</strong>: CSS 프레임워크의 현재 표준</li>
+                <li><strong>Framer Motion</strong>: React에서 가장 인기 있는 애니메이션</li>
+                <li><strong>GSAP</strong>: 프로페셔널 애니메이션, 타임라인, ScrollTrigger</li>
+                <li><strong>Swiper</strong>: 슬라이더/캐러셀의 표준</li>
+                <li><strong>Locomotive Scroll</strong>: 스무스 스크롤 + 패럴랙스</li>
+                <li>프로젝트 규모와 요구사항에 맞게 선택!</li>
+            </ul>
+        </div>
+
         <div class="nav-buttons">
-            <a href="../" class="nav-btn back">← 목록으로</a>
+            <a href="../topic03/" class="nav-btn prev">← 이전: UI 컴포넌트 모음</a>
+            <a href="../topic05/" class="nav-btn next">다음: 무료 리소스 →</a>
         </div>
     </div>
 </body>

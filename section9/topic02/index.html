@@ -3,45 +3,318 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon - Section 9</title>
+    <title>랜딩페이지 영감 - 프론트엔드 디자인 마스터</title>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
         .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         .nav a { color: #6366f1; text-decoration: none; font-weight: 500; }
-        .header { background: linear-gradient(135deg, rgba(63, 66, f1, 0.8) 0%, #6366f1 100%); color: white; padding: 120px 20px; text-align: center; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .header h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .header .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 300; }
-        .container { max-width: 600px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-        .coming-soon-icon { font-size: 4rem; margin-bottom: 30px; }
-        .message { background: white; border-radius: 16px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #6366f1; margin-bottom: 30px; }
-        .message h2 { color: #6366f1; font-size: 1.5rem; margin-bottom: 15px; }
-        .message p { color: #666; font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px; }
-        .status { display: inline-block; background: linear-gradient(135deg, #6366f120 0%, #6366f140 100%); color: #6366f1; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-top: 15px; }
-        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
-        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-        .nav-btn.back { background: #f3f4f6; color: #4b5563; }
+        .header { background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .header p { opacity: 0.9; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #6366f1; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #e0e7ff; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #6366f1; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #4f46e5; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+
+        .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 30px 0; }
+        .resource-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: all 0.3s ease; }
+        .resource-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .resource-header { padding: 20px; background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%); color: white; }
+        .resource-header.landingfolio { background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%); }
+        .resource-header.lapa { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); }
+        .resource-header.landings { background: linear-gradient(135deg, #34d399 0%, #10b981 100%); }
+        .resource-header.onepagelove { background: linear-gradient(135deg, #f87171 0%, #ef4444 100%); }
+        .resource-header.saaslandingpage { background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%); }
+        .resource-header.landingpage { background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%); }
+        .resource-header h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .resource-header .tag { font-size: 0.8rem; opacity: 0.9; }
+        .resource-body { padding: 20px; }
+        .resource-body p { color: #4b5563; font-size: 0.95rem; margin-bottom: 15px; line-height: 1.7; }
+        .resource-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+        .feature-tag { background: #e0e7ff; color: #4f46e5; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; }
+        .resource-link { display: inline-block; background: #6366f1; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: background 0.2s; }
+        .resource-link:hover { background: #4f46e5; }
+
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        .landing-structure { display: flex; flex-direction: column; gap: 15px; }
+        .section-block { background: #f8fafc; border-radius: 12px; padding: 20px; border-left: 4px solid #6366f1; }
+        .section-block h4 { color: #4f46e5; margin-bottom: 8px; font-size: 1rem; }
+        .section-block p { color: #64748b; font-size: 0.9rem; margin: 0; }
+
+        .highlight-box { background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #4f46e5; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #3730a3; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .tip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; }
+        .tip-card { background: white; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .tip-card .number { width: 40px; height: 40px; background: linear-gradient(135deg, #818cf8, #6366f1); border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; margin: 0 auto 15px; }
+        .tip-card h4 { color: #1f2937; font-size: 0.95rem; margin-bottom: 8px; }
+        .tip-card p { color: #64748b; font-size: 0.85rem; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
+        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; transition: all 0.2s; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
         .nav-btn.next { background: #6366f1; color: white; }
-        .nav-btn:hover { opacity: 0.9; }
+        .nav-btn:hover { transform: translateY(-2px); }
     </style>
 </head>
 <body>
-    <nav class="nav"><a href="../">← Section 9: 고급 기법 & 트렌드</a></nav>
+    <nav class="nav"><a href="../">← Section 9: 영감 & 레퍼런스 허브</a></nav>
     <header class="header">
-        <h1 class="coming-soon-icon">🚀</h1>
-        <h1>Coming Soon</h1>
-        <p class="subtitle">Topic 02 - 준비 중입니다</p>
+        <h1>Topic 02: 랜딩페이지 영감</h1>
+        <p>Landingfolio, Lapa Ninja 등 랜딩페이지 전문 갤러리 모음</p>
     </header>
+
     <div class="container">
-        <div class="message">
-            <h2>콘텐츠 준비 중</h2>
-            <p>이 주제의 콘텐츠는 현재 준비 중입니다.</p>
-            <p>곧 유용한 정보와 실전 가이드를 담은 콘텐츠를 업데이트할 예정이니 기대해주세요!</p>
-            <div class="status">⏳ 준비 중</div>
+        <div class="part">
+            <h2 class="part-title">Part 1: 랜딩페이지란?</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: 랜딩페이지가 일반 웹페이지랑 뭐가 다른가요?</div>
+                <div class="answer">
+                    랜딩페이지는 <strong>특정 목적(전환)을 위해 설계된 단일 페이지</strong>입니다.<br><br>
+                    일반 웹사이트가 여러 정보를 담는다면, 랜딩페이지는:
+                    <br>- <strong>하나의 목표</strong>에 집중 (가입, 구매, 다운로드)
+                    <br>- <strong>스크롤 기반</strong>의 스토리텔링 구조
+                    <br>- <strong>CTA(Call-to-Action)</strong> 버튼이 핵심
+                    <br>- 불필요한 네비게이션 최소화
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q: 랜딩페이지 영감 사이트가 따로 있는 이유는?</div>
+                <div class="answer">
+                    랜딩페이지는 <strong>전환율(Conversion Rate)</strong>이 생명입니다.<br><br>
+                    일반 디자인 갤러리에서는 "예쁜 디자인"을 보지만,
+                    랜딩페이지 갤러리에서는 <strong>"잘 팔리는 디자인"</strong>을 볼 수 있어요.
+                    카피라이팅, CTA 배치, 섹션 구성 등 <strong>전환에 최적화된 패턴</strong>을 학습할 수 있습니다.
+                </div>
+            </div>
         </div>
+
+        <div class="visual-demo">
+            <h3>랜딩페이지 기본 구조</h3>
+            <div class="landing-structure">
+                <div class="section-block">
+                    <h4>1. Hero Section</h4>
+                    <p>첫인상! 헤드라인 + 서브 헤드라인 + CTA 버튼 + 히어로 이미지</p>
+                </div>
+                <div class="section-block">
+                    <h4>2. Social Proof</h4>
+                    <p>신뢰 구축! 로고월, 사용자 수, 수상 내역</p>
+                </div>
+                <div class="section-block">
+                    <h4>3. Features / Benefits</h4>
+                    <p>가치 전달! 주요 기능과 사용자가 얻는 혜택</p>
+                </div>
+                <div class="section-block">
+                    <h4>4. How it Works</h4>
+                    <p>사용법 설명! 3단계 프로세스로 간단하게</p>
+                </div>
+                <div class="section-block">
+                    <h4>5. Testimonials</h4>
+                    <p>실제 후기! 고객 리뷰와 성공 사례</p>
+                </div>
+                <div class="section-block">
+                    <h4>6. Pricing</h4>
+                    <p>가격표! 명확한 플랜 비교</p>
+                </div>
+                <div class="section-block">
+                    <h4>7. Final CTA</h4>
+                    <p>마지막 액션! 강력한 마무리 CTA</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: 랜딩페이지 영감 사이트 6선</h2>
+
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-header landingfolio">
+                        <h3>Landingfolio</h3>
+                        <span class="tag">랜딩페이지 컴포넌트별 분류</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>Hero, Pricing, CTA 등 섹션별로 분류된 랜딩페이지 컬렉션. 특정 섹션만 참고하고 싶을 때 최고!</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">섹션별 분류</span>
+                            <span class="feature-tag">SaaS 특화</span>
+                            <span class="feature-tag">무료</span>
+                        </div>
+                        <a href="https://www.landingfolio.com/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header lapa">
+                        <h3>Lapa Ninja</h3>
+                        <span class="tag">랜딩페이지 + 무료 리소스</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>4000개 이상의 랜딩페이지 모음. 컬러, 카테고리별 필터링과 무료 UI 키트, 목업 리소스도 제공합니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">대규모 컬렉션</span>
+                            <span class="feature-tag">필터링</span>
+                            <span class="feature-tag">무료 리소스</span>
+                        </div>
+                        <a href="https://www.lapa.ninja/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header landings">
+                        <h3>Landings.dev</h3>
+                        <span class="tag">개발자/SaaS 특화</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>개발 도구, SaaS 제품의 랜딩페이지만 모은 갤러리. 기술 제품을 만든다면 필수 참고!</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">개발자 타겟</span>
+                            <span class="feature-tag">SaaS</span>
+                            <span class="feature-tag">기술 제품</span>
+                        </div>
+                        <a href="https://landings.dev/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header onepagelove">
+                        <h3>One Page Love</h3>
+                        <span class="tag">원페이지 웹사이트 전문</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>원페이지 웹사이트의 원조 갤러리. 템플릿, 리소스, 인터뷰 등 다양한 콘텐츠를 제공합니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">원페이지</span>
+                            <span class="feature-tag">템플릿</span>
+                            <span class="feature-tag">인터뷰</span>
+                        </div>
+                        <a href="https://onepagelove.com/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header saaslandingpage">
+                        <h3>SaaS Landing Page</h3>
+                        <span class="tag">SaaS 전용 갤러리</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>SaaS 스타트업 랜딩페이지만 큐레이션. 비슷한 제품을 만든다면 경쟁사 분석에도 유용합니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">SaaS 전용</span>
+                            <span class="feature-tag">경쟁사 분석</span>
+                            <span class="feature-tag">무료</span>
+                        </div>
+                        <a href="https://saaslandingpage.com/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header landingpage">
+                        <h3>Page Collective</h3>
+                        <span class="tag">모던 랜딩페이지 큐레이션</span>
+                    </div>
+                    <div class="resource-body">
+                        <p>모던하고 트렌디한 랜딩페이지 컬렉션. 시각적으로 뛰어난 디자인 위주로 엄선되어 있습니다.</p>
+                        <div class="resource-features">
+                            <span class="feature-tag">모던</span>
+                            <span class="feature-tag">트렌디</span>
+                            <span class="feature-tag">큐레이션</span>
+                        </div>
+                        <a href="https://pagecollective.com/" target="_blank" class="resource-link">방문하기</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 3: 랜딩페이지 분석 포인트</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: 랜딩페이지를 볼 때 뭘 봐야 하나요?</div>
+                <div class="answer">
+                    단순히 "예쁘다"가 아니라, <strong>전환을 위한 설계</strong>를 분석해야 합니다.
+                </div>
+            </div>
+
+            <div class="tip-grid">
+                <div class="tip-card">
+                    <div class="number">1</div>
+                    <h4>헤드라인</h4>
+                    <p>첫 문장이 제품의 가치를 명확히 전달하는가?</p>
+                </div>
+                <div class="tip-card">
+                    <div class="number">2</div>
+                    <h4>CTA 버튼</h4>
+                    <p>버튼 문구와 위치가 클릭을 유도하는가?</p>
+                </div>
+                <div class="tip-card">
+                    <div class="number">3</div>
+                    <h4>시각적 계층</h4>
+                    <p>가장 중요한 정보가 먼저 눈에 들어오는가?</p>
+                </div>
+                <div class="tip-card">
+                    <div class="number">4</div>
+                    <h4>신뢰 요소</h4>
+                    <p>로고월, 후기, 통계 등으로 신뢰를 주는가?</p>
+                </div>
+                <div class="tip-card">
+                    <div class="number">5</div>
+                    <h4>스크롤 흐름</h4>
+                    <p>스토리가 자연스럽게 이어지는가?</p>
+                </div>
+                <div class="tip-card">
+                    <div class="number">6</div>
+                    <h4>모바일 대응</h4>
+                    <p>모바일에서도 동일한 경험을 주는가?</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 4: 실전 활용 팁</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: 레퍼런스를 어떻게 내 작업에 적용하나요?</div>
+                <div class="answer">
+                    <strong>1. 스와이프 파일 만들기</strong><br>
+                    마음에 드는 랜딩페이지를 Notion이나 Figma에 저장하고 카테고리별로 정리하세요.<br><br>
+
+                    <strong>2. 섹션별로 분석하기</strong><br>
+                    전체를 따라하지 말고, Hero, Pricing 등 <strong>섹션 단위</strong>로 분석하고 참고하세요.<br><br>
+
+                    <strong>3. 카피라이팅 패턴 수집</strong><br>
+                    디자인뿐 아니라 <strong>문구</strong>도 중요! 헤드라인, CTA 문구 패턴을 수집하세요.<br><br>
+
+                    <strong>4. A/B 테스트 아이디어</strong><br>
+                    다양한 레퍼런스에서 테스트해볼 아이디어를 추출하세요.
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>핵심 정리</h4>
+            <ul>
+                <li><strong>Landingfolio</strong>: 섹션별(Hero, Pricing 등) 레퍼런스가 필요할 때</li>
+                <li><strong>Lapa Ninja</strong>: 대규모 컬렉션에서 다양한 스타일을 보고 싶을 때</li>
+                <li><strong>Landings.dev</strong>: 개발자/SaaS 제품 랜딩페이지 참고할 때</li>
+                <li><strong>One Page Love</strong>: 원페이지 웹사이트 템플릿이 필요할 때</li>
+                <li>디자인 + 카피라이팅 + 구조를 함께 분석하면 효과적!</li>
+            </ul>
+        </div>
+
         <div class="nav-buttons">
-            <a href="../" class="nav-btn back">← 목록으로</a>
+            <a href="../topic01/" class="nav-btn prev">← 이전: 종합 디자인 갤러리</a>
+            <a href="../topic03/" class="nav-btn next">다음: UI 컴포넌트 모음 →</a>
         </div>
     </div>
 </body>
