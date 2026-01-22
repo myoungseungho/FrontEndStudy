@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI 컴포넌트 디자인 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.6; }
+        .header { background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%); color: white; padding: 60px 20px; text-align: center; }
+        .header .icon { font-size: 3rem; margin-bottom: 15px; }
+        .header h1 { font-size: 2rem; margin-bottom: 10px; }
+        .header p { opacity: 0.95; max-width: 600px; margin: 0 auto; }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav a { color: #06b6d4; text-decoration: none; font-weight: 500; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .section-intro { background: white; border-radius: 16px; padding: 30px; margin-bottom: 30px; border-left: 4px solid #06b6d4; }
+        .section-intro h2 { color: #06b6d4; margin-bottom: 15px; }
+        .section-intro ul { margin-left: 20px; color: #4b5563; }
+        .section-intro li { margin-bottom: 8px; }
+        .topic-grid { display: grid; gap: 20px; }
+        .topic-card { background: white; border-radius: 16px; padding: 24px; text-decoration: none; color: inherit; box-shadow: 0 2px 12px rgba(0,0,0,0.08); transition: all 0.3s ease; display: flex; align-items: center; gap: 20px; }
+        .topic-card:hover { transform: translateX(8px); box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+        .topic-number { width: 50px; height: 50px; background: linear-gradient(135deg, #22d3ee, #06b6d4); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.2rem; flex-shrink: 0; }
+        .topic-content h3 { font-size: 1.1rem; margin-bottom: 5px; color: #1f2937; }
+        .topic-content p { font-size: 0.9rem; color: #6b7280; }
+    </style>
+</head>
+<body>
+    <nav class="nav"><a href="../">← 메인으로 돌아가기</a></nav>
+    <header class="header">
+        <div class="icon">🧩</div>
+        <h1>Section 6: UI 컴포넌트 디자인</h1>
+        <p>버튼 하나도 예술이 될 수 있다. 버튼, 카드, 네비게이션, 모달, 입력 필드 디자인.</p>
+    </header>
+    <div class="container">
+        <div class="section-intro">
+            <h2>이 섹션에서 배우는 것</h2>
+            <ul>
+                <li>버튼 디자인 패턴과 상태 표현</li>
+                <li>카드 컴포넌트 레이아웃</li>
+                <li>네비게이션 바 디자인</li>
+                <li>모달과 팝업 UX</li>
+                <li>입력 필드와 폼 디자인</li>
+                <li>토글, 스위치, 체크박스</li>
+            </ul>
+        </div>
+        <div class="topic-grid">
+            <a href="topic01/" class="topic-card">
+                <div class="topic-number">01</div>
+                <div class="topic-content">
+                    <h3>버튼 디자인</h3>
+                    <p>Primary, Secondary, Ghost 버튼과 호버/클릭 상태 표현.</p>
+                </div>
+            </a>
+            <a href="topic02/" class="topic-card">
+                <div class="topic-number">02</div>
+                <div class="topic-content">
+                    <h3>카드 컴포넌트</h3>
+                    <p>정보를 담는 카드의 레이아웃, 그림자, 호버 효과.</p>
+                </div>
+            </a>
+            <a href="topic03/" class="topic-card">
+                <div class="topic-number">03</div>
+                <div class="topic-content">
+                    <h3>네비게이션 디자인</h3>
+                    <p>탑 네비, 사이드바, 햄버거 메뉴, 브레드크럼.</p>
+                </div>
+            </a>
+            <a href="topic04/" class="topic-card">
+                <div class="topic-number">04</div>
+                <div class="topic-content">
+                    <h3>모달 & 팝업</h3>
+                    <p>오버레이, 애니메이션, 닫기 패턴.</p>
+                </div>
+            </a>
+            <a href="topic05/" class="topic-card">
+                <div class="topic-number">05</div>
+                <div class="topic-content">
+                    <h3>입력 필드 & 폼</h3>
+                    <p>플로팅 라벨, 유효성 표시, 포커스 효과.</p>
+                </div>
+            </a>
+            <a href="topic06/" class="topic-card">
+                <div class="topic-number">06</div>
+                <div class="topic-content">
+                    <h3>토글 & 스위치</h3>
+                    <p>iOS 스타일 토글, 커스텀 체크박스, 라디오 버튼.</p>
+                </div>
+            </a>
+            <a href="topic07/" class="topic-card">
+                <div class="topic-number">07</div>
+                <div class="topic-content">
+                    <h3>컴포넌트 라이브러리</h3>
+                    <p>shadcn/ui, Aceternity UI 등 트렌디한 라이브러리 소개.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

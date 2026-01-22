@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>벤토 박스 레이아웃 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav a { color: #22c55e; text-decoration: none; font-weight: 500; }
+        .header { background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #22c55e; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #dcfce7; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #22c55e; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #16a34a; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 100px);
+            gap: 12px;
+        }
+        .bento-item {
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .bento-1 { grid-column: span 2; grid-row: span 2; background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .bento-2 { background: linear-gradient(135deg, #f472b6, #ec4899); }
+        .bento-3 { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+        .bento-4 { grid-column: span 2; background: linear-gradient(135deg, #a855f7, #7c3aed); }
+        .bento-5 { background: linear-gradient(135deg, #22d3ee, #06b6d4); }
+        .bento-6 { background: linear-gradient(135deg, #4ade80, #22c55e); }
+
+        .bento-apple {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .apple-item {
+            background: #1f2937;
+            border-radius: 20px;
+            padding: 20px;
+            color: white;
+        }
+        .apple-item.large { grid-column: span 2; }
+        .apple-item h4 { font-size: 0.9rem; opacity: 0.7; margin-bottom: 8px; }
+        .apple-item p { font-size: 1.1rem; font-weight: 600; }
+
+        .highlight-box { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #16a34a; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #166534; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
+        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.next { background: #22c55e; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="nav"><a href="../">← Section 3: 레이아웃 & 구도</a></nav>
+    <header class="header">
+        <h1>Topic 04: 벤토 박스 레이아웃</h1>
+        <p>Apple 스타일의 2024 트렌드 레이아웃</p>
+    </header>
+    <div class="container">
+        <div class="part">
+            <h2 class="part-title">Part 1: 벤토 박스란?</h2>
+            <div class="qa-block">
+                <div class="question">Q: 벤토 박스가 뭔가요?</div>
+                <div class="answer">
+                    일본 도시락(弁当, 벤토)처럼 <strong>다양한 크기의 칸</strong>으로 나눈 레이아웃이에요.
+                    Apple이 iPhone 발표 페이지에서 사용하면서 대유행했습니다!<br><br>
+                    특징: 큰 박스, 작은 박스가 <strong>불규칙하지만 조화롭게</strong> 배치됨
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 일반 그리드와 뭐가 다른가요?</div>
+                <div class="answer">
+                    일반 그리드는 모든 칸이 같은 크기지만,
+                    벤토는 <strong>일부 칸이 2칸, 3칸을 차지</strong>해요.<br><br>
+                    이렇게 하면:<br>
+                    • 중요한 정보에 <strong>시각적 무게</strong>를 줄 수 있음<br>
+                    • 단조로움을 깨고 <strong>동적인 느낌</strong><br>
+                    • 여러 정보를 <strong>한눈에</strong> 보여줄 수 있음
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>🍱 벤토 박스 레이아웃 예시</h3>
+            <div class="bento-grid">
+                <div class="bento-item bento-1">메인 기능</div>
+                <div class="bento-item bento-2">기능 A</div>
+                <div class="bento-item bento-3">기능 B</div>
+                <div class="bento-item bento-4">하이라이트 기능</div>
+                <div class="bento-item bento-5">기능 C</div>
+                <div class="bento-item bento-6">기능 D</div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>🍎 Apple 스타일 벤토</h3>
+            <div class="bento-apple">
+                <div class="apple-item large">
+                    <h4>A17 Pro 칩</h4>
+                    <p>게임의 판도를 바꾸다</p>
+                </div>
+                <div class="apple-item">
+                    <h4>배터리</h4>
+                    <p>최대 29시간</p>
+                </div>
+                <div class="apple-item">
+                    <h4>카메라</h4>
+                    <p>48MP 메인</p>
+                </div>
+                <div class="apple-item">
+                    <h4>디스플레이</h4>
+                    <p>Super Retina XDR</p>
+                </div>
+                <div class="apple-item">
+                    <h4>연결성</h4>
+                    <p>USB-C</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>💡 Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"벤토 박스 스타일로 기능 소개 섹션 만들어줘"</li>
+                <li>"Apple 제품 페이지처럼 그리드 레이아웃"</li>
+                <li>"메인 기능은 크게, 나머지는 작은 카드로"</li>
+                <li>"CSS Grid span으로 불규칙 그리드"</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../topic03/" class="nav-btn prev">← 이전: 비대칭 레이아웃</a>
+            <a href="../topic05/" class="nav-btn next">다음: 히어로 섹션 디자인 →</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한글 폰트 가이드 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@400;700&family=Gowun+Dodum&family=Gowun+Batang&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav a { color: #3b82f6; text-decoration: none; font-weight: 500; }
+        .header { background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #3b82f6; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #dbeafe; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #3b82f6; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #1d4ed8; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        .font-showcase { display: grid; gap: 20px; }
+        .font-card { background: #f9fafb; border-radius: 12px; padding: 25px; border: 2px solid transparent; transition: all 0.3s; }
+        .font-card:hover { border-color: #3b82f6; }
+        .font-name { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; display: flex; justify-content: space-between; }
+        .font-name .tag { background: #dbeafe; color: #1d4ed8; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; }
+        .font-sample { font-size: 1.5rem; color: #1f2937; margin-bottom: 10px; }
+        .font-desc { font-size: 0.9rem; color: #6b7280; }
+        .font-use { margin-top: 10px; font-size: 0.85rem; color: #059669; font-weight: 500; }
+
+        .comparison-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .comparison-table th, .comparison-table td { padding: 12px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+        .comparison-table th { background: #f3f4f6; font-weight: 600; }
+
+        .highlight-box { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #1d4ed8; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #1e40af; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
+        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.next { background: #3b82f6; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="nav"><a href="../">← Section 2: 타이포그래피</a></nav>
+    <header class="header">
+        <h1>Topic 04: 한글 폰트 가이드</h1>
+        <p>Pretendard, Noto Sans KR 등 한글 웹폰트 추천과 선택 기준</p>
+    </header>
+    <div class="container">
+        <div class="part">
+            <h2 class="part-title">Part 1: 한글 폰트의 특징</h2>
+            <div class="qa-block">
+                <div class="question">Q: 왜 한글 폰트 선택이 중요한가요?</div>
+                <div class="answer">
+                    영문 폰트는 26자 + 숫자 + 기호면 되지만, 한글은 <strong>11,172자</strong>의 조합이 가능해요!
+                    그래서 한글 폰트는 파일 크기가 크고, 잘못 선택하면 <strong>로딩이 느려지거나</strong> 가독성이 떨어집니다.
+                    또한 한글의 곡선과 직선을 어떻게 표현하느냐에 따라 느낌이 완전히 달라져요.
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 웹에서 한글 폰트를 쓰는 방법은?</div>
+                <div class="answer">
+                    1. <strong>Google Fonts</strong>: Noto Sans KR, Noto Serif KR 등 무료<br>
+                    2. <strong>CDN 링크</strong>: Pretendard 등 GitHub에서 제공<br>
+                    3. <strong>눈누(noonnu.cc)</strong>: 한글 무료 폰트 전문 사이트<br><br>
+                    Claude에게 "Pretendard 폰트로 해줘"라고 하면 알아서 CDN을 연결해줍니다!
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>🇰🇷 추천 한글 폰트 Top 5</h3>
+            <div class="font-showcase">
+                <div class="font-card">
+                    <div class="font-name">Pretendard <span class="tag">★ 가장 추천</span></div>
+                    <div class="font-sample" style="font-family: 'Pretendard', sans-serif;">프리텐다드는 깔끔하고 현대적입니다</div>
+                    <div class="font-desc">Apple SF Pro와 비슷한 느낌. 모던하고 가독성 최고. 가변 폰트 지원.</div>
+                    <div class="font-use">→ 테크, SaaS, 대시보드, 앱 UI 전반</div>
+                </div>
+
+                <div class="font-card">
+                    <div class="font-name">Noto Sans KR <span class="tag">Google 공식</span></div>
+                    <div class="font-sample" style="font-family: 'Noto Sans KR', sans-serif;">노토 산스는 구글이 만든 표준 폰트입니다</div>
+                    <div class="font-desc">Google이 만든 범용 폰트. 안정적이고 무난함. 전 세계 언어 지원.</div>
+                    <div class="font-use">→ 다국어 지원이 필요한 서비스, 안전한 선택</div>
+                </div>
+
+                <div class="font-card">
+                    <div class="font-name">Noto Serif KR <span class="tag">명조체</span></div>
+                    <div class="font-sample" style="font-family: 'Noto Serif KR', serif;">노토 세리프는 고급스러운 명조체입니다</div>
+                    <div class="font-desc">세리프(명조) 계열. 권위 있고 전통적인 느낌.</div>
+                    <div class="font-use">→ 매거진, 럭셔리, 출판, 에디토리얼</div>
+                </div>
+
+                <div class="font-card">
+                    <div class="font-name">Gowun Dodum <span class="tag">부드러움</span></div>
+                    <div class="font-sample" style="font-family: 'Gowun Dodum', sans-serif;">고운돋움은 부드럽고 친근한 느낌입니다</div>
+                    <div class="font-desc">둥근 곡선이 특징. 따뜻하고 친근한 분위기.</div>
+                    <div class="font-use">→ 라이프스타일, 교육, 어린이, 헬스케어</div>
+                </div>
+
+                <div class="font-card">
+                    <div class="font-name">Gowun Batang <span class="tag">전통 명조</span></div>
+                    <div class="font-sample" style="font-family: 'Gowun Batang', serif;">고운바탕은 전통적인 아름다움이 있습니다</div>
+                    <div class="font-desc">부드러운 명조체. 문학적이고 서정적인 느낌.</div>
+                    <div class="font-use">→ 문학, 예술, 전통, 스토리텔링</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: 선택 가이드</h2>
+        </div>
+
+        <div class="visual-demo">
+            <h3>🎯 상황별 폰트 추천</h3>
+            <table class="comparison-table">
+                <tr><th>상황</th><th>추천 폰트</th><th>이유</th></tr>
+                <tr><td>일반적인 웹사이트</td><td>Pretendard</td><td>가독성 + 현대적</td></tr>
+                <tr><td>대시보드/관리자</td><td>Pretendard</td><td>숫자 가독성 좋음</td></tr>
+                <tr><td>다국어 서비스</td><td>Noto Sans KR</td><td>전 언어 통일</td></tr>
+                <tr><td>럭셔리/패션</td><td>Noto Serif KR</td><td>고급스러운 느낌</td></tr>
+                <tr><td>키즈/교육</td><td>Gowun Dodum</td><td>부드럽고 친근</td></tr>
+                <tr><td>블로그/매거진</td><td>Gowun Batang</td><td>읽기 편한 명조</td></tr>
+            </table>
+        </div>
+
+        <div class="highlight-box">
+            <h4>💡 Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"폰트는 Pretendard로 해줘" → CDN 자동 연결</li>
+                <li>"제목은 Noto Serif KR, 본문은 Pretendard로" → 페어링 적용</li>
+                <li>"가변 폰트로 최적화해줘" → 파일 크기 최적화</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../topic03/" class="nav-btn prev">← 이전: 시각적 계층</a>
+            <a href="../topic05/" class="nav-btn next">다음: 폰트 도구 & 레퍼런스 →</a>
+        </div>
+    </div>
+</body>
+</html>

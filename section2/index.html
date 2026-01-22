@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>타이포그래피 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.6; }
+        .header { background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%); color: white; padding: 60px 20px; text-align: center; }
+        .header .icon { font-size: 3rem; margin-bottom: 15px; }
+        .header h1 { font-size: 2rem; margin-bottom: 10px; }
+        .header p { opacity: 0.95; max-width: 600px; margin: 0 auto; }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav a { color: #3b82f6; text-decoration: none; font-weight: 500; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .section-intro { background: white; border-radius: 16px; padding: 30px; margin-bottom: 30px; border-left: 4px solid #3b82f6; }
+        .section-intro h2 { color: #3b82f6; margin-bottom: 15px; }
+        .section-intro ul { margin-left: 20px; color: #4b5563; }
+        .section-intro li { margin-bottom: 8px; }
+        .topic-grid { display: grid; gap: 20px; }
+        .topic-card { background: white; border-radius: 16px; padding: 24px; text-decoration: none; color: inherit; box-shadow: 0 2px 12px rgba(0,0,0,0.08); transition: all 0.3s ease; display: flex; align-items: center; gap: 20px; }
+        .topic-card:hover { transform: translateX(8px); box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+        .topic-number { width: 50px; height: 50px; background: linear-gradient(135deg, #60a5fa, #3b82f6); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.2rem; flex-shrink: 0; }
+        .topic-content h3 { font-size: 1.1rem; margin-bottom: 5px; color: #1f2937; }
+        .topic-content p { font-size: 0.9rem; color: #6b7280; }
+    </style>
+</head>
+<body>
+    <nav class="nav"><a href="../">← 메인으로 돌아가기</a></nav>
+    <header class="header">
+        <div class="icon">✒️</div>
+        <h1>Section 2: 타이포그래피</h1>
+        <p>글꼴만 바꿔도 완전히 다른 느낌. 폰트 페어링, 시각적 계층, 한글 폰트 선택법.</p>
+    </header>
+    <div class="container">
+        <div class="section-intro">
+            <h2>이 섹션에서 배우는 것</h2>
+            <ul>
+                <li>폰트가 웹사이트 분위기에 미치는 영향</li>
+                <li>제목과 본문 폰트를 조합하는 법 (폰트 페어링)</li>
+                <li>텍스트 크기로 정보의 중요도를 표현하는 법</li>
+                <li>한글 폰트 추천과 선택 가이드</li>
+                <li>실무에서 바로 쓸 수 있는 폰트 도구들</li>
+            </ul>
+        </div>
+        <div class="topic-grid">
+            <a href="topic01/" class="topic-card">
+                <div class="topic-number">01</div>
+                <div class="topic-content">
+                    <h3>폰트의 성격</h3>
+                    <p>세리프 vs 산세리프, 폰트가 주는 느낌과 언제 어떤 폰트를 쓰는지 알아봅니다.</p>
+                </div>
+            </a>
+            <a href="topic02/" class="topic-card">
+                <div class="topic-number">02</div>
+                <div class="topic-content">
+                    <h3>폰트 페어링</h3>
+                    <p>제목과 본문, 두 폰트를 조화롭게 조합하는 원칙과 추천 조합을 배웁니다.</p>
+                </div>
+            </a>
+            <a href="topic03/" class="topic-card">
+                <div class="topic-number">03</div>
+                <div class="topic-content">
+                    <h3>시각적 계층</h3>
+                    <p>크기, 굵기, 색상으로 정보의 중요도를 표현하는 타이포그래피 계층 구조.</p>
+                </div>
+            </a>
+            <a href="topic04/" class="topic-card">
+                <div class="topic-number">04</div>
+                <div class="topic-content">
+                    <h3>한글 폰트 가이드</h3>
+                    <p>Pretendard, Noto Sans KR 등 한글 웹폰트 추천과 선택 기준.</p>
+                </div>
+            </a>
+            <a href="topic05/" class="topic-card">
+                <div class="topic-number">05</div>
+                <div class="topic-content">
+                    <h3>폰트 도구 & 레퍼런스</h3>
+                    <p>Google Fonts, 눈누 등 무료 폰트 사이트와 활용 도구 모음.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

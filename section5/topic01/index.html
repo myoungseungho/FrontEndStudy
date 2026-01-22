@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이징 함수 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav a { color: #f97316; text-decoration: none; font-weight: 500; }
+        .header { background: linear-gradient(135deg, #fb923c 0%, #f97316 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #f97316; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #fed7aa; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #f97316; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #ea580c; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        .easing-demo { display: grid; gap: 20px; }
+        .easing-row { display: flex; align-items: center; gap: 15px; }
+        .easing-label { width: 100px; font-size: 0.85rem; font-weight: 600; color: #374151; }
+        .easing-track { flex: 1; height: 40px; background: #f3f4f6; border-radius: 20px; position: relative; overflow: hidden; }
+        .easing-ball {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #fb923c, #f97316);
+            border-radius: 50%;
+            position: absolute;
+            top: 5px;
+            left: 5px;
+        }
+        .easing-track:hover .easing-ball { left: calc(100% - 35px); }
+        .ease-linear .easing-ball { transition: left 1s linear; }
+        .ease-in .easing-ball { transition: left 1s ease-in; }
+        .ease-out .easing-ball { transition: left 1s ease-out; }
+        .ease-in-out .easing-ball { transition: left 1s ease-in-out; }
+        .ease-bounce .easing-ball { transition: left 1s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+
+        .easing-desc { font-size: 0.8rem; color: #6b7280; margin-top: 5px; }
+
+        .highlight-box { background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #ea580c; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #9a3412; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
+        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.next { background: #f97316; color: white; }
+
+        .tip-text { font-size: 0.85rem; color: #6b7280; text-align: center; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <nav class="nav"><a href="../">← Section 5: 애니메이션 & 모션</a></nav>
+    <header class="header">
+        <h1>Topic 01: 이징 함수</h1>
+        <p>자연스러운 가속/감속의 비밀</p>
+    </header>
+    <div class="container">
+        <div class="part">
+            <h2 class="part-title">Part 1: 이징이란?</h2>
+            <div class="qa-block">
+                <div class="question">Q: 이징(Easing)이 왜 중요한가요?</div>
+                <div class="answer">
+                    현실에서 물체는 갑자기 움직이거나 멈추지 않아요.
+                    <strong>서서히 가속하고 서서히 감속</strong>하죠.<br><br>
+                    이징은 이런 자연스러운 움직임을 흉내내서 애니메이션을 <strong>부드럽고 고급스럽게</strong> 만들어줍니다.
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 어떤 종류가 있나요?</div>
+                <div class="answer">
+                    기본 4가지:<br><br>
+                    • <strong>linear</strong>: 일정한 속도 (로봇 같음)<br>
+                    • <strong>ease-in</strong>: 천천히 시작 → 빠르게 끝<br>
+                    • <strong>ease-out</strong>: 빠르게 시작 → 천천히 끝 ⭐️ 가장 많이 씀<br>
+                    • <strong>ease-in-out</strong>: 천천히 시작 → 빠르게 → 천천히 끝
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>🎾 이징 함수 비교 (마우스 올려보세요!)</h3>
+            <div class="easing-demo">
+                <div class="easing-row">
+                    <div class="easing-label">linear</div>
+                    <div class="easing-track ease-linear"><div class="easing-ball"></div></div>
+                </div>
+                <div class="easing-desc">일정한 속도. 기계적이고 딱딱한 느낌.</div>
+
+                <div class="easing-row">
+                    <div class="easing-label">ease-in</div>
+                    <div class="easing-track ease-in"><div class="easing-ball"></div></div>
+                </div>
+                <div class="easing-desc">천천히 시작 → 빠르게 끝. 사라지는 요소에 적합.</div>
+
+                <div class="easing-row">
+                    <div class="easing-label">ease-out</div>
+                    <div class="easing-track ease-out"><div class="easing-ball"></div></div>
+                </div>
+                <div class="easing-desc">⭐️ 빠르게 시작 → 천천히 끝. 등장하는 요소에 가장 추천!</div>
+
+                <div class="easing-row">
+                    <div class="easing-label">ease-in-out</div>
+                    <div class="easing-track ease-in-out"><div class="easing-ball"></div></div>
+                </div>
+                <div class="easing-desc">부드러운 시작과 끝. 위치 이동에 적합.</div>
+
+                <div class="easing-row">
+                    <div class="easing-label">bounce</div>
+                    <div class="easing-track ease-bounce"><div class="easing-ball"></div></div>
+                </div>
+                <div class="easing-desc">탄성 효과. 재미있고 활기찬 느낌 (과하게 쓰지 말 것).</div>
+            </div>
+            <p class="tip-text">💡 마우스를 트랙 위에 올리면 공이 움직입니다</p>
+        </div>
+
+        <div class="highlight-box">
+            <h4>💡 Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"ease-out 0.3s로 부드럽게 등장하게"</li>
+                <li>"cubic-bezier로 탄성 효과 줘"</li>
+                <li>"호버 시 scale 1.05 + ease-out"</li>
+                <li>"모든 transition은 0.2~0.3s ease-out으로"</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../" class="nav-btn prev">← 목록으로</a>
+            <a href="../topic02/" class="nav-btn next">다음: 마이크로 인터랙션 →</a>
+        </div>
+    </div>
+</body>
+</html>

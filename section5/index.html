@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>애니메이션 & 모션 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.6; }
+        .header { background: linear-gradient(135deg, #fb923c 0%, #f97316 100%); color: white; padding: 60px 20px; text-align: center; }
+        .header .icon { font-size: 3rem; margin-bottom: 15px; }
+        .header h1 { font-size: 2rem; margin-bottom: 10px; }
+        .header p { opacity: 0.95; max-width: 600px; margin: 0 auto; }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav a { color: #f97316; text-decoration: none; font-weight: 500; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .section-intro { background: white; border-radius: 16px; padding: 30px; margin-bottom: 30px; border-left: 4px solid #f97316; }
+        .section-intro h2 { color: #f97316; margin-bottom: 15px; }
+        .section-intro ul { margin-left: 20px; color: #4b5563; }
+        .section-intro li { margin-bottom: 8px; }
+        .topic-grid { display: grid; gap: 20px; }
+        .topic-card { background: white; border-radius: 16px; padding: 24px; text-decoration: none; color: inherit; box-shadow: 0 2px 12px rgba(0,0,0,0.08); transition: all 0.3s ease; display: flex; align-items: center; gap: 20px; }
+        .topic-card:hover { transform: translateX(8px); box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+        .topic-number { width: 50px; height: 50px; background: linear-gradient(135deg, #fb923c, #f97316); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.2rem; flex-shrink: 0; }
+        .topic-content h3 { font-size: 1.1rem; margin-bottom: 5px; color: #1f2937; }
+        .topic-content p { font-size: 0.9rem; color: #6b7280; }
+    </style>
+</head>
+<body>
+    <nav class="nav"><a href="../">← 메인으로 돌아가기</a></nav>
+    <header class="header">
+        <div class="icon">🎬</div>
+        <h1>Section 5: 애니메이션 & 모션</h1>
+        <p>움직임이 주는 고급스러움. 이징 함수, 마이크로 인터랙션, 스크롤 애니메이션.</p>
+    </header>
+    <div class="container">
+        <div class="section-intro">
+            <h2>이 섹션에서 배우는 것</h2>
+            <ul>
+                <li>이징 함수 (ease-in, ease-out)의 원리</li>
+                <li>마이크로 인터랙션으로 피드백 주기</li>
+                <li>스크롤 연동 애니메이션</li>
+                <li>페이지 전환 효과</li>
+                <li>로딩 애니메이션 디자인</li>
+                <li>Lottie와 SVG 애니메이션</li>
+            </ul>
+        </div>
+        <div class="topic-grid">
+            <a href="topic01/" class="topic-card">
+                <div class="topic-number">01</div>
+                <div class="topic-content">
+                    <h3>이징 함수</h3>
+                    <p>자연스러운 가속/감속의 비밀. ease-in, ease-out, cubic-bezier.</p>
+                </div>
+            </a>
+            <a href="topic02/" class="topic-card">
+                <div class="topic-number">02</div>
+                <div class="topic-content">
+                    <h3>마이크로 인터랙션</h3>
+                    <p>버튼 호버, 클릭 피드백 등 작은 움직임의 큰 효과.</p>
+                </div>
+            </a>
+            <a href="topic03/" class="topic-card">
+                <div class="topic-number">03</div>
+                <div class="topic-content">
+                    <h3>스크롤 애니메이션</h3>
+                    <p>스크롤에 따라 요소가 나타나고 움직이는 효과.</p>
+                </div>
+            </a>
+            <a href="topic04/" class="topic-card">
+                <div class="topic-number">04</div>
+                <div class="topic-content">
+                    <h3>페이지 전환</h3>
+                    <p>부드러운 화면 이동과 라우팅 애니메이션.</p>
+                </div>
+            </a>
+            <a href="topic05/" class="topic-card">
+                <div class="topic-number">05</div>
+                <div class="topic-content">
+                    <h3>로딩 애니메이션</h3>
+                    <p>기다림을 즐겁게 만드는 로딩 디자인 패턴.</p>
+                </div>
+            </a>
+            <a href="topic06/" class="topic-card">
+                <div class="topic-number">06</div>
+                <div class="topic-content">
+                    <h3>애니메이션 도구 & 라이브러리</h3>
+                    <p>Framer Motion, GSAP, Lottie 등 실무 도구 소개.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

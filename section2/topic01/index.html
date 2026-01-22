@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>폰트의 성격 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav a { color: #3b82f6; text-decoration: none; font-weight: 500; }
+        .header { background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #3b82f6; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #dbeafe; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #3b82f6; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #1d4ed8; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        .font-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 600px) { .font-compare { grid-template-columns: 1fr; } }
+        .font-box { padding: 25px; border-radius: 12px; text-align: center; }
+        .font-box.serif { background: #fef3c7; font-family: 'Noto Serif KR', 'Playfair Display', serif; }
+        .font-box.sans { background: #dbeafe; font-family: 'Pretendard', sans-serif; }
+        .font-box h4 { font-size: 1.5rem; margin-bottom: 10px; }
+        .font-box .sample { font-size: 1.1rem; margin-bottom: 15px; }
+        .font-box .desc { font-size: 0.85rem; color: #6b7280; font-family: 'Pretendard', sans-serif; }
+
+        .font-mood-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+        .mood-card { padding: 20px; border-radius: 12px; text-align: center; transition: transform 0.2s; }
+        .mood-card:hover { transform: scale(1.03); }
+        .mood-card .font-name { font-size: 0.8rem; color: #6b7280; margin-bottom: 8px; }
+        .mood-card .font-sample { font-size: 1.3rem; margin-bottom: 8px; }
+        .mood-card .font-feel { font-size: 0.85rem; font-weight: 600; }
+
+        .highlight-box { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #1d4ed8; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #1e40af; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
+        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; transition: all 0.2s; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.next { background: #3b82f6; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="nav"><a href="../">← Section 2: 타이포그래피</a></nav>
+    <header class="header">
+        <h1>Topic 01: 폰트의 성격</h1>
+        <p>세리프 vs 산세리프, 폰트가 주는 느낌의 차이</p>
+    </header>
+    <div class="container">
+        <div class="part">
+            <h2 class="part-title">Part 1: 세리프와 산세리프</h2>
+            <div class="qa-block">
+                <div class="question">Q: 폰트에서 "세리프(Serif)"란 뭔가요?</div>
+                <div class="answer">
+                    세리프는 글자 끝에 붙은 <strong>작은 장식선(삐침)</strong>을 말해요.
+                    한글로 치면 명조체의 "꺾임"과 비슷한 개념입니다.
+                    <strong>Serif</strong> = 삐침 있음 (Times New Roman, Georgia)<br>
+                    <strong>Sans-serif</strong> = 삐침 없음 (Arial, Helvetica, Pretendard)
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 둘이 주는 느낌이 다른가요?</div>
+                <div class="answer">
+                    완전히 다릅니다!<br><br>
+                    <strong>세리프</strong>: 전통적, 권위 있는, 신뢰감, 고급스러운 느낌<br>
+                    → 신문, 법률, 럭셔리 브랜드, 학술 자료<br><br>
+                    <strong>산세리프</strong>: 현대적, 깔끔한, 친근한, 가독성 좋은 느낌<br>
+                    → 테크 회사, 스타트업, 모바일 앱, 대시보드
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>🔤 세리프 vs 산세리프 비교</h3>
+            <div class="font-compare">
+                <div class="font-box serif">
+                    <h4>Serif 세리프</h4>
+                    <div class="sample">디자인의 힘</div>
+                    <div class="desc">전통적, 권위, 고급</div>
+                </div>
+                <div class="font-box sans">
+                    <h4>Sans-serif 산세리프</h4>
+                    <div class="sample">디자인의 힘</div>
+                    <div class="desc">현대적, 깔끔, 친근</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: 폰트의 무게감</h2>
+            <div class="qa-block">
+                <div class="question">Q: 같은 폰트인데 굵기가 다양한 이유는?</div>
+                <div class="answer">
+                    이걸 <strong>폰트 웨이트(Font Weight)</strong>라고 해요.<br><br>
+                    100 (Thin) → 300 (Light) → 400 (Regular) → 500 (Medium) → 600 (SemiBold) → 700 (Bold) → 900 (Black)<br><br>
+                    숫자가 높을수록 굵어집니다. 같은 폰트 패밀리 안에서 <strong>제목은 굵게, 본문은 가늘게</strong> 쓰면 통일감 있으면서도 계층이 생겨요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>⚖️ 폰트 성격별 추천 용도</h3>
+            <div class="font-mood-grid">
+                <div class="mood-card" style="background: #fef3c7;">
+                    <div class="font-name">Serif (명조)</div>
+                    <div class="font-sample" style="font-family: 'Noto Serif KR', serif;">품격</div>
+                    <div class="font-feel" style="color: #92400e;">럭셔리, 에디토리얼</div>
+                </div>
+                <div class="mood-card" style="background: #dbeafe;">
+                    <div class="font-name">Sans (고딕)</div>
+                    <div class="font-sample" style="font-family: 'Pretendard', sans-serif;">명료</div>
+                    <div class="font-feel" style="color: #1d4ed8;">테크, 스타트업</div>
+                </div>
+                <div class="mood-card" style="background: #fce7f3;">
+                    <div class="font-name">Rounded (둥근)</div>
+                    <div class="font-sample" style="font-family: 'Pretendard', sans-serif; font-weight: 300;">친근</div>
+                    <div class="font-feel" style="color: #be185d;">키즈, 라이프스타일</div>
+                </div>
+                <div class="mood-card" style="background: #d1fae5;">
+                    <div class="font-name">Mono (고정폭)</div>
+                    <div class="font-sample" style="font-family: monospace;">code</div>
+                    <div class="font-feel" style="color: #047857;">개발자, 테크니컬</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>💡 핵심 정리</h4>
+            <ul>
+                <li><strong>세리프</strong>: 전통, 권위, 고급 → 럭셔리, 미디어, 출판</li>
+                <li><strong>산세리프</strong>: 현대, 깔끔, 가독성 → 테크, 앱, 대시보드</li>
+                <li><strong>폰트 웨이트</strong>: 400(본문), 600-700(제목)이 기본</li>
+                <li>같은 폰트 패밀리 내에서 굵기만 바꾸면 통일감 유지</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../" class="nav-btn prev">← 목록으로</a>
+            <a href="../topic02/" class="nav-btn next">다음: 폰트 페어링 →</a>
+        </div>
+    </div>
+</body>
+</html>

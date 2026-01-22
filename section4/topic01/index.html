@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글래스모피즘 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav a { color: #8b5cf6; text-decoration: none; font-weight: 500; }
+        .header { background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #8b5cf6; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #ede9fe; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #8b5cf6; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #7c3aed; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        .glass-demo-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f472b6 100%);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            width: 280px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .glass-card h4 { font-size: 1.2rem; margin-bottom: 10px; }
+        .glass-card p { font-size: 0.9rem; opacity: 0.9; margin-bottom: 20px; }
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .code-block {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+        .code-block code {
+            color: #e2e8f0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            white-space: pre;
+        }
+
+        .highlight-box { background: linear-gradient(135deg, #faf5ff 0%, #ede9fe 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #7c3aed; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #6d28d9; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
+        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.next { background: #8b5cf6; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="nav"><a href="../">← Section 4: 시각 효과 & 스타일 트렌드</a></nav>
+    <header class="header">
+        <h1>Topic 01: 글래스모피즘</h1>
+        <p>반투명 유리 효과 - Apple, Windows 11 스타일의 모던한 UI</p>
+    </header>
+    <div class="container">
+        <div class="part">
+            <h2 class="part-title">Part 1: 글래스모피즘이란?</h2>
+            <div class="qa-block">
+                <div class="question">Q: 글래스모피즘(Glassmorphism)이 뭔가요?</div>
+                <div class="answer">
+                    <strong>젖빛 유리</strong>처럼 반투명하고 블러 처리된 배경 효과예요.
+                    뒤의 콘텐츠가 흐릿하게 비쳐 보이면서 깊이감과 세련미를 줍니다.<br><br>
+                    Apple의 macOS, iOS와 Windows 11에서 많이 볼 수 있어요!
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 어떤 상황에서 쓰면 좋을까요?</div>
+                <div class="answer">
+                    • <strong>카드 UI</strong>: 배경 위에 떠 있는 느낌<br>
+                    • <strong>모달/팝업</strong>: 배경과 자연스러운 분리<br>
+                    • <strong>네비게이션 바</strong>: 스크롤해도 고급스러운 느낌<br>
+                    • <strong>다크모드</strong>: 특히 효과적!
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>🪟 글래스모피즘 라이브 데모</h3>
+            <div class="glass-demo-container">
+                <div class="glass-card">
+                    <h4>Glass Card</h4>
+                    <p>배경의 그라디언트가 흐릿하게 비쳐 보이는 것이 핵심입니다.</p>
+                    <button class="glass-btn">버튼</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: CSS로 구현하기</h2>
+            <div class="qa-block">
+                <div class="question">Q: 핵심 CSS 속성은 뭔가요?</div>
+                <div class="answer">
+                    딱 3가지만 기억하세요:<br><br>
+                    1. <strong>background: rgba(255,255,255,0.1~0.2)</strong> - 반투명 배경<br>
+                    2. <strong>backdrop-filter: blur(10~20px)</strong> - 뒤 배경 블러<br>
+                    3. <strong>border: 1px solid rgba(255,255,255,0.2)</strong> - 유리 테두리 느낌
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>💻 CSS 코드</h3>
+            <div class="code-block">
+                <code>.glass-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}</code>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>💡 Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"글래스모피즘 스타일 카드 만들어줘"</li>
+                <li>"backdrop-filter blur로 유리 효과"</li>
+                <li>"macOS 스타일 반투명 네비게이션 바"</li>
+                <li>"다크모드 글래스 모달"</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../" class="nav-btn prev">← 목록으로</a>
+            <a href="../topic02/" class="nav-btn next">다음: 뉴모피즘 →</a>
+        </div>
+    </div>
+</body>
+</html>

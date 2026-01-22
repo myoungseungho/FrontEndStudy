@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>색상 도구 & 레퍼런스 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.9;
+        }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav a { color: #ec4899; text-decoration: none; font-weight: 500; }
+        .header {
+            background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .header p { opacity: 0.9; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+
+        .part { margin-bottom: 50px; }
+        .part-title {
+            font-size: 1.4rem;
+            color: #ec4899;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fce7f3;
+        }
+
+        .tool-grid {
+            display: grid;
+            gap: 20px;
+        }
+        .tool-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .tool-header h3 { font-size: 1.1rem; color: #1f2937; }
+        .tool-desc { color: #6b7280; font-size: 0.95rem; margin-bottom: 15px; }
+        .tool-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .feature-tag {
+            background: #f3f4f6;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #4b5563;
+        }
+        .tool-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #f472b6, #ec4899);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .tool-link:hover {
+            transform: scale(1.02);
+        }
+
+        .category-label {
+            background: #fce7f3;
+            color: #be185d;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .tip-box h4 {
+            color: #be185d;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tip-box p { color: #831843; font-size: 0.95rem; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #e5e7eb;
+        }
+        .nav-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.next { background: #ec4899; color: white; }
+        .nav-btn:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="../">← Section 1: 색상 & 테마</a>
+    </nav>
+
+    <header class="header">
+        <h1>Topic 05: 색상 도구 & 레퍼런스</h1>
+        <p>실무에서 바로 쓸 수 있는 색상 도구와 영감 사이트 모음</p>
+    </header>
+
+    <div class="container">
+        <!-- 팔레트 생성 도구 -->
+        <div class="part">
+            <span class="category-label">🎨 팔레트 생성 도구</span>
+            <h2 class="part-title">색상 조합을 자동으로 만들어주는 도구들</h2>
+
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">🎯</div>
+                        <h3>Coolors</h3>
+                    </div>
+                    <p class="tool-desc">스페이스바만 누르면 랜덤 팔레트가 생성됩니다. 마음에 드는 색은 잠그고 나머지만 변경 가능!</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">랜덤 생성</span>
+                        <span class="feature-tag">색상 잠금</span>
+                        <span class="feature-tag">내보내기</span>
+                        <span class="feature-tag">무료</span>
+                    </div>
+                    <a href="https://coolors.co" target="_blank" class="tool-link">coolors.co →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #f97316, #ea580c);">🏠</div>
+                        <h3>Happy Hues</h3>
+                    </div>
+                    <p class="tool-desc">실제 웹사이트 UI에 팔레트가 적용된 모습을 미리 볼 수 있어요. 결과물을 상상하기 쉽습니다.</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">실시간 프리뷰</span>
+                        <span class="feature-tag">UI 적용 예시</span>
+                        <span class="feature-tag">무료</span>
+                    </div>
+                    <a href="https://www.happyhues.co" target="_blank" class="tool-link">happyhues.co →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #10b981, #059669);">⚡</div>
+                        <h3>Realtime Colors</h3>
+                    </div>
+                    <p class="tool-desc">팔레트를 선택하면 실제 웹페이지처럼 배경, 텍스트, 버튼에 바로 적용됩니다.</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">라이브 프리뷰</span>
+                        <span class="feature-tag">다크모드 지원</span>
+                        <span class="feature-tag">CSS 내보내기</span>
+                    </div>
+                    <a href="https://realtimecolors.com" target="_blank" class="tool-link">realtimecolors.com →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #ec4899, #be185d);">💖</div>
+                        <h3>Color Hunt</h3>
+                    </div>
+                    <p class="tool-desc">디자이너들이 직접 만든 팔레트 모음. 인기순, 최신순으로 트렌디한 조합을 찾을 수 있어요.</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">큐레이션</span>
+                        <span class="feature-tag">트렌드</span>
+                        <span class="feature-tag">복사 가능</span>
+                    </div>
+                    <a href="https://colorhunt.co" target="_blank" class="tool-link">colorhunt.co →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <h4>💡 팔레트 도구 활용 팁</h4>
+            <p>Claude에게 "이 팔레트로 웹사이트 만들어줘"라고 할 때, Coolors나 Realtime Colors에서 생성한 <strong>HEX 코드</strong>를 함께 전달하면 정확한 색상으로 구현됩니다.</p>
+        </div>
+
+        <!-- 그라디언트 도구 -->
+        <div class="part">
+            <span class="category-label">🌈 그라디언트 생성 도구</span>
+            <h2 class="part-title">멋진 그라디언트를 쉽게 만드는 도구들</h2>
+
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #a855f7, #6366f1);">🔮</div>
+                        <h3>Mesh Gradient</h3>
+                    </div>
+                    <p class="tool-desc">요즘 트렌드인 메시 그라디언트를 클릭 몇 번으로 생성. CSS나 이미지로 내보내기 가능.</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">메시</span>
+                        <span class="feature-tag">커스텀</span>
+                        <span class="feature-tag">CSS 내보내기</span>
+                    </div>
+                    <a href="https://meshgradient.in" target="_blank" class="tool-link">meshgradient.in →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #22d3ee, #0ea5e9);">✨</div>
+                        <h3>Josh Comeau's Generator</h3>
+                    </div>
+                    <p class="tool-desc">색상 보간 문제를 해결한 고급 그라디언트 생성기. 중간 색이 탁해지지 않아요!</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">고급 보간</span>
+                        <span class="feature-tag">자연스러운 전환</span>
+                        <span class="feature-tag">무료</span>
+                    </div>
+                    <a href="https://www.joshwcomeau.com/gradient-generator/" target="_blank" class="tool-link">joshwcomeau.com →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #f472b6, #fb923c);">🎪</div>
+                        <h3>Web Gradients</h3>
+                    </div>
+                    <p class="tool-desc">180개 이상의 미리 만들어진 그라디언트 모음. 클릭하면 CSS 코드 복사!</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">프리셋</span>
+                        <span class="feature-tag">180+ 종류</span>
+                        <span class="feature-tag">원클릭 복사</span>
+                    </div>
+                    <a href="https://webgradients.com" target="_blank" class="tool-link">webgradients.com →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 색상 영감 사이트 -->
+        <div class="part">
+            <span class="category-label">💎 영감 & 레퍼런스</span>
+            <h2 class="part-title">색상 영감을 얻을 수 있는 사이트들</h2>
+
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #1f2937, #374151);">🖼️</div>
+                        <h3>Dribbble Colors</h3>
+                    </div>
+                    <p class="tool-desc">특정 색상으로 필터링해서 디자이너들의 작품을 볼 수 있어요. 색상 활용 영감의 보고!</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">색상 필터</span>
+                        <span class="feature-tag">실제 디자인</span>
+                        <span class="feature-tag">무료</span>
+                    </div>
+                    <a href="https://dribbble.com/colors" target="_blank" class="tool-link">dribbble.com/colors →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">🏢</div>
+                        <h3>Brand Colors</h3>
+                    </div>
+                    <p class="tool-desc">유명 브랜드들의 공식 색상 코드 모음. 레퍼런스로 참고하기 좋아요.</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">브랜드 색상</span>
+                        <span class="feature-tag">HEX 코드</span>
+                        <span class="feature-tag">검색 가능</span>
+                    </div>
+                    <a href="https://brandcolors.net" target="_blank" class="tool-link">brandcolors.net →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #eab308, #ca8a04);">📚</div>
+                        <h3>Adobe Color</h3>
+                    </div>
+                    <p class="tool-desc">색상환 기반 팔레트 생성 + 이미지에서 색상 추출 기능. 전문가급 도구.</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">색상환</span>
+                        <span class="feature-tag">이미지 추출</span>
+                        <span class="feature-tag">무료</span>
+                    </div>
+                    <a href="https://color.adobe.com" target="_blank" class="tool-link">color.adobe.com →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <h4>💡 Claude와 함께 쓰는 방법</h4>
+            <p>
+                1. 위 도구들에서 마음에 드는 팔레트를 찾고<br>
+                2. HEX 코드를 복사해서<br>
+                3. "이 팔레트로 다크모드 대시보드 만들어줘: #1e293b, #3b82f6, #22c55e..."<br>
+                이렇게 Claude에게 요청하면 완벽한 색상 적용이 됩니다!
+            </p>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../topic04/" class="nav-btn prev">← 이전: 그라디언트 트렌드</a>
+            <a href="../../section2/" class="nav-btn next">다음 섹션: 타이포그래피 →</a>
+        </div>
+    </div>
+</body>
+</html>

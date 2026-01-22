@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>그라디언트 트렌드 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.9;
+        }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav a { color: #ec4899; text-decoration: none; font-weight: 500; }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f472b6 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .header p { opacity: 0.9; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+
+        .part { margin-bottom: 50px; }
+        .part-title {
+            font-size: 1.4rem;
+            color: #7c3aed;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ede9fe;
+        }
+
+        .qa-block {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #7c3aed;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .question { font-weight: 600; color: #6d28d9; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+
+        .visual-demo {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .visual-demo h3 {
+            font-size: 1.1rem;
+            color: #1f2937;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .gradient-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .gradient-card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .gradient-preview {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .gradient-info {
+            background: white;
+            padding: 15px;
+        }
+        .gradient-info h4 { font-size: 0.95rem; color: #1f2937; margin-bottom: 5px; }
+        .gradient-info p { font-size: 0.8rem; color: #6b7280; }
+
+        .gradient-linear { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .gradient-radial { background: radial-gradient(circle at 30% 30%, #f472b6, #7c3aed, #1e3a8a); }
+        .gradient-mesh { background:
+            radial-gradient(at 40% 20%, #f472b6 0px, transparent 50%),
+            radial-gradient(at 80% 0%, #22d3ee 0px, transparent 50%),
+            radial-gradient(at 0% 50%, #a855f7 0px, transparent 50%),
+            radial-gradient(at 80% 50%, #fbbf24 0px, transparent 50%),
+            radial-gradient(at 0% 100%, #3b82f6 0px, transparent 50%),
+            #0f172a;
+        }
+        .gradient-aurora { background: linear-gradient(125deg, #00ff87 0%, #60efff 25%, #a855f7 50%, #f472b6 75%, #fbbf24 100%); }
+        .gradient-hologram {
+            background: linear-gradient(135deg,
+                #ff0080 0%, #7928ca 25%, #00d4ff 50%, #7928ca 75%, #ff0080 100%);
+            animation: hologram 3s linear infinite;
+            background-size: 200% 200%;
+        }
+        @keyframes hologram {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .gradient-glass {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+        }
+        .gradient-glass::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: -1;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .code-preview {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            overflow-x: auto;
+        }
+        .code-preview code {
+            color: #e2e8f0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+        }
+
+        .reference-links {
+            background: #faf5ff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        .reference-links h4 { color: #7c3aed; margin-bottom: 15px; }
+        .reference-links a {
+            display: inline-block;
+            background: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin: 5px;
+            text-decoration: none;
+            color: #7c3aed;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .reference-links a:hover { background: #7c3aed; color: white; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #e5e7eb;
+        }
+        .nav-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.next { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+        .nav-btn:hover { transform: translateY(-2px); }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #faf5ff 0%, #ede9fe 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        .highlight-box h4 { color: #6d28d9; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #5b21b6; }
+        .highlight-box li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="../">← Section 1: 색상 & 테마</a>
+    </nav>
+
+    <header class="header">
+        <h1>Topic 04: 그라디언트 트렌드</h1>
+        <p>메시, 오로라, 홀로그램 등 요즘 핫한 그라디언트 스타일</p>
+    </header>
+
+    <div class="container">
+        <!-- Part 1 -->
+        <div class="part">
+            <h2 class="part-title">Part 1: 그라디언트의 종류</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: 그라디언트에도 종류가 있나요?</div>
+                <div class="answer">
+                    네! 기본적으로 세 가지 유형이 있어요:<br><br>
+                    1. <strong>Linear (선형)</strong>: 한 방향으로 색이 변함 (가장 기본)<br>
+                    2. <strong>Radial (원형)</strong>: 중심에서 바깥으로 퍼지는 형태<br>
+                    3. <strong>Conic (원뿔형)</strong>: 중심을 기준으로 회전하듯 변함
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q: 요즘 트렌드는 어떤 그라디언트인가요?</div>
+                <div class="answer">
+                    단순한 2색 그라디언트는 옛날 스타일이에요. 요즘은:<br><br>
+                    • <strong>메시 그라디언트</strong>: 여러 색이 유기적으로 섞임<br>
+                    • <strong>오로라 그라디언트</strong>: 북극광처럼 여러 색이 물결침<br>
+                    • <strong>홀로그램</strong>: 반짝이는 무지개빛 효과<br>
+                    • <strong>글래스 + 그라디언트</strong>: 반투명 유리 효과와 결합
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual Demo 1 -->
+        <div class="visual-demo">
+            <h3>🌈 그라디언트 종류별 비교</h3>
+            <div class="gradient-showcase">
+                <div class="gradient-card">
+                    <div class="gradient-preview gradient-linear">Linear</div>
+                    <div class="gradient-info">
+                        <h4>선형 그라디언트</h4>
+                        <p>한 방향으로 색상 전환. 가장 기본적인 형태</p>
+                    </div>
+                </div>
+                <div class="gradient-card">
+                    <div class="gradient-preview gradient-radial">Radial</div>
+                    <div class="gradient-info">
+                        <h4>원형 그라디언트</h4>
+                        <p>중심에서 바깥으로 퍼지는 형태</p>
+                    </div>
+                </div>
+                <div class="gradient-card">
+                    <div class="gradient-preview gradient-mesh">Mesh</div>
+                    <div class="gradient-info">
+                        <h4>메시 그라디언트</h4>
+                        <p>여러 점에서 색이 유기적으로 섞임</p>
+                    </div>
+                </div>
+                <div class="gradient-card">
+                    <div class="gradient-preview gradient-aurora">Aurora</div>
+                    <div class="gradient-info">
+                        <h4>오로라 그라디언트</h4>
+                        <p>북극광처럼 여러 색이 흐르는 효과</p>
+                    </div>
+                </div>
+                <div class="gradient-card">
+                    <div class="gradient-preview gradient-hologram">Hologram</div>
+                    <div class="gradient-info">
+                        <h4>홀로그램</h4>
+                        <p>애니메이션으로 반짝이는 효과</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Part 2 -->
+        <div class="part">
+            <h2 class="part-title">Part 2: 그라디언트 활용 팁</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: 그라디언트를 어디에 쓰면 좋을까요?</div>
+                <div class="answer">
+                    • <strong>히어로 섹션 배경</strong>: 첫인상에 임팩트를 줌<br>
+                    • <strong>카드/버튼 배경</strong>: 단색보다 고급스러움<br>
+                    • <strong>텍스트 그라디언트</strong>: 제목을 돋보이게<br>
+                    • <strong>아이콘/로고</strong>: 브랜드 아이덴티티 강화<br>
+                    • <strong>보더/언더라인</strong>: 미묘한 강조 효과
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q: 그라디언트 쓸 때 주의할 점은?</div>
+                <div class="answer">
+                    1. <strong>너무 많은 색</strong>을 쓰면 산만해져요 (3-4색 권장)<br>
+                    2. <strong>인접 색상</strong>끼리 쓰면 자연스럽고, <strong>보색</strong>끼리 쓰면 강렬해요<br>
+                    3. <strong>텍스트 위</strong>에 쓸 땐 가독성 확인 필수!<br>
+                    4. <strong>과하게 쓰지 마세요</strong> - 하나의 포인트로만 사용
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual Demo 2: Code -->
+        <div class="visual-demo">
+            <h3>💻 CSS 코드 예시</h3>
+            <div class="code-preview">
+                <code>/* 기본 선형 그라디언트 */
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+/* 메시 그라디언트 (여러 radial 조합) */
+background:
+  radial-gradient(at 40% 20%, #f472b6 0px, transparent 50%),
+  radial-gradient(at 80% 0%, #22d3ee 0px, transparent 50%),
+  radial-gradient(at 0% 50%, #a855f7 0px, transparent 50%),
+  #0f172a;
+
+/* 텍스트에 그라디언트 적용 */
+background: linear-gradient(135deg, #667eea, #f472b6);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;</code>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>💡 핵심 정리</h4>
+            <ul>
+                <li><strong>메시 그라디언트</strong>: 여러 radial-gradient를 조합해서 만듦</li>
+                <li><strong>오로라</strong>: 5개 이상의 색을 linear로 연결</li>
+                <li><strong>홀로그램</strong>: animation으로 background-position 이동</li>
+                <li><strong>글래스 + 그라디언트</strong>: backdrop-filter와 결합</li>
+            </ul>
+        </div>
+
+        <div class="reference-links">
+            <h4>🔗 그라디언트 생성 도구</h4>
+            <a href="https://meshgradient.in" target="_blank">Mesh Gradient</a>
+            <a href="https://www.joshwcomeau.com/gradient-generator/" target="_blank">Josh Comeau Generator</a>
+            <a href="https://cssgradient.io" target="_blank">CSS Gradient</a>
+            <a href="https://webgradients.com" target="_blank">Web Gradients</a>
+            <a href="https://gradienta.io" target="_blank">Gradienta</a>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../topic03/" class="nav-btn prev">← 이전: 다크모드 디자인</a>
+            <a href="../topic05/" class="nav-btn next">다음: 색상 도구 & 레퍼런스 →</a>
+        </div>
+    </div>
+</body>
+</html>

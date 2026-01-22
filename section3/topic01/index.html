@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>그리드 시스템 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav a { color: #22c55e; text-decoration: none; font-weight: 500; }
+        .header { background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #22c55e; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #dcfce7; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #22c55e; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #16a34a; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        .grid-demo { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; margin-bottom: 20px; }
+        .grid-col { background: #22c55e; height: 40px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem; font-weight: 600; }
+
+        .layout-examples { display: grid; gap: 20px; }
+        .layout-item { background: #f9fafb; border-radius: 12px; padding: 20px; }
+        .layout-item h4 { font-size: 0.9rem; color: #374151; margin-bottom: 12px; }
+        .layout-preview { display: grid; gap: 8px; height: 100px; }
+        .layout-box { background: #22c55e; border-radius: 4px; opacity: 0.7; }
+
+        .eight-pt-demo { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+        .pt-box { background: #dcfce7; height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #16a34a; }
+
+        .highlight-box { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #16a34a; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #166534; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
+        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.next { background: #22c55e; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="nav"><a href="../">← Section 3: 레이아웃 & 구도</a></nav>
+    <header class="header">
+        <h1>Topic 01: 그리드 시스템</h1>
+        <p>12컬럼 그리드, 8pt 그리드의 원리와 활용법</p>
+    </header>
+    <div class="container">
+        <div class="part">
+            <h2 class="part-title">Part 1: 12컬럼 그리드</h2>
+            <div class="qa-block">
+                <div class="question">Q: 왜 하필 12컬럼일까요?</div>
+                <div class="answer">
+                    12는 <strong>나누기 쉬운 숫자</strong>이기 때문이에요!<br><br>
+                    • 2등분 = 6+6<br>
+                    • 3등분 = 4+4+4<br>
+                    • 4등분 = 3+3+3+3<br>
+                    • 비대칭 = 4+8, 3+9 등<br><br>
+                    이렇게 다양한 조합이 가능해서 거의 모든 레이아웃을 만들 수 있어요.
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 실제로 어떻게 쓰이나요?</div>
+                <div class="answer">
+                    Bootstrap, Tailwind 등 대부분의 CSS 프레임워크가 12컬럼을 기본으로 써요.<br><br>
+                    Claude에게 "12컬럼 그리드로 사이드바(3) + 메인(9) 레이아웃 만들어줘"라고 하면 알아서 구현해줍니다!
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>📐 12컬럼 그리드 시각화</h3>
+            <div class="grid-demo">
+                <div class="grid-col">1</div><div class="grid-col">2</div><div class="grid-col">3</div>
+                <div class="grid-col">4</div><div class="grid-col">5</div><div class="grid-col">6</div>
+                <div class="grid-col">7</div><div class="grid-col">8</div><div class="grid-col">9</div>
+                <div class="grid-col">10</div><div class="grid-col">11</div><div class="grid-col">12</div>
+            </div>
+            <div class="layout-examples">
+                <div class="layout-item">
+                    <h4>2등분 (6+6) - 투컬럼</h4>
+                    <div class="layout-preview" style="grid-template-columns: 1fr 1fr;">
+                        <div class="layout-box"></div><div class="layout-box"></div>
+                    </div>
+                </div>
+                <div class="layout-item">
+                    <h4>사이드바 (3+9) - 관리자 대시보드</h4>
+                    <div class="layout-preview" style="grid-template-columns: 1fr 3fr;">
+                        <div class="layout-box"></div><div class="layout-box"></div>
+                    </div>
+                </div>
+                <div class="layout-item">
+                    <h4>3등분 (4+4+4) - 카드 리스트</h4>
+                    <div class="layout-preview" style="grid-template-columns: 1fr 1fr 1fr;">
+                        <div class="layout-box"></div><div class="layout-box"></div><div class="layout-box"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: 8pt 그리드 (스페이싱)</h2>
+            <div class="qa-block">
+                <div class="question">Q: 8pt 그리드는 뭔가요?</div>
+                <div class="answer">
+                    모든 간격(margin, padding)을 <strong>8의 배수</strong>로 맞추는 시스템이에요.<br><br>
+                    • 8px, 16px, 24px, 32px, 40px, 48px...<br><br>
+                    이렇게 하면 요소들 사이의 간격이 <strong>일정하고 조화롭게</strong> 보여요.
+                    대부분의 디자인 시스템(Material, Apple HIG)이 8pt를 기준으로 합니다.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>📏 8pt 간격 시스템</h3>
+            <div class="eight-pt-demo">
+                <div class="pt-box">8px</div><div class="pt-box">16px</div><div class="pt-box">24px</div><div class="pt-box">32px</div>
+                <div class="pt-box">40px</div><div class="pt-box">48px</div><div class="pt-box">56px</div><div class="pt-box">64px</div>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: #6b7280; text-align: center;">
+                버튼 패딩, 카드 마진, 섹션 간격 등 모든 곳에 8의 배수 사용
+            </p>
+        </div>
+
+        <div class="highlight-box">
+            <h4>💡 Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"12컬럼 그리드로 레이아웃 잡아줘"</li>
+                <li>"사이드바 3컬럼, 메인 9컬럼으로"</li>
+                <li>"간격은 8pt 시스템으로 (16px, 24px, 32px)"</li>
+                <li>"Tailwind의 그리드 시스템 사용해줘"</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../" class="nav-btn prev">← 목록으로</a>
+            <a href="../topic02/" class="nav-btn next">다음: 여백의 미학 →</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>버튼 디자인 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav a { color: #06b6d4; text-decoration: none; font-weight: 500; }
+        .header { background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #06b6d4; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #cffafe; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #06b6d4; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #0891b2; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        .button-showcase { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-bottom: 20px; }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease-out;
+            border: none;
+            font-family: inherit;
+        }
+        .btn-primary { background: #06b6d4; color: white; }
+        .btn-primary:hover { background: #0891b2; transform: translateY(-2px); }
+        .btn-secondary { background: #e0f2fe; color: #0891b2; }
+        .btn-secondary:hover { background: #bae6fd; }
+        .btn-outline { background: transparent; border: 2px solid #06b6d4; color: #06b6d4; }
+        .btn-outline:hover { background: #06b6d4; color: white; }
+        .btn-ghost { background: transparent; color: #06b6d4; }
+        .btn-ghost:hover { background: #ecfeff; }
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-danger:hover { background: #dc2626; }
+        .btn-gradient { background: linear-gradient(135deg, #06b6d4, #8b5cf6); color: white; }
+        .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(6,182,212,0.4); }
+
+        .btn-label { text-align: center; font-size: 0.8rem; color: #6b7280; margin-top: 5px; }
+
+        .size-demo { display: flex; align-items: center; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .btn-sm { padding: 8px 16px; font-size: 0.85rem; }
+        .btn-lg { padding: 16px 32px; font-size: 1.1rem; }
+
+        .highlight-box { background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); border-radius: 12px; padding: 25px; margin: 25px 0; }
+        .highlight-box h4 { color: #0891b2; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #155e75; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
+        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.next { background: #06b6d4; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="nav"><a href="../">← Section 6: UI 컴포넌트 디자인</a></nav>
+    <header class="header">
+        <h1>Topic 01: 버튼 디자인</h1>
+        <p>Primary, Secondary, Ghost 버튼과 상태 표현</p>
+    </header>
+    <div class="container">
+        <div class="part">
+            <h2 class="part-title">Part 1: 버튼의 종류</h2>
+            <div class="qa-block">
+                <div class="question">Q: 왜 버튼 종류가 여러 가지인가요?</div>
+                <div class="answer">
+                    버튼마다 <strong>중요도</strong>가 다르기 때문이에요!<br><br>
+                    • <strong>Primary</strong>: 가장 중요한 행동 (결제, 저장)<br>
+                    • <strong>Secondary</strong>: 보조 행동 (취소, 더 보기)<br>
+                    • <strong>Ghost/Text</strong>: 덜 중요한 행동<br><br>
+                    모든 버튼이 똑같이 강조되면 사용자가 뭘 눌러야 할지 헷갈려요.
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>🔘 버튼 종류별 디자인</h3>
+            <div class="button-showcase">
+                <div>
+                    <button class="btn btn-primary">Primary</button>
+                    <div class="btn-label">주요 행동</div>
+                </div>
+                <div>
+                    <button class="btn btn-secondary">Secondary</button>
+                    <div class="btn-label">보조 행동</div>
+                </div>
+                <div>
+                    <button class="btn btn-outline">Outline</button>
+                    <div class="btn-label">테두리만</div>
+                </div>
+                <div>
+                    <button class="btn btn-ghost">Ghost</button>
+                    <div class="btn-label">텍스트만</div>
+                </div>
+                <div>
+                    <button class="btn btn-danger">Danger</button>
+                    <div class="btn-label">삭제/위험</div>
+                </div>
+                <div>
+                    <button class="btn btn-gradient">Gradient</button>
+                    <div class="btn-label">특별 강조</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>📏 버튼 크기</h3>
+            <div class="size-demo">
+                <button class="btn btn-primary btn-sm">Small</button>
+                <button class="btn btn-primary">Medium (기본)</button>
+                <button class="btn btn-primary btn-lg">Large</button>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: 호버 & 클릭 효과</h2>
+            <div class="qa-block">
+                <div class="question">Q: 버튼에 꼭 호버 효과가 필요한가요?</div>
+                <div class="answer">
+                    네! <strong>피드백</strong>이 있어야 "이게 클릭 가능하구나"를 알 수 있어요.<br><br>
+                    일반적인 호버 효과:<br>
+                    • <strong>색상 변화</strong>: 살짝 어둡게/밝게<br>
+                    • <strong>살짝 떠오름</strong>: transform: translateY(-2px)<br>
+                    • <strong>그림자 추가</strong>: box-shadow 강화
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>💡 Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"Primary 버튼은 파란색, Secondary는 회색으로"</li>
+                <li>"호버 시 살짝 떠오르는 효과 (translateY -2px)"</li>
+                <li>"그라디언트 버튼 + 글로우 효과"</li>
+                <li>"shadcn/ui 스타일 버튼 세트로"</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../" class="nav-btn prev">← 목록으로</a>
+            <a href="../topic02/" class="nav-btn next">다음: 카드 컴포넌트 →</a>
+        </div>
+    </div>
+</body>
+</html>

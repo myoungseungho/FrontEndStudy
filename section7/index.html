@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>데이터 시각화 디자인 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.6; }
+        .header { background: linear-gradient(135deg, #facc15 0%, #eab308 100%); color: #1f2937; padding: 60px 20px; text-align: center; }
+        .header .icon { font-size: 3rem; margin-bottom: 15px; }
+        .header h1 { font-size: 2rem; margin-bottom: 10px; }
+        .header p { opacity: 0.9; max-width: 600px; margin: 0 auto; }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav a { color: #ca8a04; text-decoration: none; font-weight: 500; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .section-intro { background: white; border-radius: 16px; padding: 30px; margin-bottom: 30px; border-left: 4px solid #eab308; }
+        .section-intro h2 { color: #ca8a04; margin-bottom: 15px; }
+        .section-intro ul { margin-left: 20px; color: #4b5563; }
+        .section-intro li { margin-bottom: 8px; }
+        .topic-grid { display: grid; gap: 20px; }
+        .topic-card { background: white; border-radius: 16px; padding: 24px; text-decoration: none; color: inherit; box-shadow: 0 2px 12px rgba(0,0,0,0.08); transition: all 0.3s ease; display: flex; align-items: center; gap: 20px; }
+        .topic-card:hover { transform: translateX(8px); box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+        .topic-number { width: 50px; height: 50px; background: linear-gradient(135deg, #facc15, #eab308); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #1f2937; font-weight: 700; font-size: 1.2rem; flex-shrink: 0; }
+        .topic-content h3 { font-size: 1.1rem; margin-bottom: 5px; color: #1f2937; }
+        .topic-content p { font-size: 0.9rem; color: #6b7280; }
+    </style>
+</head>
+<body>
+    <nav class="nav"><a href="../">← 메인으로 돌아가기</a></nav>
+    <header class="header">
+        <div class="icon">📊</div>
+        <h1>Section 7: 데이터 시각화 디자인</h1>
+        <p>숫자를 아름답게 보여주는 방법. 차트 스타일링, 대시보드 레이아웃, 인포그래픽.</p>
+    </header>
+    <div class="container">
+        <div class="section-intro">
+            <h2>이 섹션에서 배우는 것</h2>
+            <ul>
+                <li>차트 종류별 용도와 선택 기준</li>
+                <li>차트 스타일링 (색상, 툴팁, 애니메이션)</li>
+                <li>대시보드 레이아웃 패턴</li>
+                <li>인포그래픽 디자인 원칙</li>
+                <li>차트 라이브러리 소개</li>
+            </ul>
+        </div>
+        <div class="topic-grid">
+            <a href="topic01/" class="topic-card">
+                <div class="topic-number">01</div>
+                <div class="topic-content">
+                    <h3>차트 종류와 선택</h3>
+                    <p>바 차트, 라인 차트, 파이 차트 등 언제 어떤 차트를 쓰는지.</p>
+                </div>
+            </a>
+            <a href="topic02/" class="topic-card">
+                <div class="topic-number">02</div>
+                <div class="topic-content">
+                    <h3>차트 스타일링</h3>
+                    <p>색상 팔레트, 툴팁, 레이블, 애니메이션 디자인.</p>
+                </div>
+            </a>
+            <a href="topic03/" class="topic-card">
+                <div class="topic-number">03</div>
+                <div class="topic-content">
+                    <h3>대시보드 레이아웃</h3>
+                    <p>KPI 카드, 위젯 배치, 실시간 갱신 UI 패턴.</p>
+                </div>
+            </a>
+            <a href="topic04/" class="topic-card">
+                <div class="topic-number">04</div>
+                <div class="topic-content">
+                    <h3>인포그래픽</h3>
+                    <p>데이터를 스토리로 표현하는 시각화 기법.</p>
+                </div>
+            </a>
+            <a href="topic05/" class="topic-card">
+                <div class="topic-number">05</div>
+                <div class="topic-content">
+                    <h3>차트 라이브러리</h3>
+                    <p>Chart.js, Recharts, ECharts 등 라이브러리 비교.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

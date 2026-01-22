@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>뉴모피즘 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', sans-serif; background: #e0e5ec; color: #333; line-height: 1.9; }
+        .nav { background: #e0e5ec; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .nav a { color: #8b5cf6; text-decoration: none; font-weight: 500; }
+        .header { background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #8b5cf6; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #d1c4e9; }
+        .qa-block { background: #e0e5ec; border-radius: 20px; padding: 25px; margin-bottom: 20px; box-shadow: 8px 8px 16px #bebebe, -8px -8px 16px #ffffff; }
+        .question { font-weight: 600; color: #7c3aed; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .visual-demo { background: #e0e5ec; border-radius: 24px; padding: 40px; margin: 30px 0; box-shadow: 8px 8px 16px #bebebe, -8px -8px 16px #ffffff; }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 25px; text-align: center; }
+
+        .neu-showcase { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; }
+        .neu-item { text-align: center; }
+        .neu-item p { margin-top: 12px; font-size: 0.85rem; color: #6b7280; }
+
+        .neu-flat {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background: #e0e5ec;
+            box-shadow: 8px 8px 16px #bebebe, -8px -8px 16px #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        .neu-concave {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #cacfd6, #f0f5fc);
+            box-shadow: 8px 8px 16px #bebebe, -8px -8px 16px #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        .neu-convex {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #f0f5fc, #cacfd6);
+            box-shadow: 8px 8px 16px #bebebe, -8px -8px 16px #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        .neu-pressed {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background: #e0e5ec;
+            box-shadow: inset 8px 8px 16px #bebebe, inset -8px -8px 16px #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .code-block {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+        .code-block code {
+            color: #e2e8f0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            white-space: pre;
+        }
+
+        .highlight-box { background: #e0e5ec; border-radius: 20px; padding: 25px; margin: 25px 0; box-shadow: 8px 8px 16px #bebebe, -8px -8px 16px #ffffff; }
+        .highlight-box h4 { color: #7c3aed; margin-bottom: 10px; }
+        .highlight-box ul { margin-left: 20px; color: #6d28d9; }
+        .highlight-box li { margin-bottom: 8px; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #d1d5db; }
+        .nav-btn { padding: 12px 24px; border-radius: 12px; text-decoration: none; font-weight: 500; }
+        .nav-btn.prev { background: #e0e5ec; color: #4b5563; box-shadow: 4px 4px 8px #bebebe, -4px -4px 8px #ffffff; }
+        .nav-btn.next { background: #8b5cf6; color: white; box-shadow: 4px 4px 8px #bebebe; }
+    </style>
+</head>
+<body>
+    <nav class="nav"><a href="../">← Section 4: 시각 효과 & 스타일 트렌드</a></nav>
+    <header class="header">
+        <h1>Topic 02: 뉴모피즘</h1>
+        <p>부드러운 볼록/오목 효과 - 음악 플레이어, 계산기 UI</p>
+    </header>
+    <div class="container">
+        <div class="part">
+            <h2 class="part-title">Part 1: 뉴모피즘이란?</h2>
+            <div class="qa-block">
+                <div class="question">Q: 뉴모피즘(Neumorphism)이 뭔가요?</div>
+                <div class="answer">
+                    <strong>New + Skeuomorphism</strong>의 합성어예요.
+                    요소가 배경에서 <strong>살짝 튀어나오거나 들어간</strong> 것처럼 보이는 효과입니다.<br><br>
+                    핵심은 <strong>두 개의 그림자</strong>: 밝은 그림자 + 어두운 그림자
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 언제 쓰면 좋을까요?</div>
+                <div class="answer">
+                    • <strong>음악 플레이어</strong>: 물리적인 버튼 느낌<br>
+                    • <strong>계산기</strong>: 눌리는 버튼<br>
+                    • <strong>스마트홈 UI</strong>: 미래적이면서 촉각적<br><br>
+                    ⚠️ 주의: 접근성이 낮아서 <strong>전체 UI보다는 포인트</strong>로 사용 권장
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>🎛️ 뉴모피즘 스타일 비교</h3>
+            <div class="neu-showcase">
+                <div class="neu-item">
+                    <div class="neu-flat">📦</div>
+                    <p>Flat (평면)</p>
+                </div>
+                <div class="neu-item">
+                    <div class="neu-convex">⬆️</div>
+                    <p>Convex (볼록)</p>
+                </div>
+                <div class="neu-item">
+                    <div class="neu-concave">⬇️</div>
+                    <p>Concave (오목)</p>
+                </div>
+                <div class="neu-item">
+                    <div class="neu-pressed">👆</div>
+                    <p>Pressed (눌림)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>💻 CSS 코드</h3>
+            <div class="code-block">
+                <code>/* 기본 뉴모피즘 (튀어나온) */
+.neu-flat {
+  background: #e0e5ec;
+  box-shadow: 8px 8px 16px #bebebe,
+              -8px -8px 16px #ffffff;
+}
+
+/* 눌린 상태 (inset) */
+.neu-pressed {
+  box-shadow: inset 8px 8px 16px #bebebe,
+              inset -8px -8px 16px #ffffff;
+}</code>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>💡 Claude에게 요청하는 방법</h4>
+            <ul>
+                <li>"뉴모피즘 스타일 버튼 만들어줘"</li>
+                <li>"눌리면 inset으로 바뀌는 토글 버튼"</li>
+                <li>"배경색 #e0e5ec로 뉴모피즘 카드"</li>
+                <li>"음악 플레이어 UI 뉴모피즘으로"</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../topic01/" class="nav-btn prev">← 이전: 글래스모피즘</a>
+            <a href="../topic03/" class="nav-btn next">다음: 3D 일러스트 →</a>
+        </div>
+    </div>
+</body>
+</html>

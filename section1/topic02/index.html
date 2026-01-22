@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>트렌디한 팔레트 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.9;
+        }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav a { color: #ec4899; text-decoration: none; font-weight: 500; }
+        .header {
+            background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .header p { opacity: 0.9; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+
+        .part { margin-bottom: 50px; }
+        .part-title {
+            font-size: 1.4rem;
+            color: #ec4899;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fce7f3;
+        }
+
+        .qa-block {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ec4899;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .question { font-weight: 600; color: #be185d; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .answer strong { color: #1f2937; }
+
+        .visual-demo {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .visual-demo h3 {
+            font-size: 1.1rem;
+            color: #1f2937;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .palette-showcase {
+            display: grid;
+            gap: 25px;
+        }
+        .palette-item {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .palette-item h4 {
+            font-size: 0.95rem;
+            color: #374151;
+            margin-bottom: 12px;
+        }
+        .palette-colors {
+            display: flex;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 60px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .palette-colors > div {
+            flex: 1;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 5px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        .palette-desc {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        .rule-card {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .rule-card h4 {
+            color: #be185d;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .rule-card p { color: #831843; font-size: 0.95rem; }
+
+        .color-rule-demo {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .color-rule-demo > div {
+            flex: 1;
+            min-width: 100px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .reference-links {
+            background: #f0fdf4;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        .reference-links h4 { color: #166534; margin-bottom: 15px; }
+        .reference-links a {
+            display: inline-block;
+            background: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin: 5px;
+            text-decoration: none;
+            color: #166534;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .reference-links a:hover { background: #166534; color: white; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #e5e7eb;
+        }
+        .nav-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.next { background: #ec4899; color: white; }
+        .nav-btn:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="../">← Section 1: 색상 & 테마</a>
+    </nav>
+
+    <header class="header">
+        <h1>Topic 02: 트렌디한 팔레트</h1>
+        <p>2024-2025년 인기 있는 색상 조합과 팔레트 구성 원칙</p>
+    </header>
+
+    <div class="container">
+        <!-- Part 1 -->
+        <div class="part">
+            <h2 class="part-title">Part 1: 팔레트란 무엇일까?</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: "팔레트"라는 말을 많이 듣는데, 정확히 뭘 의미하나요?</div>
+                <div class="answer">
+                    팔레트는 <strong>함께 사용할 색상들의 조합</strong>입니다.
+                    화가가 그림을 그릴 때 물감을 섞어두는 판처럼, 웹 디자인에서도 미리 정해둔 색상 세트를 사용해요.
+                    보통 <strong>3~6개</strong>의 색으로 구성됩니다.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q: 왜 미리 색상을 정해두나요? 그때그때 고르면 안 되나요?</div>
+                <div class="answer">
+                    그때그때 고르면 <strong>일관성</strong>이 깨져요.
+                    버튼은 파랑, 링크는 보라, 강조는 빨강... 이렇게 중구난방이 되면 사용자가 혼란스러워합니다.
+                    팔레트를 정해두면 <strong>통일감 있고 전문적인</strong> 느낌을 줄 수 있어요.
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual Demo 1: 60-30-10 Rule -->
+        <div class="visual-demo">
+            <h3>📐 팔레트 구성의 황금 비율: 60-30-10</h3>
+            <div class="rule-card">
+                <h4>🎯 60-30-10 법칙</h4>
+                <p>인테리어 디자인에서 온 법칙으로, 웹 디자인에도 그대로 적용됩니다.</p>
+                <div class="color-rule-demo">
+                    <div style="background: #f3f4f6; color: #374151; flex: 6;">60%<br>배경/기본</div>
+                    <div style="background: #3b82f6; color: white; flex: 3;">30%<br>보조색</div>
+                    <div style="background: #ef4444; color: white; flex: 1;">10%<br>강조색</div>
+                </div>
+            </div>
+            <div class="palette-desc">
+                <strong>60% 주 색상</strong>: 배경, 기본 텍스트 영역 (보통 중성색)<br>
+                <strong>30% 보조 색상</strong>: 헤더, 카드, 섹션 구분<br>
+                <strong>10% 강조 색상</strong>: 버튼, 링크, 중요한 요소
+            </div>
+        </div>
+
+        <!-- Part 2 -->
+        <div class="part">
+            <h2 class="part-title">Part 2: 2024-2025 트렌드 팔레트</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: 요즘 어떤 색 조합이 트렌디한가요?</div>
+                <div class="answer">
+                    최근 트렌드는 크게 세 가지 방향이에요:<br><br>
+                    1. <strong>소프트 & 뮤트</strong>: 채도를 낮춘 부드러운 색상<br>
+                    2. <strong>네온 & 바이브런트</strong>: 강렬하고 대담한 색상<br>
+                    3. <strong>어스 톤 & 자연</strong>: 흙, 숲, 바다에서 온 색상
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual Demo 2: Trend Palettes -->
+        <div class="visual-demo">
+            <h3>🔥 2024-2025 트렌드 팔레트 모음</h3>
+            <div class="palette-showcase">
+                <div class="palette-item">
+                    <h4>🌸 소프트 파스텔 (Soft Pastel)</h4>
+                    <div class="palette-colors">
+                        <div style="background: #fce7f3;">#fce7f3</div>
+                        <div style="background: #ddd6fe;">#ddd6fe</div>
+                        <div style="background: #a5f3fc; color: #155e75;">#a5f3fc</div>
+                        <div style="background: #d9f99d; color: #365314;">#d9f99d</div>
+                        <div style="background: #fed7aa; color: #9a3412;">#fed7aa</div>
+                    </div>
+                    <div class="palette-desc">👉 부드럽고 친근한 느낌. 라이프스타일, 뷰티, 웰빙 앱에 적합</div>
+                </div>
+
+                <div class="palette-item">
+                    <h4>⚡ 사이버펑크 네온 (Cyber Neon)</h4>
+                    <div class="palette-colors">
+                        <div style="background: #0f172a;">#0f172a</div>
+                        <div style="background: #7c3aed;">#7c3aed</div>
+                        <div style="background: #06b6d4;">#06b6d4</div>
+                        <div style="background: #f472b6;">#f472b6</div>
+                        <div style="background: #22d3ee;">#22d3ee</div>
+                    </div>
+                    <div class="palette-desc">👉 미래적이고 대담한 느낌. 게임, 테크, 크리에이티브 포트폴리오</div>
+                </div>
+
+                <div class="palette-item">
+                    <h4>🌿 어스 톤 (Earth Tone)</h4>
+                    <div class="palette-colors">
+                        <div style="background: #fef3c7; color: #92400e;">#fef3c7</div>
+                        <div style="background: #d97706;">#d97706</div>
+                        <div style="background: #78716c;">#78716c</div>
+                        <div style="background: #365314;">#365314</div>
+                        <div style="background: #292524;">#292524</div>
+                    </div>
+                    <div class="palette-desc">👉 따뜻하고 자연친화적. 친환경, 아웃도어, 카페, 브런치</div>
+                </div>
+
+                <div class="palette-item">
+                    <h4>🌊 오션 브리즈 (Ocean Breeze)</h4>
+                    <div class="palette-colors">
+                        <div style="background: #f0fdfa; color: #134e4a;">#f0fdfa</div>
+                        <div style="background: #5eead4; color: #134e4a;">#5eead4</div>
+                        <div style="background: #14b8a6;">#14b8a6</div>
+                        <div style="background: #0d9488;">#0d9488</div>
+                        <div style="background: #134e4a;">#134e4a</div>
+                    </div>
+                    <div class="palette-desc">👉 청량하고 깨끗한 느낌. 헬스케어, 금융, 생산성 앱</div>
+                </div>
+
+                <div class="palette-item">
+                    <h4>🍇 로열 그레이프 (Royal Grape)</h4>
+                    <div class="palette-colors">
+                        <div style="background: #faf5ff; color: #581c87;">#faf5ff</div>
+                        <div style="background: #e9d5ff; color: #581c87;">#e9d5ff</div>
+                        <div style="background: #a855f7;">#a855f7</div>
+                        <div style="background: #7e22ce;">#7e22ce</div>
+                        <div style="background: #581c87;">#581c87</div>
+                    </div>
+                    <div class="palette-desc">👉 고급스럽고 창의적. AI, 크리에이티브 툴, 프리미엄 서비스</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Part 3 -->
+        <div class="part">
+            <h2 class="part-title">Part 3: 팔레트 조합 원칙</h2>
+
+            <div class="qa-block">
+                <div class="question">Q: 색상을 조합하는 데 규칙이 있나요?</div>
+                <div class="answer">
+                    네! <strong>색상환(Color Wheel)</strong>을 기반으로 한 조합 방식이 있어요:<br><br>
+                    • <strong>보색(Complementary)</strong>: 정반대 색 (파랑↔주황) - 강렬한 대비<br>
+                    • <strong>유사색(Analogous)</strong>: 이웃한 색 (파랑-청록-초록) - 조화로움<br>
+                    • <strong>삼원색(Triadic)</strong>: 120도 간격 (빨강-파랑-노랑) - 활기참<br>
+                    • <strong>단색(Monochromatic)</strong>: 한 색의 명도/채도 변화 - 세련됨
+                </div>
+            </div>
+        </div>
+
+        <div class="reference-links">
+            <h4>🔗 팔레트 생성 도구</h4>
+            <a href="https://coolors.co" target="_blank">Coolors</a>
+            <a href="https://colorhunt.co" target="_blank">Color Hunt</a>
+            <a href="https://www.happyhues.co" target="_blank">Happy Hues</a>
+            <a href="https://realtimecolors.com" target="_blank">Realtime Colors</a>
+            <a href="https://paletton.com" target="_blank">Paletton</a>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../topic01/" class="nav-btn prev">← 이전: 색상 심리학</a>
+            <a href="../topic03/" class="nav-btn next">다음: 다크모드 디자인 →</a>
+        </div>
+    </div>
+</body>
+</html>

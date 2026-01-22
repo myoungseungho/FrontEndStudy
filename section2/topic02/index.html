@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>폰트 페어링 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&family=Noto+Serif+KR:wght@400;700&family=Gowun+Dodum&family=Black+Han+Sans&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav a { color: #3b82f6; text-decoration: none; font-weight: 500; }
+        .header { background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #3b82f6; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #dbeafe; }
+        .qa-block { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; border-left: 4px solid #3b82f6; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .question { font-weight: 600; color: #1d4ed8; margin-bottom: 15px; font-size: 1.05rem; }
+        .answer { color: #4b5563; }
+        .visual-demo { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .visual-demo h3 { font-size: 1.1rem; color: #1f2937; margin-bottom: 20px; text-align: center; }
+
+        .pairing-showcase { display: grid; gap: 25px; }
+        .pairing-card { background: #f9fafb; border-radius: 16px; padding: 30px; border: 2px solid transparent; transition: all 0.3s; }
+        .pairing-card:hover { border-color: #3b82f6; }
+        .pairing-label { font-size: 0.8rem; color: #6b7280; margin-bottom: 15px; display: flex; gap: 8px; }
+        .pairing-label span { background: #e5e7eb; padding: 2px 8px; border-radius: 4px; }
+        .pairing-title { font-size: 1.8rem; margin-bottom: 10px; color: #1f2937; }
+        .pairing-body { font-size: 1rem; color: #4b5563; line-height: 1.8; }
+        .pairing-verdict { margin-top: 15px; font-size: 0.9rem; padding: 10px 15px; border-radius: 8px; }
+        .verdict-good { background: #d1fae5; color: #047857; }
+
+        .rule-card { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-radius: 12px; padding: 20px; margin-bottom: 15px; }
+        .rule-card h4 { color: #1d4ed8; margin-bottom: 10px; }
+        .rule-card p { color: #1e40af; font-size: 0.95rem; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
+        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.next { background: #3b82f6; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="nav"><a href="../">← Section 2: 타이포그래피</a></nav>
+    <header class="header">
+        <h1>Topic 02: 폰트 페어링</h1>
+        <p>제목과 본문, 두 폰트를 조화롭게 조합하는 원칙</p>
+    </header>
+    <div class="container">
+        <div class="part">
+            <h2 class="part-title">Part 1: 폰트 페어링이란?</h2>
+            <div class="qa-block">
+                <div class="question">Q: 왜 폰트를 두 개 이상 쓰나요?</div>
+                <div class="answer">
+                    하나의 폰트만 쓰면 <strong>단조로워</strong> 보일 수 있어요.
+                    제목에는 개성 있는 폰트를, 본문에는 가독성 좋은 폰트를 쓰면
+                    <strong>시각적 대비</strong>가 생기면서 더 세련되어 보입니다.
+                </div>
+            </div>
+            <div class="qa-block">
+                <div class="question">Q: 아무 폰트나 섞어도 되나요?</div>
+                <div class="answer">
+                    아니요! 잘못 조합하면 산만해져요. 기본 원칙이 있습니다:<br><br>
+                    1. <strong>대비를 만들되, 충돌하지 않게</strong> (세리프+산세리프가 안전)<br>
+                    2. <strong>같은 분위기</strong>의 폰트끼리 (둘 다 모던하거나, 둘 다 클래식하게)<br>
+                    3. <strong>2개면 충분</strong> (3개 이상은 혼란)
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-demo">
+            <h3>💑 추천 폰트 페어링 조합</h3>
+            <div class="pairing-showcase">
+                <div class="pairing-card">
+                    <div class="pairing-label">
+                        <span>제목: Noto Serif KR</span>
+                        <span>본문: Pretendard</span>
+                    </div>
+                    <div class="pairing-title" style="font-family: 'Noto Serif KR', serif;">클래식의 품격</div>
+                    <div class="pairing-body" style="font-family: 'Pretendard', sans-serif;">
+                        세리프와 산세리프의 조합은 가장 안전하면서도 세련된 페어링입니다. 제목에서 권위를, 본문에서 가독성을 확보할 수 있어요.
+                    </div>
+                    <div class="pairing-verdict verdict-good">✓ 럭셔리, 매거진, 브랜드 사이트에 추천</div>
+                </div>
+
+                <div class="pairing-card">
+                    <div class="pairing-label">
+                        <span>제목: Black Han Sans</span>
+                        <span>본문: Pretendard</span>
+                    </div>
+                    <div class="pairing-title" style="font-family: 'Black Han Sans', sans-serif;">강렬한 임팩트</div>
+                    <div class="pairing-body" style="font-family: 'Pretendard', sans-serif;">
+                        블랙한산스의 굵은 제목은 시선을 강하게 끕니다. 가독성 좋은 프리텐다드 본문과 조합하면 임팩트와 실용성을 동시에 잡을 수 있어요.
+                    </div>
+                    <div class="pairing-verdict verdict-good">✓ 스포츠, 이벤트, 프로모션에 추천</div>
+                </div>
+
+                <div class="pairing-card">
+                    <div class="pairing-label">
+                        <span>제목: Gowun Dodum</span>
+                        <span>본문: Pretendard</span>
+                    </div>
+                    <div class="pairing-title" style="font-family: 'Gowun Dodum', sans-serif;">부드러운 친근함</div>
+                    <div class="pairing-body" style="font-family: 'Pretendard', sans-serif;">
+                        고운돋움의 부드러운 곡선은 친근하고 따뜻한 느낌을 줍니다. 라이프스타일, 교육, 어린이 관련 서비스에 잘 어울려요.
+                    </div>
+                    <div class="pairing-verdict verdict-good">✓ 라이프스타일, 교육, 헬스케어에 추천</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <h2 class="part-title">Part 2: 페어링 규칙</h2>
+            <div class="rule-card">
+                <h4>📐 규칙 1: 대비를 만들어라</h4>
+                <p>제목과 본문이 너무 비슷하면 밋밋해요. 굵기, 스타일, 크기에서 차이를 주세요.</p>
+            </div>
+            <div class="rule-card">
+                <h4>🎭 규칙 2: 분위기를 맞춰라</h4>
+                <p>모던한 제목 + 클래식한 본문은 어색해요. 둘의 시대적 느낌을 맞추세요.</p>
+            </div>
+            <div class="rule-card">
+                <h4>✌️ 규칙 3: 2개면 충분하다</h4>
+                <p>폰트가 3개 이상이면 산만해져요. 제목용 + 본문용, 딱 2개만 쓰세요.</p>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../topic01/" class="nav-btn prev">← 이전: 폰트의 성격</a>
+            <a href="../topic03/" class="nav-btn next">다음: 시각적 계층 →</a>
+        </div>
+    </div>
+</body>
+</html>

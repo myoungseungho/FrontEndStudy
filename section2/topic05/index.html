@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>폰트 도구 & 레퍼런스 - 프론트엔드 디자인 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', sans-serif; background: #fafafa; color: #333; line-height: 1.9; }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav a { color: #3b82f6; text-decoration: none; font-weight: 500; }
+        .header { background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .part { margin-bottom: 50px; }
+        .part-title { font-size: 1.4rem; color: #3b82f6; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #dbeafe; }
+
+        .category-label { background: #dbeafe; color: #1d4ed8; padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; display: inline-block; margin-bottom: 20px; }
+
+        .tool-grid { display: grid; gap: 20px; }
+        .tool-card { background: white; border-radius: 16px; padding: 25px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); transition: all 0.3s; }
+        .tool-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+        .tool-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .tool-icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .tool-header h3 { font-size: 1.1rem; color: #1f2937; }
+        .tool-desc { color: #6b7280; font-size: 0.95rem; margin-bottom: 15px; }
+        .tool-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+        .feature-tag { background: #f3f4f6; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; color: #4b5563; }
+        .tool-link { display: inline-block; background: linear-gradient(135deg, #60a5fa, #3b82f6); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+        .tip-box { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-radius: 12px; padding: 20px; margin: 20px 0; }
+        .tip-box h4 { color: #1d4ed8; margin-bottom: 10px; }
+        .tip-box p { color: #1e40af; font-size: 0.95rem; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 1px solid #e5e7eb; }
+        .nav-btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
+        .nav-btn.prev { background: #f3f4f6; color: #4b5563; }
+        .nav-btn.next { background: #3b82f6; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="nav"><a href="../">← Section 2: 타이포그래피</a></nav>
+    <header class="header">
+        <h1>Topic 05: 폰트 도구 & 레퍼런스</h1>
+        <p>무료 폰트 사이트와 활용 도구 모음</p>
+    </header>
+    <div class="container">
+        <div class="part">
+            <span class="category-label">📚 폰트 라이브러리</span>
+            <h2 class="part-title">무료로 사용할 수 있는 폰트 모음</h2>
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #4285f4, #34a853);">G</div>
+                        <h3>Google Fonts</h3>
+                    </div>
+                    <p class="tool-desc">세계 최대의 무료 웹폰트 라이브러리. Noto Sans/Serif KR 등 한글 폰트도 풍부합니다.</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">1400+ 폰트</span>
+                        <span class="feature-tag">한글 지원</span>
+                        <span class="feature-tag">CDN 제공</span>
+                        <span class="feature-tag">무료</span>
+                    </div>
+                    <a href="https://fonts.google.com" target="_blank" class="tool-link">fonts.google.com →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a5a);">눈</div>
+                        <h3>눈누 (Noonnu)</h3>
+                    </div>
+                    <p class="tool-desc">한글 무료 폰트 전문 사이트. 상업적 이용 가능 여부를 명확히 표시해줍니다.</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">한글 전문</span>
+                        <span class="feature-tag">라이선스 표시</span>
+                        <span class="feature-tag">미리보기</span>
+                    </div>
+                    <a href="https://noonnu.cc" target="_blank" class="tool-link">noonnu.cc →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #1f2937, #374151);">P</div>
+                        <h3>Pretendard GitHub</h3>
+                    </div>
+                    <p class="tool-desc">가장 인기 있는 한글 폰트 Pretendard의 공식 배포처. CDN 링크 제공.</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">가변 폰트</span>
+                        <span class="feature-tag">9가지 굵기</span>
+                        <span class="feature-tag">OFL 라이선스</span>
+                    </div>
+                    <a href="https://github.com/orioncactus/pretendard" target="_blank" class="tool-link">GitHub →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="part">
+            <span class="category-label">🔧 폰트 도구</span>
+            <h2 class="part-title">폰트 선택과 조합을 도와주는 도구</h2>
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #a855f7, #7c3aed);">💑</div>
+                        <h3>Fontpair</h3>
+                    </div>
+                    <p class="tool-desc">폰트 페어링 추천 사이트. 제목+본문 조합을 미리 볼 수 있어요.</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">페어링 추천</span>
+                        <span class="feature-tag">실시간 미리보기</span>
+                    </div>
+                    <a href="https://fontpair.co" target="_blank" class="tool-link">fontpair.co →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #f97316, #ea580c);">📐</div>
+                        <h3>Type Scale</h3>
+                    </div>
+                    <p class="tool-desc">타입 스케일 계산기. 비율을 선택하면 H1~본문 크기를 자동 계산해줍니다.</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">크기 계산</span>
+                        <span class="feature-tag">CSS 내보내기</span>
+                    </div>
+                    <a href="https://typescale.com" target="_blank" class="tool-link">typescale.com →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #10b981, #059669);">🔍</div>
+                        <h3>WhatFont</h3>
+                    </div>
+                    <p class="tool-desc">웹사이트에서 사용된 폰트를 알아내는 브라우저 확장 프로그램.</p>
+                    <div class="tool-features">
+                        <span class="feature-tag">폰트 탐지</span>
+                        <span class="feature-tag">Chrome/Firefox</span>
+                    </div>
+                    <a href="https://chrome.google.com/webstore/detail/whatfont" target="_blank" class="tool-link">Chrome 웹스토어 →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <h4>💡 Claude에게 폰트 요청하는 팁</h4>
+            <p>
+                • "Pretendard로 해줘" → 자동으로 CDN 연결<br>
+                • "Google Fonts에서 Noto Sans KR 연결해줘" → link 태그 추가<br>
+                • "1.25 비율 타입 스케일 적용해줘" → 자동 크기 계산<br>
+                • "이 사이트(URL)랑 비슷한 폰트로" → 영감 사이트 참고
+            </p>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../topic04/" class="nav-btn prev">← 이전: 한글 폰트 가이드</a>
+            <a href="../../section3/" class="nav-btn next">다음 섹션: 레이아웃 & 구도 →</a>
+        </div>
+    </div>
+</body>
+</html>
